@@ -199,7 +199,9 @@ public final class ToXMLSAXHandler extends ToSAXHandler
         m_elemContext.m_startTagOpen = false;
 
         final String localName = getLocalName(m_elemContext.m_elementName);
-        final String uri = getNamespaceURI(m_elemContext.m_elementName, true);
+        final String uri = (m_elemContext.m_elementURI != null)
+            ? m_elemContext.m_elementURI
+            : getNamespaceURI(m_elemContext.m_elementName, true);
 
         // Now is time to send the startElement event
         if (m_needToCallStartDocument)
@@ -671,8 +673,7 @@ public final class ToXMLSAXHandler extends ToSAXHandler
 
         // ensurePrefixIsDeclared depends on the current depth, so
         // the previous increment is necessary where it is.
-        if (namespaceURI != null)
-            ensurePrefixIsDeclared(namespaceURI, name);
+        ensurePrefixIsDeclared(namespaceURI, name);
 
         // add the attributes to the collected ones
         if (atts != null)
@@ -716,6 +717,28 @@ public final class ToXMLSAXHandler extends ToSAXHandler
                     }
                 }
 
+            }
+        }
+        else if (ns != null && ns.length() == 0)
+        {
+            int index;
+            final boolean no_prefix = ((index = rawName.indexOf(":")) < 0);
+            if (no_prefix)
+            {
+                String foundURI = m_prefixMap.lookupNamespace("");
+                if (foundURI != null && foundURI.length() > 0)
+                {
+                    this.startPrefixMapping("", "", false);
+                    if (getShouldOutputNSAttr()) {
+                        this.addAttributeAlways(
+                            "http://www.w3.org/2000/xmlns/",
+                            "xmlns",
+                            "xmlns",
+                            "CDATA",
+                            "",
+                            false);
+                    }
+                }
             }
         }
     }
