@@ -120,8 +120,10 @@ public class TreeWalker2Result extends DTMTreeWalker
           String elemName = m_dtm.getNodeName(node);
           String localName = m_dtm.getLocalName(node);
           String namespace = m_dtm.getNamespaceURI(node);
+          if (null == namespace)
+            namespace = "";
                                         
-          //xcntxt.pushCurrentNode(node);       
+          //xcntxt.pushCurrentNode(node);
           // SAX-like call to allow adding attributes afterwards
           m_handler.startElement(namespace, localName, elemName);
           boolean hasNSDecls = false;

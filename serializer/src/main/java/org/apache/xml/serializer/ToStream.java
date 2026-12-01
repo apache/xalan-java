@@ -1995,8 +1995,7 @@ abstract public class ToStream extends SerializerBase
         m_elemContext.m_startTagOpen = false;
       }
 
-      if (namespaceURI != null)
-        ensurePrefixIsDeclared(namespaceURI, name);
+      ensurePrefixIsDeclared(namespaceURI, name);
 
       m_ispreserve = false;
 
@@ -3014,6 +3013,26 @@ abstract public class ToStream extends SerializerBase
                       false);
         }
 
+      }
+    }
+    else if (ns != null && ns.length() == 0)
+    {
+      int index;
+      final boolean no_prefix = ((index = rawName.indexOf(":")) < 0);
+      if (no_prefix)
+      {
+        String foundURI = m_prefixMap.lookupNamespace("");
+        if (foundURI != null && foundURI.length() > 0)
+        {
+          this.startPrefixMapping("", "");
+          this.addAttributeAlways(
+              "http://www.w3.org/2000/xmlns/",
+              "xmlns",
+              "xmlns",
+              "CDATA",
+              "",
+              false);
+        }
       }
     }
   }

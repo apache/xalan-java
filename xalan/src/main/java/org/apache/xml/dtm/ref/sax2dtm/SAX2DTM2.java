@@ -3198,14 +3198,14 @@ public class SAX2DTM2 extends SAX2DTM
         String name = extType.getLocalName();
 
         if (uri.length() == 0) {
-            handler.startElement(name);
+            handler.startElement(EMPTY_STR, name, name);
             return name;
         }
         else {
             int qnameIndex = m_dataOrQName.elementAt(nodeID);
 
             if (qnameIndex == 0) {
-                handler.startElement(name);
+                handler.startElement(uri, name, name);
                 handler.namespaceAfterStartElement(EMPTY_STR, uri);
                 return name;
             }
@@ -3216,7 +3216,7 @@ public class SAX2DTM2 extends SAX2DTM
             }
 
             String qName = m_valuesOrPrefixes.indexToString(qnameIndex);
-            handler.startElement(qName);
+            handler.startElement(uri, name, qName);
             int prefixIndex = qName.indexOf(':');
             String prefix;
             if (prefixIndex > 0) {

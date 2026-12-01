@@ -89,6 +89,16 @@ public final class StringValueHandler extends EmptySerializer {
         _nestedLevel--;
     }
 
+    public void startElement(String uri, String localName, String qname)
+        throws SAXException {
+        _nestedLevel++;
+    }
+
+    public void endElement(String uri, String localName, String qname)
+        throws SAXException {
+        _nestedLevel--;
+    }
+
     // Override the setEscaping method just to indicate that this class is
     // aware that that method might be called.
     public boolean setEscaping(boolean bool) {
