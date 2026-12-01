@@ -16,18 +16,37 @@
     intended to be called by end-users.
   </description>
 
+  <properties>
+    <!-- Maven on JDK 8 reports java.home as the JDK's jre directory. -->
+    <xalan.jdk8.tools.jar>${java.home}/../lib/tools.jar</xalan.jdk8.tools.jar>
+  </properties>
+
   <dependencies>
-    <!-- Automatically depends on tools.jar up to JDK 8, but not on JDK 9+.
-         This way, we do not need to manually define profiles for this task.
-    -->
+    <!-- The legacy Javadoc API is supplied by the JDK used to build this module. -->
     <dependency>
-      <groupId>com.github.olivergondza</groupId>
-      <artifactId>maven-jdk-tools-wrapper</artifactId>
-      <version>0.1</version>
+      <groupId>jdk.tools</groupId>
+      <artifactId>jdk.tools</artifactId>
+      <version>8</version>
+      <scope>system</scope>
+      <systemPath>${xalan.jdk8.tools.jar}</systemPath>
     </dependency>
   </dependencies>
 
   <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-javadoc-plugin</artifactId>
+          <configuration>
+            <!-- Javadoc can run for this module on its own when another module
+                 looks for offline links. It does not need to load its own JAR. -->
+            <taglets combine.self="override"/>
+            <tagletArtifact combine.self="override"/>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
     <plugins>
       <!-- Copy generated jarfile up to xalan-java/build/,
            for backward compatibility with Ant builds. -->

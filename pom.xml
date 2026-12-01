@@ -393,6 +393,11 @@
               <goals>
                 <goal>jar</goal>
               </goals>
+              <configuration>
+                <!-- Use the same path as javadoc:javadoc so offline link
+                     discovery can find the package list it generates. -->
+                <outputDirectory>${project.reporting.outputDirectory}/apidocs</outputDirectory>
+              </configuration>
             </execution>
           </executions>
 
@@ -575,13 +580,7 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-javadoc-plugin</artifactId>
         <configuration>
-          <!-- FIXME: Without this exclude, the build only works if module
-                      'xalan2jtaglet' was first installed locally or deployed to
-                       a remote repository. I.e., we have to use something like
-                      'mvn clean install', at least for the taglet module.
-                      'mvn clean package site' on top level is not enough for a
-                       build when the local Maven repo is clean.
-          -->
+          <!-- Keep the taglet implementation out of the public API documentation. -->
           <excludePackageNames>xalan2jtaglet</excludePackageNames>
         </configuration>
 
