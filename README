@@ -91,6 +91,11 @@ On Windows, you will probably need to set these more explicitly, and add them to
   set PATH=%JAVA_HOME%;%ANT_HOME%;%PATH%
 
 
+Run mvn -version to see which Java installation Maven uses. A Java 8 build
+needs the full JDK because the legacy Javadoc taglet compiles against
+lib/tools.jar. For a JDK with a different layout, pass
+-Dxalan.jdk8.tools.jar=/absolute/path/to/tools.jar to Maven.
+
 1.3) Go to the xalan-java source directory (i.e, from the source
 distribution folder, which contains folders "src", "tools" etc), and
 from there run the clean-and-distribution-build command:
