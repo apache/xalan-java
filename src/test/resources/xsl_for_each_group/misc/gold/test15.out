@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?><result>
+  <one>
+    <group type="float : true">1 1 1</group>
+    <group type="float : true">1.01 1.01</group>
+  </one>
+  <two>
+    <group type="double : true">1 1 1</group>
+    <group type="double : true">1.01</group>
+    <group type="double : true">1.00000000001</group>
+  </two>
+  <three>
+    <group type="decimal : true">1 1 1</group>
+    <group type="decimal : true">1.01</group>
+    <group type="decimal : true">1.00000000001</group>
+  </three>
+</result>

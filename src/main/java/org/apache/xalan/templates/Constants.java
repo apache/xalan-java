@@ -542,6 +542,8 @@ public class Constants extends org.apache.xml.utils.Constants
   
   public static final String ATTRVAL_OPTIONAL = "optional";
   
+  public static final String CONSTRUCTOR_STR = "constructor";
+  
   public static final String ATTRVAL_ABSENT = "absent";
   
   public static final String POSITIVE_INF_STR = "INF";

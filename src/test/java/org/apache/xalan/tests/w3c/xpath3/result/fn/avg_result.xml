@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-11-28T14:41:09Z" fail="1" name="fn-avg" pass="237" run="238" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-01T11:39:20Z" fail="0" name="fn-avg" pass="238" run="238" statusUnknown="0">
    <testResult status="pass" testName="fn-avgint1args-1"/>
    <testResult status="pass" testName="fn-avgint1args-2"/>
    <testResult status="pass" testName="fn-avgint1args-3"/>
@@ -210,7 +210,7 @@
    <testResult status="pass" testName="K-SeqAVGFunc-39"/>
    <testResult status="pass" testName="K-SeqAVGFunc-40"/>
    <testResult status="pass" testName="K-SeqAVGFunc-41"/>
-   <testResult status="fail" testName="K-SeqAVGFunc-42"/>
+   <testResult status="pass" testName="K-SeqAVGFunc-42"/>
    <testResult status="pass" testName="K-SeqAVGFunc-43"/>
    <testResult status="pass" testName="K2-SeqAVGFunc-1"/>
    <testResult status="pass" testName="K2-SeqAVGFunc-2"/>

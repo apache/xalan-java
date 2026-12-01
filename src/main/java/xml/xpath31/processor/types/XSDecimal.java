@@ -67,23 +67,32 @@ public class XSDecimal extends XSNumericType {
     
     @Override
     public ResultSequence constructor(ResultSequence arg) throws TransformerException {
-        ResultSequence resultSeq = new ResultSequence();
-        
-        if (arg.size() == 0) {
-           return resultSeq;     
-        }
-        
-        XSAnyType xsAnyType = (XSAnyType)arg.item(0);
-        
-        try {            
-            XSDecimal xsDecimal = castToDecimal(xsAnyType);            
-            resultSeq.add(xsDecimal);
-        } catch (NumberFormatException ex) {
-            // to do
-            return null;
-        }        
-        
-        return resultSeq;
+    	
+    	ResultSequence resultSeq = new ResultSequence();
+
+    	if (arg.size() == 0) {
+    		return resultSeq;     
+    	}
+
+    	XSAnyType xsAnyType = (XSAnyType)arg.item(0);
+
+    	try {
+    		XSDecimal xsDecimal = null;
+
+    		if (xsAnyType instanceof XSDecimal) {
+    			xsDecimal = (XSDecimal)xsAnyType;
+    		}
+    		else {
+    			xsDecimal = castToDecimal(xsAnyType);
+    		}
+
+    		resultSeq.add(xsDecimal);
+    	} catch (NumberFormatException ex) {
+    		// to do
+    		return null;
+    	}        
+
+    	return resultSeq;
     }
     
     /**
@@ -140,7 +149,8 @@ public class XSDecimal extends XSNumericType {
      * XSDecimal.  
      */
     private XSDecimal castToDecimal(XSAnyType xsAnyType) throws TransformerException {        
-       if (xsAnyType instanceof XSBoolean) {            
+       
+    	if (xsAnyType instanceof XSBoolean) {            
           if ((xsAnyType.stringValue()).equals("true")) {
              return new XSDecimal(new BigDecimal("1"));
           } 

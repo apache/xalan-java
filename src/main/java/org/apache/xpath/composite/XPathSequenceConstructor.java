@@ -511,10 +511,7 @@ public class XPathSequenceConstructor extends Expression {
             	    	
             	    	XObject evalResult = xpathInlineFunction.execute(xctxt);
             	    	rSeqNew.add(evalResult);
-            	    }
-            	    
-            	    // An XObject instance, xObj1 may be referring to other types of xdm items
-            	    // REVISIT
+            	    }            	    
             	}
             	
             	result = rSeqNew; 

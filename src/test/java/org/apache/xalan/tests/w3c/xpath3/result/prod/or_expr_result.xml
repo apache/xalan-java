@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-09-30T10:20:52Z" fail="10" name="prod-OrExpr" pass="319" run="329" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-01T11:39:48Z" fail="8" name="prod-OrExpr" pass="321" run="329" statusUnknown="0">
    <testResult status="pass" testName="op-logical-and-038"/>
    <testResult status="pass" testName="op-logical-and-039"/>
    <testResult status="pass" testName="op-logical-and-040"/>
@@ -294,7 +294,7 @@
    <testResult status="pass" testName="K-LogicExpr-12"/>
    <testResult status="pass" testName="K-LogicExpr-13"/>
    <testResult status="fail" testName="K-LogicExpr-14"/>
-   <testResult status="fail" testName="K-LogicExpr-15"/>
+   <testResult status="pass" testName="K-LogicExpr-15"/>
    <testResult status="pass" testName="K-LogicExpr-16"/>
    <testResult status="pass" testName="K-LogicExpr-17"/>
    <testResult status="pass" testName="K-LogicExpr-18"/>
@@ -311,7 +311,7 @@
    <testResult status="pass" testName="K-LogicExpr-29"/>
    <testResult status="pass" testName="K-LogicExpr-30"/>
    <testResult status="pass" testName="K-LogicExpr-31"/>
-   <testResult status="fail" testName="K-LogicExpr-32"/>
+   <testResult status="pass" testName="K-LogicExpr-32"/>
    <testResult status="fail" testName="K-LogicExpr-33"/>
    <testResult status="pass" testName="K-LogicExpr-34"/>
    <testResult status="pass" testName="K-LogicExpr-35"/>

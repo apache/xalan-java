@@ -122,8 +122,7 @@ public class XSFloat extends XSNumericType {
             
             resultSeq.add(new XSFloat(floatVal.floatValue()));
             
-        } catch (NumberFormatException e) {
-            // to do
+        } catch (NumberFormatException ex) {
             return null;
         }
         

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<testResult dateTime="2026-11-25T10:18:38Z" desc="W3C XSLT 3.0 test suite results" fail="818" pass="4016" run="4837" skipped="613" success="83.03%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
+<testResult dateTime="2026-12-01T11:46:09Z" desc="W3C XSLT 3.0 test suite results" fail="819" pass="4015" run="4837" skipped="613" success="83.01%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
   <attr>
     <as fail="12" pass="93" run="105" skipped="99" success="88.57%"/>
     <avt fail="0" pass="34" run="34" skipped="1" success="100.0%"/>
@@ -54,7 +54,7 @@
     <construct-node fail="10" pass="24" run="34" skipped="0" success="70.59%"/>
     <copy fail="48" pass="77" run="125" skipped="23" success="61.6%"/>
     <element fail="14" pass="15" run="29" skipped="0" success="51.72%"/>
-    <for-each-group fail="3" pass="75" run="78" skipped="7" success="96.15%"/>
+    <for-each-group fail="4" pass="74" run="78" skipped="7" success="94.87%"/>
     <iterate fail="1" pass="43" run="44" skipped="0" success="97.73%"/>
     <message fail="3" pass="38" run="42" skipped="3" success="90.48%"/>
     <sequence fail="13" pass="71" run="84" skipped="8" success="84.52%"/>

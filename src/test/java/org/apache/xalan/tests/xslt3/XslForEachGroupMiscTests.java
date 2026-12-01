@@ -48,7 +48,7 @@ public class XslForEachGroupMiscTests extends XslTransformTestsUtil {
     }
 
     @Test
-    public void xslForEachGroupTest1() {
+    public void xslForEachGroupMiscTest1() {
         String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test1.xsl"; 
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test1.xsl";
         
@@ -58,7 +58,7 @@ public class XslForEachGroupMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslForEachGroupTest2() {
+    public void xslForEachGroupMiscTest2() {
         String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test2.xsl"; 
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test2.xsl";
         
@@ -68,7 +68,7 @@ public class XslForEachGroupMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslForEachGroupTest3() {
+    public void xslForEachGroupMiscTest3() {
         String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test3.xsl"; 
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test3.xsl";
         
@@ -78,7 +78,7 @@ public class XslForEachGroupMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslForEachGroupTest4() {
+    public void xslForEachGroupMiscTest4() {
         String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test4.xsl"; 
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test4.xsl";
         
@@ -88,7 +88,7 @@ public class XslForEachGroupMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslForEachGroupTest5() {
+    public void xslForEachGroupMiscTest5() {
         String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test5.xsl"; 
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test5.xsl";
         
@@ -98,7 +98,7 @@ public class XslForEachGroupMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslForEachGroupTest6() {
+    public void xslForEachGroupMiscTest6() {
         String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test6.xsl"; 
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test6.xsl";
         
@@ -108,7 +108,7 @@ public class XslForEachGroupMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslForEachGroupTest7() {
+    public void xslForEachGroupMiscTest7() {
         String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test1.xml"; 
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test7.xsl";
         
@@ -118,7 +118,7 @@ public class XslForEachGroupMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslForEachGroupTest8() {
+    public void xslForEachGroupMiscTest8() {
         String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test1.xml"; 
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test8.xsl";
         
@@ -128,7 +128,7 @@ public class XslForEachGroupMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslForEachGroupTest9() {
+    public void xslForEachGroupMiscTest9() {
         String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test2.xml"; 
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test9.xsl";
         
@@ -138,7 +138,7 @@ public class XslForEachGroupMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslForEachGroupTest10() {
+    public void xslForEachGroupMiscTest10() {
         String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test2.xml"; 
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test10.xsl";
         
@@ -148,7 +148,7 @@ public class XslForEachGroupMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslForEachGroupTest11() {
+    public void xslForEachGroupMiscTest11() {
         String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test3.xml"; 
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test11.xsl";
         
@@ -158,7 +158,7 @@ public class XslForEachGroupMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslForEachGroupTest12() {
+    public void xslForEachGroupMiscTest12() {
         String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test4.xml"; 
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test12.xsl";
         
@@ -168,7 +168,7 @@ public class XslForEachGroupMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslForEachGroupTest13() {
+    public void xslForEachGroupMiscTest13() {
         String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test4.xml"; 
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test13.xsl";
         
@@ -178,11 +178,21 @@ public class XslForEachGroupMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslForEachGroupTest14() {
+    public void xslForEachGroupMiscTest14() {
         String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test14.xml"; 
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test14.xsl";
         
         String goldFilePath = XSL_TRANSFORM_GOLD_DIRPATH + "test14.out";                
+        
+        runXslTransformAndAssertOutput(xmlFilePath, xslFilePath, goldFilePath, null);
+    }
+    
+    @Test
+    public void xslForEachGroupMiscTest15() {
+        String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test15.xsl"; 
+        String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test15.xsl";
+        
+        String goldFilePath = XSL_TRANSFORM_GOLD_DIRPATH + "test15.out";                
         
         runXslTransformAndAssertOutput(xmlFilePath, xslFilePath, goldFilePath, null);
     }

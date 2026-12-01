@@ -81,9 +81,9 @@ public class FuncIndexOf extends FunctionMultiArgs {
 																												+ "argument count is either two or three.", srcLocator);  
 		}
 
-		Expression[] fourthAndAboveArgs = getArgs();
+		Expression[] exprArr = getArgs();
 		
-		if ((fourthAndAboveArgs != null) && (fourthAndAboveArgs.length > 0)) {
+		if ((exprArr != null) && (exprArr.length > 0)) {
 			throw new javax.xml.transform.TransformerException("XPST0017 : An XPath 3.1 function 'index-of' has been called with wrong "
 																												+ "number of arguments. Expected function 'index-of' "
 																												+ "argument count is either two or three.", srcLocator);

@@ -246,7 +246,7 @@ public class ResultSequence extends XObject
 		this.m_xdm_parentless_sibling_nodes = xdmParentlessSiblingNodes;
 	}
 	
-	public boolean getSequenceExpanded() {
+	public boolean isSequenceExpanded() {
 		return m_is_seq_expanded;
 	}
 

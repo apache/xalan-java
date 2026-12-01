@@ -118,13 +118,11 @@ public class Equals extends XPathOperator
 	  
 	  right = XObject.xdmAtomize(right, xctxt);	  	  
 	  
-	  if (left instanceof XNumber) {
-		  // Normalize XNumber value, to either XNumber or XSNumericType		  
+	  if (left instanceof XNumber) {	  
 		  left = XslTransformEvaluationHelper.getXNumberNormalizedValue((XNumber)left);
 	  }
 
-	  if (right instanceof XNumber) {
-		  // Normalize XNumber value, to either XNumber or XSNumericType		  
+	  if (right instanceof XNumber) {		  
 		  right = XslTransformEvaluationHelper.getXNumberNormalizedValue((XNumber)right);
 	  }
 	  
@@ -239,7 +237,7 @@ public class Equals extends XPathOperator
       }
 	  
 	  if (left instanceof XNumber) {		  
-		  if ((right instanceof ResultSequence) && !(((ResultSequence)right).getSequenceExpanded())) {
+		  if ((right instanceof ResultSequence) && !(((ResultSequence)right).isSequenceExpanded())) {
 			 ResultSequence rSeq = (ResultSequence)right;
 			 XSInteger xsInt0 = (XSInteger)(rSeq.item(0));
 			 XSInteger xsInt1 = (XSInteger)(rSeq.item(1));

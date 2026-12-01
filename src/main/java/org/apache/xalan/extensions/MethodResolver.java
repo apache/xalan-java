@@ -28,6 +28,7 @@ import javax.xml.transform.TransformerException;
 
 import org.apache.xalan.res.XSLMessages;
 import org.apache.xalan.res.XSLTErrorResources;
+import org.apache.xalan.templates.Constants;
 import org.apache.xml.dtm.DTM;
 import org.apache.xml.dtm.DTMCursorIterator;
 import org.apache.xml.dtm.ref.DTMNodeIterator;
@@ -144,7 +145,7 @@ public class MethodResolver
 
     if (null == bestConstructor)
     {
-      throw new NoSuchMethodException(errString("function", "constructor", classObj,
+      throw new NoSuchMethodException(errString("function", Constants.CONSTRUCTOR_STR, classObj,
                                                                         "", 0, argsIn));
     }
     /*** This is commented out until we can do a better object -> object scoring 

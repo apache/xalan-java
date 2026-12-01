@@ -16,6 +16,7 @@
  */
 package org.apache.xpath.composite;
 
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
@@ -42,6 +43,7 @@ import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XMLNodeCursorImpl;
 import org.apache.xpath.objects.XObject;
 
+import xml.xpath31.processor.types.XSInteger;
 import xml.xpath31.processor.types.XSString;
 
 /**
@@ -344,10 +346,30 @@ public class XPathForExpr extends Expression {
         		   }
         		   else if (xsObj instanceof ResultSequence) {
         			   ResultSequence rSeq = (ResultSequence)xsObj;
-        			   int rSeqSize = rSeq.size();
         			   
-        			   for (int idx = 0; idx < rSeqSize; idx++) {
-        				   resultSeq2.add(rSeq.item(idx)); 
+        			   if (rSeq.isSequenceExpanded()) {
+        				   int rSeqSize = rSeq.size();
+
+        				   for (int idx = 0; idx < rSeqSize; idx++) {
+        					   resultSeq2.add(rSeq.item(idx)); 
+        				   }
+        			   }
+        			   else {
+        				   // An xdm unexpanded sequence, is produced by 
+        				   // XPath 3.1 operator "to".
+        				   
+        				   XSInteger xsInteger1 = (XSInteger)(rSeq.item(0));
+        				   XSInteger xsInteger2 = (XSInteger)(rSeq.item(1));
+        				   
+        				   BigInteger bigInt1 = xsInteger1.intValue();
+        				   BigInteger bigInt2 = xsInteger2.intValue();        				   
+        				   
+        				   for (BigInteger idx = bigInt1; idx.compareTo(bigInt2) <= 0 ;        						                                                    ) {
+        				      XSInteger xsInteger_a = new XSInteger(idx);
+        				      resultSeq2.add(xsInteger_a);
+        				      
+        				      idx = idx.add(BigInteger.valueOf(1));
+        				   }
         			   }
         		   }
         		   else {

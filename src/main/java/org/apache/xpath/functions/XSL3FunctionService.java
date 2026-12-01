@@ -174,7 +174,7 @@ public class XSL3FunctionService {
 	/**
 	 * Method definition, to evaluate a function call referred within an 
 	 * XPath expression, excluding XPath built-in function calls which 
-	 * are handled by their respective classes.
+	 * are evaluated by their respective classes.
 	 * 
 	 * @param xpathExpr                   An XPath expression object
 	 * @param transformerImpl             An XSL transformation TransformerImpl object
@@ -2044,12 +2044,12 @@ public class XSL3FunctionService {
 			argSequence.add((XObject)obj_1);
 		}
     	
-    	Object obj = dataType.newInstance();
+    	Object xsDataTyeObj1 = dataType.newInstance();
     	
-    	Method method = dataType.getMethod("constructor", new Class[] { ResultSequence.class });
-    	evalResultSequence = (ResultSequence)(method.invoke(obj, new Object[] { argSequence }));
+    	Method method = dataType.getMethod(Constants.CONSTRUCTOR_STR, new Class[] { ResultSequence.class });
+    	evalResultSequence = (ResultSequence)(method.invoke(xsDataTyeObj1, new Object[] { argSequence }));
 
-		evalResult = evalResultSequence.item(0);
+		evalResult = evalResultSequence.item(0);		
     	
     	return evalResult;
     }

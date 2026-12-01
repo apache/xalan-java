@@ -101,6 +101,9 @@ public class Keywords
   /** Any node test string. */
   static final String NODETYPE_NODE_STRING = "node";
   
+  /** xdm item type test string. */
+  static final String ITEM_TYPE_STRING = "item";
+  
   /** Context item node test string. Added for XSLT 3.0. */
   private static final String NODETYPE_CONTEXT_ITEM_STRING = ".";
   
@@ -856,23 +859,11 @@ public class Keywords
    * such information.
    */
   
-  public static final String MAP = "map";
+  public static final String MAP = "map", ARRAY = "array";
   
-  public static final String ARRAY = "array";
+  public static final String LET = "let", SOME = "some", EVERY = "every", SATISFIES = "satisfies", FOR = "for", RETURN = "return";
   
-  public static final String LET = "let";
-  
-  public static final String SOME = "some";
-  
-  public static final String EVERY = "every";
-  
-  public static final String FOR = "for";
-  
-  public static final String IF = "if";
-  
-  public static final String THEN = "then";
-  
-  public static final String ELSE = "else";
+  public static final String IF = "if", THEN = "then", ELSE = "else";
   
   public static final String TO = "to";
   
@@ -880,11 +871,7 @@ public class Keywords
   
   public static final String PERMUTE = "permute";
   
-  public static final String UNION = "union";
-  
-  public static final String INTERSECT = "intersect";
-  
-  public static final String EXCEPT = "except";
+  public static final String UNION = "union", INTERSECT = "intersect", EXCEPT = "except";
   
   public static final String NEXT = "next";        
   
@@ -892,59 +879,21 @@ public class Keywords
   
   public static final String FUNCTION = "function";
   
-  public static final String PLUS = "+";
-  
-  public static final String MINUS = "-";
-  
-  public static final String MULT = "*";
-  
-  public static final String DIV = "div";
-  
-  public static final String MOD = "mod";
-  
-  public static final String IDIV = "idiv";
+  public static final String PLUS = "+", MINUS = "-", MULT = "*", DIV = "div", MOD = "mod", IDIV = "idiv";
   
   public static final String EQUAL = "=";
   
-  public static final String VC_EQ = "eq";
-  
-  public static final String VC_NE = "ne";
-  
-  public static final String VC_LT = "lt";
-  
-  public static final String VC_GT = "gt";
-  
-  public static final String VC_LE = "le";
-  
-  public static final String VC_GE = "ge";
+  public static final String VC_EQ = "eq", VC_NE = "ne", VC_LT = "lt", VC_GT = "gt", VC_LE = "le", VC_GE = "ge";
   
   public static final String AS = "as";
   
   public static final String COLLATION = "collation";
   
-  public static final String RETURN = "return"; 
-  
-  public static final String SATISFIES = "satisfies";
-  
-  public static final String INSTANCE = "instance";
-  
-  public static final String OF = "of";
-  
-  public static final String CASTABLE = "castable";
-  
-  public static final String CAST = "cast";
-  
-  public static final String TREAT = "treat";
-  
-  public static final String ITEM = "item";
+  public static final String CASTABLE = "castable", CAST = "cast", TREAT = "treat", INSTANCE = "instance", OF = "of";
   
   public static final String EMPTY_SEQUENCE = "empty-sequence";
   
-  public static final String XPATH_ARROW_OP = "=>";
-  
-  public static final String XPATH_SIMPLE_MAP_OP = "!";
-  
-  public static final String Q_MARK = "?";     
+  public static final String XPATH_ARROW_OP = "=>", XPATH_SIMPLE_MAP_OP = "!", Q_MARK = "?";    
 
   
   static {	  

@@ -114,8 +114,7 @@ public class XSDouble extends XSNumericType {
             }
         }
         else if (xsAnyType instanceof XSDouble) {
-        	double dbl = ((XSDouble)xsAnyType).doubleValue();
-        	xsDoubleResult = new XSDouble(dbl);
+        	xsDoubleResult = (XSDouble)xsAnyType; 
         }
         else {
             xsDoubleResult = parseDouble(xsAnyType.stringValue());
