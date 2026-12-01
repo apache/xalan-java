@@ -17,6 +17,20 @@
   </description>
 
   <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-javadoc-plugin</artifactId>
+          <configuration>
+            <!-- Javadoc can run for this module on its own when another module
+                 looks for offline links. It does not need to load its own JAR. -->
+            <taglets combine.self="override"/>
+            <tagletArtifact combine.self="override"/>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
