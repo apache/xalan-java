@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-10-09T15:09:04Z" fail="3" name="call-template" pass="37" run="40" skipped="2" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-02T11:24:31Z" fail="1" name="call-template" pass="39" run="40" skipped="2" statusUnknown="0">
    <testResult status="pass" testName="call-template-0001"/>
    <testResult status="pass" testName="call-template-0101"/>
    <testResult status="pass" testName="call-template-0102"/>
@@ -15,11 +15,7 @@
    </testResult>
    <testResult status="pass" testName="call-template-0201"/>
    <testResult status="skipped" testName="call-template-0401" xsltVersion="XSLT 2.0/1.0 only test case"/>
-   <testResult status="fail" testName="call-template-0401a">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out&gt;&#13;
-  top-level-a&#13;
-&lt;/out&gt;</outResult>
-   </testResult>
+   <testResult status="pass" testName="call-template-0401a"/>
    <testResult status="pass" testName="call-template-0402"/>
    <testResult status="pass" testName="call-template-0501"/>
    <testResult status="pass" testName="call-template-0601"/>
@@ -45,8 +41,6 @@
    <testResult status="pass" testName="call-template-1803"/>
    <testResult status="pass" testName="call-template-1901"/>
    <testResult status="pass" testName="call-template-2001"/>
-   <testResult status="fail" testName="call-template-2101">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out&gt;test,pvar2 default data&lt;/out&gt;</outResult>
-   </testResult>
+   <testResult status="pass" testName="call-template-2101"/>
    <testResult status="pass" testName="call-template-2102"/>
 </testrun>

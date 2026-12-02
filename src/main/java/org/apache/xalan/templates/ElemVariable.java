@@ -65,7 +65,6 @@ import org.apache.xpath.functions.XPathDynamicFunctionCall;
 import org.apache.xpath.functions.XSL3ConstructorOrExtensionFunction;
 import org.apache.xpath.functions.XSL3FunctionService;
 import org.apache.xpath.functions.XSLFunctionBuilder;
-import org.apache.xpath.objects.XPath3FunctionItem;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XBoolean;
 import org.apache.xpath.objects.XBooleanStatic;
@@ -73,6 +72,7 @@ import org.apache.xpath.objects.XMLNodeCursorImpl;
 import org.apache.xpath.objects.XNodeSetForDOM;
 import org.apache.xpath.objects.XNumber;
 import org.apache.xpath.objects.XObject;
+import org.apache.xpath.objects.XPath3FunctionItem;
 import org.apache.xpath.objects.XPathArray;
 import org.apache.xpath.objects.XPathInlineFunction;
 import org.apache.xpath.objects.XPathMap;
@@ -541,6 +541,19 @@ public class ElemVariable extends ElemTemplateElement
     
     Expression selectExpression = null;
     
+    if (this instanceof ElemParam) {
+       if (getParentElem() instanceof ElemTemplate) {
+    	  ElemParam elemParam = (ElemParam)this;
+    	  
+    	  if (elemParam.getRequiredDeclared() && elemParam.getRequired()) {
+    		 if ((m_selectPattern == null) && (getFirstChildElem() == null)) {
+    			throw new TransformerException("XTSE0690 : An XSL template's required parameter '" + m_qname.toString() 
+    			                                                                                   + "' is supplied with no value.", srcLocator); 
+    		 }
+    	  }
+       }
+    }
+    
     if (m_isTopLevel) {
 		Expression expr1 = getXslToplevelVariableValue(transformer, sourceNode, xctxt, srcLocator);
 		
@@ -989,7 +1002,7 @@ public class ElemVariable extends ElemTemplateElement
            }
         }
       }
-      else if (getFirstChildElem() == null) {
+      else if (getFirstChildElem() == null) {    	  
           var = XString.EMPTYSTRING;
       }      
       else {
@@ -1622,12 +1635,13 @@ public class ElemVariable extends ElemTemplateElement
 	  // Cannot have content and select both
 	  if (m_selectPattern != null)
 	  {
-		  SourceLocator srcLocator = m_selectPattern.getLocator();	
+		  SourceLocator srcLocator = m_selectPattern.getLocator();
+		  
 		  Integer lineNo = srcLocator.getLineNumber();
 		  Integer colNo = srcLocator.getColumnNumber();
 
 		  error(XSLTErrorResources.ER_CANT_HAVE_CONTENT_AND_SELECT_LOC_AWARE, 
-				                                           new Object[]{lineNo, colNo, "xsl:" + this.getNodeName()});
+				                                                           new Object[]{lineNo, colNo, "xsl:" + this.getNodeName()});
 		  return null;
 	  }
 	  

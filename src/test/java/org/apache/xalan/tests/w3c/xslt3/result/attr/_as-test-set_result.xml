@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-11-07T11:20:55Z" fail="12" name="as" pass="93" run="105" skipped="99" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-02T11:24:33Z" fail="11" name="as" pass="94" run="105" skipped="99" statusUnknown="0">
    <testResult status="pass" testName="as-0101"/>
    <testResult status="pass" testName="as-0102"/>
    <testResult status="pass" testName="as-0103"/>
@@ -123,9 +123,7 @@
    <testResult status="fail" testName="as-1404"/>
    <testResult status="pass" testName="as-1405"/>
    <testResult status="fail" testName="as-1501"/>
-   <testResult status="fail" testName="as-1601">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;5</outResult>
-   </testResult>
+   <testResult status="pass" testName="as-1601"/>
    <testResult status="pass" testName="as-1602"/>
    <testResult feature="schema_aware" status="skipped" testName="as-1701"/>
    <testResult feature="schema_aware" status="skipped" testName="as-1702"/>

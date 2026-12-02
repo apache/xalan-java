@@ -55,11 +55,11 @@ public class ProcessorTemplateElem extends XSLTElementProcessor
   /**
    * Receive notification of the start of an element.
    *
-   * @param handler non-null reference to current StylesheetHandler that is constructing the Templates.
-   * @param uri The Namespace URI, or an empty string.
+   * @param handler non-null reference to current StylesheetHandler that is constructing the Templates
+   * @param uri An XML namespace uri, or an empty string
    * @param localName The local name (without prefix), or empty string if not namespace processing.
-   * @param rawName The qualified name (with prefix).
-   * @param attributes The specified or defaulted attributes.
+   * @param rawName The qualified name (with prefix)
+   * @param attributes The specified or defaulted attributes
    */
   public void startElement(
           StylesheetHandler handler, String uri, String localName, String rawName, Attributes attributes)
@@ -80,7 +80,7 @@ public class ProcessorTemplateElem extends XSLTElementProcessor
 				throw new org.xml.sax.SAXException("XTSE0090 : An attribute {http://www.w3.org/1999/XSL/Transform}xpath-default-namespace cannot "
 						                                                                                                                 + "appear on an XSL stylesheet element within namespace "
 						                                                                                                                 + "http://www.w3.org/1999/XSL/Transform.");
-			}
+			}			
 		 }
 	  }
 	  
@@ -119,7 +119,7 @@ public class ProcessorTemplateElem extends XSLTElementProcessor
 			  elem.setLocaterInfo(handler.getLocator());
 			  elem.setPrefixes(handler.getNamespaceSupport());
 
-			  verifyXSLAllowedAttributes(localName, attributes, elem, handler);
+			  verifyXSLAllowedAttributes(localName, uri, attributes, elem, handler);
 		  }
 		  catch (InstantiationException ie)
 		  {
@@ -278,33 +278,72 @@ public class ProcessorTemplateElem extends XSLTElementProcessor
   }
   
   /**
-   * Method definition to verify attributes that can be present on 
-   * specific XSLT instructions as per XSLT 3.0 specification.
+   * Method definition, to verify whether the supplied XSL stylesheet instruction
+   * reference from within an XSL stylesheet, may have one or more supplied attributes.
    * 
    * @param localName					An XSLT instruction's local name for an instruction
    *                                    that is present within the stylesheet.
+   * @param uri                         An XML namespace uri, or an empty string
    * @param attributes					XSLT instruction whose local name is localName, it's 
    *                                    attributes that are present within the stylesheet.	
    * @param elem 
    * @param handler 
    */
-  private void verifyXSLAllowedAttributes(String localName, Attributes attributes, ElemTemplateElement elem, StylesheetHandler handler) 
-		                                                                      throws org.xml.sax.SAXException {
-	  if ((Constants.ELEMNAME_FOREACHGROUP_STRING).equals(localName) || (Constants.ELEMNAME_COPY_OF_STRING).equals(localName)) {
-		  int attrCount = attributes.getLength();
-		  if (attrCount > 0) {
-			  XSLTElementDef elemDef = getElemDef();
+  private void verifyXSLAllowedAttributes(String localName, String uri, Attributes attributes, ElemTemplateElement elem, StylesheetHandler handler) 
+		                                                                      throws org.xml.sax.SAXException {	  
+	  int attrCount = attributes.getLength();
+
+	  if (attrCount > 0) {
+		  XSLTElementDef elemDef = getElemDef();
+
+		  boolean attr1 = false;
+		  boolean attr2 = false;
+
+		  if ((Constants.S_XSLNAMESPACEURL).equals(uri)) {
 			  for (int idx = 0; idx < attrCount; idx++) {
-				  String attrLocalName = attributes.getLocalName(idx);
+				  String attrLocalName = attributes.getLocalName(idx);				 
+
 				  XSLTAttributeDef attrDef = elemDef.getAttributeDef(null, attrLocalName);
-				  if (attrDef == null) {
+
+				  if (attrDef != null) {						  						  
+					  if ((Constants.ELEMNAME_PARAMVARIABLE_STRING).equals(localName)) {
+						  if ((Constants.ATTRVAL_REQUIRED).equals(attrLocalName)) {
+							  String attrValue = attributes.getValue(attrLocalName);						  						  
+
+							  if ((Constants.ATTRVAL_LITERAL_YES).equals(attrValue)) {
+								  attr1 = true;
+
+								  if (attr2) {
+									  TransformerException te = new TransformerException("XTSE0010 : An XSL instruction 'xsl:param' with attribute required's value 'yes' "
+																																   + "cannot supply a default value with "
+																																   + "attribute 'select'.", elem);					  
+
+									  handler.error(XSLTErrorResources.ER_FAILED_CREATING_ELEMTMPL, null, te);
+								  }							  
+							  }
+						  }
+						  else if ((Constants.ATTRNAME_SELECT).equals(attrLocalName)) {
+							  attr2 = true;
+
+							  if (attr1) {
+								  TransformerException te = new TransformerException("XTSE0010 : An XSL instruction 'xsl:param' with attribute required's value 'yes' "
+																															   + "cannot supply a default value with "
+																															   + "attribute 'select'.", elem);					  
+
+								  handler.error(XSLTErrorResources.ER_FAILED_CREATING_ELEMTMPL, null, te); 
+							  }
+						  }
+					  }
+				  }
+				  else {
 					  TransformerException te = new TransformerException("XTSE0090 : An attribute '" + attrLocalName + "' is not allowed "
-							  															          + "to appear on XSL element \"" + localName + "\".", elem);					  
+																													 + "to appear on XSL instruction "
+																													 + "xsl:\"" + localName + "\".", elem);					  
 					  handler.error(XSLTErrorResources.ER_FAILED_CREATING_ELEMTMPL, null, te);
 				  }
 			  }
 		  }
 	  }
-  }
+   }
   
 }

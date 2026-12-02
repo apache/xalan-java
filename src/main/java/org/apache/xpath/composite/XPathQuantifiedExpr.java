@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.Map;
 import java.util.Vector;
+import java.util.regex.Matcher;
 
 import javax.xml.transform.SourceLocator;
 import javax.xml.transform.TransformerException;
@@ -275,39 +276,55 @@ public class XPathQuantifiedExpr extends Expression {
            boolean isProcessed = false;
            
            if (idx2 != -1) {
-        	  String xpathLhsStr = varBindingXPathStr.substring(0, idx2);
-        	  String xpathRhsStr = varBindingXPathStr.substring(idx2 + 1);
+        	  String xpathPrefixStr = varBindingXPathStr.substring(0, idx2);
+        	  String xpathSuffixStr = varBindingXPathStr.substring(idx2 + 1);
          	  
-        	  if (!(xpathLhsStr.endsWith(XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI) || 
-																	         			 xpathLhsStr.endsWith(XPathStaticContext.XPATH_BUILT_IN_MATH_FUNCS_NS_URI) ||
-																	         			 xpathLhsStr.endsWith(XPathStaticContext.XPATH_BUILT_IN_MAP_FUNCS_NS_URI) ||
-																	         			 xpathLhsStr.endsWith(XPathStaticContext.XPATH_BUILT_IN_ARRAY_FUNCS_NS_URI))) {         		 
-       		     if (!XPathParser.isStrHasXPathAxisNamePrefix(xpathRhsStr) && (xpathRhsStr.endsWith("()") || xpathRhsStr.endsWith("(.)"))) {    		  
-       		    	XPath xpathLhsObj = new XPath(xpathLhsStr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
+        	  if (!(xpathPrefixStr.endsWith(XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI) || 
+																	         			      xpathPrefixStr.endsWith(XPathStaticContext.XPATH_BUILT_IN_MATH_FUNCS_NS_URI) ||
+																	         			      xpathPrefixStr.endsWith(XPathStaticContext.XPATH_BUILT_IN_MAP_FUNCS_NS_URI) ||
+																	         			      xpathPrefixStr.endsWith(XPathStaticContext.XPATH_BUILT_IN_ARRAY_FUNCS_NS_URI))) {         		 
+        		  // A simple function call regex pattern
+        		  java.util.regex.Pattern pattern = java.util.regex.Pattern.compile(".*\\(.*\\)");
+       		      
+        		  Matcher matcher = pattern.matcher(xpathSuffixStr);
+        		  
+        		  if (!XPathParser.isStrHasXPathAxisNamePrefix(xpathSuffixStr) && matcher.matches()) {    		  
+       		    	XPath xpathPrefixObj = new XPath(xpathPrefixStr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
        		    	
        		    	if (m_vars != null) {
        		    		if (!m_xpathVarList.contains(varQName)) {
              			   m_xpathVarList.add(varQName);
              		    }
        		    		
-       		    		xpathLhsObj.fixupVariables(m_vars, m_globals_size);
+       		    		xpathPrefixObj.fixupVariables(m_vars, m_globals_size);
        		        }
        		    	
-       		    	XObject xpathLhsResult = xpathLhsObj.execute(xctxt, sourceNode, xctxt.getNamespaceContext());
+       		    	XObject xpathPrefixResult = xpathPrefixObj.execute(xctxt, sourceNode, xctxt.getNamespaceContext());
        		    	
-       		    	XPath xpathRhsObj = new XPath(xpathRhsStr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
+       		    	XPath xpathSuffixObj = new XPath(xpathSuffixStr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
        		    	
-       		    	if (xpathLhsResult instanceof XMLNodeCursorImpl) {
+       		    	if (xpathPrefixResult instanceof XMLNodeCursorImpl) {
        		    	   isProcessed = true;
-       		    	   XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)xpathLhsResult;
        		    	   
-       		    	   DTMCursorIterator dtmCursorIter = xmlNodeCursorImpl.iter();
+       		    	   XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)xpathPrefixResult;
+       		    	   
+       		    	   DTMCursorIterator dtmCursorIterator = xmlNodeCursorImpl.iter();
        		    	   
        		    	   int nextNode = DTM.NULL;
        		    	   
-       		    	   while ((nextNode = dtmCursorIter.nextNode()) != DTM.NULL) {
-       		    		   XObject xpathRhsResult = xpathRhsObj.execute(xctxt, nextNode, xctxt.getNamespaceContext());
-       		    		   resultSeq2.add(xpathRhsResult);
+       		    	   while ((nextNode = dtmCursorIterator.nextNode()) != DTM.NULL) {
+       		    		   XObject xpathSuffixResult = null;
+       		    		   
+       		    		   try {
+       		    			  xctxt.pushCurrentNode(nextNode);
+       		    		      
+       		    			  xpathSuffixResult = xpathSuffixObj.execute(xctxt, nextNode, xctxt.getNamespaceContext());
+       		    		   }
+       		    		   finally {
+       		    			  xctxt.popCurrentNode(); 
+       		    		   }
+       		    		   
+       		    		   resultSeq2.add(xpathSuffixResult);
        		    	   }
        		    	}
        		     } 

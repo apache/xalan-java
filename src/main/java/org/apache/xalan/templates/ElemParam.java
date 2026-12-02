@@ -23,6 +23,7 @@ import java.util.List;
 import javax.xml.transform.SourceLocator;
 import javax.xml.transform.TransformerException;
 
+import org.apache.xalan.res.XSLTErrorResources;
 import org.apache.xalan.transformer.TransformerImpl;
 import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xml.utils.QName;
@@ -215,6 +216,7 @@ public class ElemParam extends ElemVariable
        XObject var = vars.getLocalVariable(xctx, m_index);
        String tunnelValStr = var.getTunnel();
  	   QName tunnelParamQName = var.getQName(); 	  
+ 	   
  	   if (m_qname.equals(tunnelParamQName) && !XslTransformEvaluationHelper.isTunnelAttributeYes(m_tunnelAttr) && 
  			                                               XslTransformEvaluationHelper.isTunnelAttributeYes(tunnelValStr)) {
  		  vars.setLocalVariable(m_index, null);
@@ -242,20 +244,17 @@ public class ElemParam extends ElemVariable
         	if (getParentElem() instanceof ElemTemplate) {        		
         		org.apache.xpath.XPath selectXPathObj = getSelect();
         		ElemTemplateElement elemTemplateElem = getFirstChildElem();
+        		
         		if (!m_required && (selectXPathObj == null) && (elemTemplateElem == null)) {
         			// Set the value of xsl:template parameter, to the default value i.e an empty sequence
         		    transformer.getXPathContext().getVarStack().setLocalVariable(m_index, new ResultSequence());
         		}
         		else {
-        			throw new TransformerException("XTDE0700 : No value supplied for the required parameter $" + m_qname.toString() + ". "
-												        					+ "A value is required for the parameter because the"
-												        					+ " default value is not a valid instance of the required type.", srcLocator);
+        			throw ex;
         		}
         	}
         	else {
-	        	throw new TransformerException("XTTE0590 : The value to parameter '" + m_qname.toString() + "' cannot be assigned. "
-															                    + "Either the parameter's input is not available or parameter's value "
-															                    + "cannot be cast to an expected type.", srcLocator);
+        		throw ex;
         	}
         }	
     }
@@ -266,6 +265,7 @@ public class ElemParam extends ElemVariable
     		try {
     			XObject var = transformer.getXPathContext().getVarStack().getLocalVariable(xctx, m_index);
     			var = XPathSequenceTypeSupport.castXdmValueToAnotherType(var, asAttrVal, null, transformer.getXPathContext());
+    			
     			if (var == null) {
     				throw new TransformerException("XTTE0590 : The required item type of the value of parameter " + 
     						                                     m_qname.toString() + " is " + asAttrVal + ". The supplied value "
@@ -285,14 +285,46 @@ public class ElemParam extends ElemVariable
   }
   
   /**
+   * Add a child to the child list. If the select attribute
+   * is present, an error will be raised.
+   *
+   * @param elem New element to append to this element's children list
+   *
+   * @return null if the select attribute was present, otherwise the 
+   * child just added to the child list 
+   */
+  public ElemTemplateElement appendChild(ElemTemplateElement elem)
+  {	  
+	  	  	  	  
+	  if (!m_required_declared && !(getParentElem() instanceof ElemFunction)) {
+		 m_required = false; 
+	  }
+	  
+	  if (m_required) {
+		  SourceLocator srcLocator = this;
+		  
+		  Integer lineNo = srcLocator.getLineNumber();
+		  Integer colNo = srcLocator.getColumnNumber();
+
+		  error(XSLTErrorResources.ER_PARAM_1, new Object[]{lineNo, colNo, "xsl:" + this.getNodeName()});
+		  
+		  return null; 
+	  }
+	  
+	  return super.appendChild(elem);
+  }
+  
+  /**
    * Method definition to check, whether a string value is
    * a valid XSLT tunnel attribute value.
    */
   private boolean isValidTunnelParamValue(String strVal) {
-	 boolean result = false;
+	 
+	  boolean result = false;
 	 
 	 String[] allowedValuesStr = new String [] {"yes", "true", "1", "no", "false", "0"};
 	 List<String> strList = Arrays.asList(allowedValuesStr);
+	 
 	 result = strList.contains(strVal);
 	 
 	 return result;

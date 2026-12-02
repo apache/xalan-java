@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<testResult dateTime="2026-12-01T11:46:09Z" desc="W3C XSLT 3.0 test suite results" fail="819" pass="4015" run="4837" skipped="613" success="83.01%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
+<testResult dateTime="2026-12-02T11:25:33Z" desc="W3C XSLT 3.0 test suite results" fail="807" pass="4027" run="4837" skipped="613" success="83.25%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
   <attr>
-    <as fail="12" pass="93" run="105" skipped="99" success="88.57%"/>
+    <as fail="11" pass="94" run="105" skipped="99" success="89.52%"/>
     <avt fail="0" pass="34" run="34" skipped="1" success="100.0%"/>
     <disable-output-escaping fail="5" pass="22" run="27" skipped="5" success="81.48%"/>
     <expand-text fail="0" pass="59" run="59" skipped="3" success="100.0%"/>
@@ -18,7 +18,7 @@
     <function fail="9" pass="78" run="87" skipped="23" success="89.66%"/>
     <global-context-item fail="4" pass="10" run="14" skipped="0" success="71.43%"/>
     <package fail="29" pass="25" run="54" skipped="18" success="46.3%"/>
-    <param fail="14" pass="16" run="30" skipped="1" success="53.33%"/>
+    <param fail="5" pass="25" run="30" skipped="1" success="83.33%"/>
     <strip-space fail="8" pass="18" run="26" skipped="4" success="69.23%"/>
     <template fail="0" pass="6" run="6" skipped="0" success="100.0%"/>
     <variable fail="12" pass="91" run="103" skipped="5" success="88.35%"/>
@@ -49,7 +49,7 @@
     <analyze-string fail="8" pass="45" run="53" skipped="5" success="84.91%"/>
     <apply-templates fail="14" pass="23" run="37" skipped="13" success="62.16%"/>
     <attribute fail="11" pass="11" run="23" skipped="7" success="47.83%"/>
-    <call-template fail="3" pass="37" run="40" skipped="2" success="92.5%"/>
+    <call-template fail="1" pass="39" run="40" skipped="2" success="97.5%"/>
     <choose fail="2" pass="52" run="54" skipped="1" success="96.3%"/>
     <construct-node fail="10" pass="24" run="34" skipped="0" success="70.59%"/>
     <copy fail="48" pass="77" run="125" skipped="23" success="61.6%"/>

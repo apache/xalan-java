@@ -2620,15 +2620,18 @@ public class TransformerImpl extends Transformer implements Runnable, DTMWSFilte
           
           if (initTemplateName != null) {        	         	 
         	 QName initTemplateQName = null;         	 
+        	 
         	 if ((Constants.XSL_INITIAL_TEMPLATE_DEFAULT_NAME).equals(initTemplateName)) {
         		 initTemplateQName = new QName(Constants.S_XSLNAMESPACEURL, "initial-template"); 
         	 }
         	 else {        		         		 
         		 int a = initTemplateName.indexOf('{');
         		 int b = initTemplateName.indexOf('}');
+        		 
         		 if ((a != -1) && (b != -1) && (a < b)) {
         			String nsUri = initTemplateName.substring(a + 1, b);
         			String prefix = initTemplateName.substring(b + 1);
+        			
         			initTemplateQName = new QName(nsUri, prefix);
         		 }
         		 else {
@@ -2638,14 +2641,33 @@ public class TransformerImpl extends Transformer implements Runnable, DTMWSFilte
         	 
              template = m_stylesheetRoot.getTemplateComposed(initTemplateQName);
              
-             if (template != null) {            	             	             	 
+             if (template != null) {
             	 m_xcontext.pushNamespaceContext(template);
             	 pushElemTemplateElement(template);
                  m_xcontext.pushCurrentNode(child);
                  pushPairCurrentMatched(template, child);
+                 
+            	 ElemParam[] elemParamArr = template.getElemParamArray();
+            	 
+            	 if (elemParamArr != null) {
+            		 int size1 = elemParamArr.length;
+
+            		 for (int idx = 0; idx < size1; idx++) {
+            			 ElemParam elemParam = elemParamArr[idx];
+
+            			 if (elemParam.getRequiredDeclared()) {
+            				 if (elemParam.getRequired()) {
+            					throw new TransformerException("XTDE0700 : An XSL stylesheet initial named template cannot specify "
+            							                                                                           + "a parameter with "
+            							                                                                           + "required='yes'.", template);
+            				 }
+            			 }
+            		 }
+            	 }            	             	 
                                                                   	                	
                  if (((Stylesheet)m_stylesheetRoot).isXslPackage()) {
                 	 String xslTemplateVisibility = template.getVisibility();
+                	 
                 	 if (!Constants.ATTRVAL_PUBLIC.equals(xslTemplateVisibility)) {
                 		 throw new TransformerException("XTDE0040 : An XSL stylesheet initial template attribute \"visibility\"'s "
                 		 		                                                                             + "value is not 'public'. This must be "
@@ -2660,10 +2682,13 @@ public class TransformerImpl extends Transformer implements Runnable, DTMWSFilte
            	     m_xcontext.getVarStack().link(template.m_frameSize);
            	     
            	     XPath useWhenExpr = template.getUseWhen();           	     
+           	     
            	     if (useWhenExpr != null) { 
            	    	 boolean result1 = ((ElemTemplateElement)template).isXPathExpressionStatic(useWhenExpr.getExpression());
+           	    	 
            	    	 if (result1) {
            	    		 XObject xObj = useWhenExpr.execute(xctxt, sourceNode, xctxt.getNamespaceContext());           	    	 
+           	    		 
            	    		 if (xObj.bool()) {
            	    			 if (XslTransformData.m_xsl_message_rSeq == null) {
            	    				 // An XSL stylesheet doesn't contain xsl:message
@@ -2736,12 +2761,15 @@ public class TransformerImpl extends Transformer implements Runnable, DTMWSFilte
           }
           else {
         	  QName mode = null;        	  
+        	  
         	  if (m_init_mode_name != null) {
         		 mode = new QName(m_init_mode_name);
         		 Stylesheet stylesheet = (Stylesheet)m_stylesheetRoot;
+        		 
         		 if (stylesheet.isXslPackage() && !Constants.ATTRVAL_UNNAMED_PREFIX.equals(m_init_mode_name)) {
         		    ElemMode elemMode = stylesheet.getElemMode(mode);
         		    String modeVisibility = elemMode.getVisibility();
+        		    
         		    if (!Constants.ATTRVAL_PUBLIC.equals(modeVisibility)) {
         		       throw new TransformerException("XTDE0045 : An XSL stylesheet, initial mode must be 'public' "
         		       		                                                                          + "within XSL stylesheet 'package' element.", elemMode);
@@ -2767,9 +2795,11 @@ public class TransformerImpl extends Transformer implements Runnable, DTMWSFilte
         	if ((initTemplateName != null) && (template != null)) {        		        	
         		m_xcontext.getVarStack().unlink();        	
         		m_xcontext.popCurrentNode();
+        		
         		if (!isApplyImports) {
         			m_xcontext.popContextNodeList();
         		}
+        		
         		popCurrentMatched();
         		popElemTemplateElement();
         	}

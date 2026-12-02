@@ -414,7 +414,8 @@ public class XSLTErrorResources extends ListResourceBundle
   public static final String ER_CANT_HAVE_CONTENT_AND_SELECT = 
      "ER_CANT_HAVE_CONTENT_AND_SELECT";
   public static final String ER_CANT_HAVE_CONTENT_AND_SELECT_LOC_AWARE = 
-     "ER_CANT_HAVE_CONTENT_AND_SELECT_LOC_AWARE";		  
+     "ER_CANT_HAVE_CONTENT_AND_SELECT_LOC_AWARE";
+  public static final String ER_PARAM_1 = "ER_PARAM_1";
   public static final String ER_INVALID_SET_PARAM_VALUE = "ER_INVALID_SET_PARAM_VALUE";    
   public static final String ER_SET_FEATURE_NULL_NAME =
   	"ER_SET_FEATURE_NULL_NAME";
@@ -1236,6 +1237,9 @@ public class XSLTErrorResources extends ListResourceBundle
     
     { ER_CANT_HAVE_CONTENT_AND_SELECT_LOC_AWARE,
      "Line : {0}, Column : {1}. The {2} element must not have both content and a select attribute."},
+    
+    { ER_PARAM_1,
+     "XTSE0010: Line : {0}, Column : {1}. The {2} element must not have both required='yes' and content."},
 
     // Note to translators:  This message indicates that the value argument
     // of setParameter must be a valid Java Object.

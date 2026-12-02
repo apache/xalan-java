@@ -13723,6 +13723,7 @@ public class XPathParser
 	   
 	   if (idx != -1) {
 		   String xpathAxisStrValue = xpathStr.substring(0, idx);
+		   
 		   switch (xpathAxisStrValue) {
 		   case Keywords.FROM_ANCESTORS_STRING:
 			   result = true;
