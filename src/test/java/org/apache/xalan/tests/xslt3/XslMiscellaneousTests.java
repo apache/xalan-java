@@ -29,7 +29,7 @@ import org.junit.Test;
  * 
  * @xsl.usage advanced
  */
-public class XslMiscTests extends XslTransformTestsUtil {        
+public class XslMiscellaneousTests extends XslTransformTestsUtil {        
     
     private static final String XSL_TRANSFORM_INPUT_DIRPATH = XSLTestConstants.XSL_TRANSFORM_INPUT_DIRPATH_PREFIX + "xsl_misc/";
     
@@ -48,7 +48,7 @@ public class XslMiscTests extends XslTransformTestsUtil {
     }
 
     @Test
-    public void xslMiscTest1() {
+    public void xslMiscellaneousTest1() {
         String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test1.xml"; 
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test1.xsl";
         
@@ -58,7 +58,7 @@ public class XslMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslMiscTest2() {
+    public void xslMiscellaneousTest2() {
         String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test2.xml"; 
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test2.xsl";
         
@@ -68,7 +68,7 @@ public class XslMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslMiscTest3() {
+    public void xslMiscellaneousTest3() {
         String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test3.xml"; 
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test3.xsl";
         
@@ -78,7 +78,7 @@ public class XslMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslMiscTest4() {
+    public void xslMiscellaneousTest4() {
         String xmlFilePath = null;
         
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test4.xsl";
@@ -91,7 +91,7 @@ public class XslMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslMiscTest5() {
+    public void xslMiscellaneousTest5() {
         String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test5.xml"; 
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test5.xsl";
         
@@ -101,7 +101,7 @@ public class XslMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslMiscTest6() {
+    public void xslMiscellaneousTest6() {
         String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test6.xml"; 
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test6.xsl";
         
@@ -111,7 +111,7 @@ public class XslMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslMiscTest7() {
+    public void xslMiscellaneousTest7() {
         String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test6.xml"; 
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test7.xsl";
         
@@ -121,7 +121,7 @@ public class XslMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslMiscTest8() {
+    public void xslMiscellaneousTest8() {
         String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test6.xml"; 
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test8.xsl";
         
@@ -131,7 +131,7 @@ public class XslMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslMiscTest9() {
+    public void xslMiscellaneousTest9() {
         String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test5.xml"; 
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test9.xsl";
         
@@ -141,7 +141,7 @@ public class XslMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslMiscTest10() {
+    public void xslMiscellaneousTest10() {
         String xmlFilePath = null;        
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test10.xsl";
         
@@ -153,7 +153,7 @@ public class XslMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslMiscTest11() {
+    public void xslMiscellaneousTest11() {
     	String xmlFilePath = null;    	
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test11.xsl";
         
@@ -165,7 +165,7 @@ public class XslMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslMiscTest12() {
+    public void xslMiscellaneousTest12() {
     	String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test12.xsl";    	
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test12.xsl";
         
@@ -175,7 +175,7 @@ public class XslMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslMiscTest13() {
+    public void xslMiscellaneousTest13() {
     	String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "collection_001.xsl";    	
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "collection_001.xsl";
         
@@ -185,7 +185,7 @@ public class XslMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslMiscTest14() {
+    public void xslMiscellaneousTest14() {
     	String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "collection_002.xsl";    	
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "collection_002.xsl";
         
@@ -195,7 +195,7 @@ public class XslMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslMiscTest15() {
+    public void xslMiscellaneousTest15() {
     	String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "json_to_xml1.xsl";    	
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "json_to_xml1.xsl";
         
@@ -207,7 +207,7 @@ public class XslMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslMiscTest16() {
+    public void xslMiscellaneousTest16() {
     	String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "xpath_bool_1.xsl";    	
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "xpath_bool_1.xsl";
         
@@ -219,7 +219,7 @@ public class XslMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslMiscTest17() {
+    public void xslMiscellaneousTest17() {
     	String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "xpath_bool_2.xsl";    	
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "xpath_bool_2.xsl";
         
@@ -231,7 +231,7 @@ public class XslMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslMiscTest18() {
+    public void xslMiscellaneousTest18() {
     	String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "xpath_bool_3.xsl";    	
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "xpath_bool_3.xsl";
         
@@ -243,7 +243,7 @@ public class XslMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslMiscTest19() {
+    public void xslMiscellaneousTest19() {
     	String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test13.xsl";    	
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test13.xsl";
         
@@ -253,7 +253,7 @@ public class XslMiscTests extends XslTransformTestsUtil {
     }
     
     @Test
-    public void xslMiscTest20() {
+    public void xslMiscellaneousTest20() {
     	String xmlFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test14.xsl";    	
         String xslFilePath = XSL_TRANSFORM_INPUT_DIRPATH + "test14.xsl";
         

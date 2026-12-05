@@ -37,13 +37,13 @@ import org.apache.xpath.XPathContext;
 import org.apache.xpath.axes.LocPathIterator;
 import org.apache.xpath.functions.Function2Args;
 import org.apache.xpath.functions.WrongNumberArgsException;
-import org.apache.xpath.objects.XPathInlineFunctionParameter;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XBoolean;
 import org.apache.xpath.objects.XBooleanStatic;
 import org.apache.xpath.objects.XMLNodeCursorImpl;
 import org.apache.xpath.objects.XObject;
 import org.apache.xpath.objects.XPathInlineFunction;
+import org.apache.xpath.objects.XPathInlineFunctionParameter;
 import org.apache.xpath.operations.Variable;
 import org.apache.xpath.patterns.NodeTest;
 import org.apache.xpath.res.XPATHErrorResources;
@@ -114,7 +114,7 @@ public class FuncFilter extends Function2Args {
 	   if (m_arg1 instanceof XPathInlineFunction) {
 		   XPathInlineFunction inlineFuncArg = (XPathInlineFunction)m_arg1;
 
-		   validateInlineFunctionParamCardinality(inlineFuncArg, srcLocator);
+		   verifyInlineFunctionParamCardinality(inlineFuncArg, srcLocator);
 
 		   if (xObjectArg != null && !(xObjectArg instanceof ResultSequence)) {
 			   xObjectArg = castSingletonItemToResultSequence(xObjectArg); 
@@ -139,7 +139,7 @@ public class FuncFilter extends Function2Args {
 		   if (arg1VarValue instanceof XPathInlineFunction) {
 			   XPathInlineFunction inlineFuncArg = (XPathInlineFunction)arg1VarValue;
 
-			   validateInlineFunctionParamCardinality(inlineFuncArg, srcLocator);
+			   verifyInlineFunctionParamCardinality(inlineFuncArg, srcLocator);
 
 			   if (xObjectArg != null && !(xObjectArg instanceof ResultSequence)) {
 				   xObjectArg = castSingletonItemToResultSequence(xObjectArg); 
@@ -148,13 +148,11 @@ public class FuncFilter extends Function2Args {
 			   resultSeq = evaluateFnFilter(xctxt, xObjectArg, dtmIterArg, inlineFuncArg);   
 		   }
 		   else {
-			   throw new javax.xml.transform.TransformerException("FORG0006 : The second argument to function call fn:filter, "
-					   																						+ "is not a function item.", srcLocator);    
+			   throw new TransformerException("FORG0006 : An XPath 3.1 function 'filter' second argument is not a function.", srcLocator);    
 		   }
 	   }
 	   else {
-		   throw new javax.xml.transform.TransformerException("FORG0006 : The second argument to function call fn:filter, "
-				   																							+ "is not a function item.", srcLocator);               
+		   throw new TransformerException("FORG0006 : An XPath 3.1 function 'filter' second argument is not a function.", srcLocator);               
 	   }            
 
 	   funcEvaluationResult = resultSeq;
@@ -193,16 +191,18 @@ public class FuncFilter extends Function2Args {
       m_globals_size = globalsSize; 
   }
   
-  /*
-   * Validate the, number of function parameters, that the inline function is allowed to have for fn:filter.
+  /**
+   * Method definition, to verify the number of function parameters, that 
+   * an XPath 3.1 inline function expression is allowed to have for XPath 3.1 
+   * function fn:filter.
    */
-  private void validateInlineFunctionParamCardinality(XPathInlineFunction inlineFuncArg, SourceLocator srcLocator) throws 
+  private void verifyInlineFunctionParamCardinality(XPathInlineFunction inlineFuncArg, SourceLocator srcLocator) throws 
                                                                                                 javax.xml.transform.TransformerException {
       List<XPathInlineFunctionParameter> funcParamList = inlineFuncArg.getFuncParamList();
+      
       if (funcParamList.size() != 1) {
-          throw new javax.xml.transform.TransformerException("XPTY0004 : The function fn:filter is called with a function item argument having " + 
-                                                                                                      funcParamList.size() + " parameter(s). "
-                                                                                                      + "Expected 1.", srcLocator);   
+    	  throw new TransformerException("XPTY0004 : An XPath 3.1 function 'filter' second argument is a function that specifies " + funcParamList.size() + " parameters. "
+                                                                                                                                   + "Expected 1.", srcLocator);   
       }
   }
   
@@ -258,7 +258,7 @@ public class FuncFilter extends Function2Args {
                    }
                }
                else {
-                   throw new javax.xml.transform.TransformerException("XPTY0004 : The function fn:filter's function item argument "
+                   throw new TransformerException("XPTY0004 : The function fn:filter's function item argument "
                    		                                                                      + "when evaluated didn't produce a xs:boolean result.", srcLocator); 
                }
            }
@@ -295,7 +295,7 @@ public class FuncFilter extends Function2Args {
                    }
                }
                else {
-            	   throw new javax.xml.transform.TransformerException("XPTY0004 : The function fn:filter's function item argument "
+            	   throw new TransformerException("XPTY0004 : The function fn:filter's function item argument "
                                                                                                + "when evaluated didn't produce a xs:boolean result.", srcLocator);  
                }
            }
@@ -335,7 +335,7 @@ public class FuncFilter extends Function2Args {
                   }
               }
               else {
-            	  throw new javax.xml.transform.TransformerException("XPTY0004 : The function fn:filter's function item argument "
+            	  throw new TransformerException("XPTY0004 : The function fn:filter's function item argument "
                                                                                                          + "when evaluated didn't produce a xs:boolean result.", srcLocator);  
               }
           }
@@ -355,7 +355,7 @@ public class FuncFilter extends Function2Args {
                   }
               }
               else {
-            	  throw new javax.xml.transform.TransformerException("XPTY0004 : The function fn:filter's function item argument "
+            	  throw new TransformerException("XPTY0004 : The function fn:filter's function item argument "
                                                                                                          + "when evaluated didn't produce a xs:boolean result.", srcLocator);  
               }
           }		  

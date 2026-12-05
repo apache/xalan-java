@@ -41,11 +41,11 @@ import org.apache.xpath.composite.XPathNamedFunctionReference;
 import org.apache.xpath.functions.Function;
 import org.apache.xpath.functions.Function2Args;
 import org.apache.xpath.functions.WrongNumberArgsException;
-import org.apache.xpath.objects.XPathInlineFunctionParameter;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XMLNodeCursorImpl;
 import org.apache.xpath.objects.XObject;
 import org.apache.xpath.objects.XPathInlineFunction;
+import org.apache.xpath.objects.XPathInlineFunctionParameter;
 import org.apache.xpath.objects.XPathMap;
 import org.apache.xpath.operations.Variable;
 import org.apache.xpath.patterns.NodeTest;
@@ -190,8 +190,7 @@ public class FuncForEach extends Function2Args {
 			   result = evaluateFnForEach(xObj0, dtmIterArg, elemFunction, transformerImpl, xctxt); 
 		   }
 		   else {
-			   throw new javax.xml.transform.TransformerException("FORG0006 : An XPath 3.1 function 'for-each' second argument is "
-			   		                                                                                                              + "not a function item.", srcLocator);    
+			   throw new TransformerException("FORG0006 : An XPath 3.1 function 'for-each' second argument is not a function.", srcLocator);    
 		   }
 	   }
 	   else if (xObj1 instanceof XPathMap) {
@@ -212,17 +211,12 @@ public class FuncForEach extends Function2Args {
 			  
 			  return result;
 		   }
-		   else {
-			  // REVISIT : Whether xObj0 being an instance of XMLNodeCursorImpl, or of another 
-			  //           type should be considered? 
-			   
-			  throw new javax.xml.transform.TransformerException("FORG0006 : An XPath 3.1 function 'for-each' second argument is "
-                                                                                                                                 + "not a function item.", srcLocator);			   
+		   else {			   
+			  throw new TransformerException("FORG0006 : An XPath 3.1 function 'for-each' second argument is not a function.", srcLocator);			   
 		   }
 	   }
 	   else {
-		   throw new javax.xml.transform.TransformerException("FORG0006 : An XPath 3.1 function 'for-each' second argument is "
-                      																										  + "not a function item.", srcLocator);               
+		   throw new TransformerException("FORG0006 : An XPath 3.1 function 'for-each' second argument is not a function.", srcLocator);               
 	   }            
 
 	   return result;
@@ -259,17 +253,18 @@ public class FuncForEach extends Function2Args {
       m_globals_size = globalsSize; 
   }
   
-  /*
-   * Verify the, number of function parameters, that the inline function is allowed to have for fn:for-each.
+  /**
+   * Method definition, to verify the number of function parameters, that 
+   * an XPath 3.1 inline function expression is allowed to have for XPath 3.1 
+   * function fn:for-each.
    */
   private void verifyInlineFunctionParamCardinality(XPathInlineFunction inlineFuncArg, SourceLocator srcLocator) throws 
                                                                                                 javax.xml.transform.TransformerException {
       List<XPathInlineFunctionParameter> funcParamList = inlineFuncArg.getFuncParamList();
       
       if (funcParamList.size() != 1) {
-          throw new javax.xml.transform.TransformerException("XPTY0004 : An XPath 3.1 function 'for-each' function item argument specifies " + 
-					                                                                                                                         funcParamList.size() + " parameters. "
-					                                                                                                                         + "Expected 1.", srcLocator);   
+    	 throw new TransformerException("XPTY0004 : An XPath 3.1 function 'for-each' second argument is a function that specifies " + funcParamList.size() + " parameters. "
+                                                                                                                                    + "Expected 1.", srcLocator);   
       }
   }
   
@@ -351,7 +346,7 @@ public class FuncForEach extends Function2Args {
    }
   
   /**
-   * Evaluate XPath named function reference.
+   * Method definition, to evaluate an XPath 3.1 named function reference.
    */
   private ResultSequence evaluateNamedFunctionReference(XObject xObjectArg, DTMCursorIterator dtmIterArg, 
 		                                                XPathNamedFunctionReference namedFuncRef, XPathContext xctxt) 
@@ -407,9 +402,7 @@ public class FuncForEach extends Function2Args {
 			  resultSeq = evaluateFnForEach(xObjectArg, dtmIterArg, function, xctxt);
 		  } 
 		  catch (WrongNumberArgsException ex) {  
-			  throw new javax.xml.transform.TransformerException("XPTY0004 : Wrong number of arguments provided, "
-					                                           										+ "during function call " 
-					                                           										+ funcExpandedName + ".", srcLocator); 
+			  throw new TransformerException("XPTY0004 : Wrong number of arguments provided, during function call " + funcExpandedName + ".", srcLocator); 
 		  }               
 	  }
 
@@ -417,8 +410,9 @@ public class FuncForEach extends Function2Args {
    }
    
    /**
-    * Method definition to get the result of function call fn:for-each, when 
-    * function call's second argument is specified as named function reference.
+    * Method definition, to get the result of function call fn:for-each, when 
+    * function call's second argument is specified as XPath 3.1 named function 
+    * reference.
     */
    private ResultSequence evaluateFnForEach(XObject xObjectArg, DTMCursorIterator dtmIterArg, Function function, XPathContext xctxt) 
           								    		                      													 throws WrongNumberArgsException, TransformerException {
@@ -451,7 +445,7 @@ public class FuncForEach extends Function2Args {
    }
    
    /**
-    * Method definition to get the result of function call fn:for-each, when 
+    * Method definition, to get the result of function call fn:for-each, when 
     * function call's second argument is specified as an XSL stylesheet 
     * function reference.
     */

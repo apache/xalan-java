@@ -797,6 +797,15 @@ public class XslTransformEvaluationHelper {
 
     	String funcNameRef = nodeTest.getLocalName();
     	String funcNamespace = nodeTest.getNamespace();
+    	
+    	String funcExpandedNameStr = null;
+		
+		if (funcNamespace != null) {
+		   funcExpandedNameStr = "Q{" + funcNamespace + "}" + funcNameRef;  
+		}
+		else {
+		   funcExpandedNameStr = funcNameRef; 
+		}
 
     	ExpressionNode expressionNode = nodeTest.getExpressionOwner();
     	ExpressionNode stylesheetRootNode = null;
@@ -816,23 +825,29 @@ public class XslTransformEvaluationHelper {
     			int hashCharIdx = funcNameRef.indexOf('#');
     			String funcNameRef2 = funcNameRef.substring(0, hashCharIdx);
     			int funcArity = Integer.valueOf(funcNameRef.substring(hashCharIdx + 1));        		   
+    			
     			ElemTemplate elemTemplate = templateList.getXslFunction(new QName(funcNamespace, funcNameRef2), funcArity);        		   
     			
     			if (elemTemplate != null) {
     				result = (ElemFunction)elemTemplate;
+    				
     				int xslFuncDefnParamCount = result.getArity();                      
     				String str = funcNameRef.substring(hashCharIdx + 1);
     				int funcRefParamCount = (Integer.valueOf(str)).intValue();
     				
-    				if (funcRefParamCount != xslFuncDefnParamCount) {
-    					throw new javax.xml.transform.TransformerException("FORG0006 : An XPath named function reference " + funcNameRef + " cannot resolve to a function "
-    																													                 + "definition.", srcLocator); 
+    				if (funcRefParamCount != xslFuncDefnParamCount) {    					    					
+    					throw new TransformerException("XPST0017 : An XPath 3.1 named function reference " + funcExpandedNameStr + " cannot resolve to a function "
+    																													                                          + "definition.", srcLocator); 
     				}
+    			}
+    			else {
+    				throw new TransformerException("XPST0017 : An XPath 3.1 named function reference " + funcExpandedNameStr + " cannot resolve to a function "
+			                                                                                                                                                  + "definition.", srcLocator);
     			}
     		}
     		else {
-    			throw new javax.xml.transform.TransformerException("FORG0006 : An XPath named function reference " + funcNameRef + " cannot resolve to a function "
-    																															 + "definition.", srcLocator);
+    			throw new TransformerException("XPST0017 : An XPath 3.1 named function reference " + funcExpandedNameStr + " cannot resolve to a function "
+    																															                          + "definition.", srcLocator);
     		}
     	}
 

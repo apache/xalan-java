@@ -36,11 +36,11 @@ import org.apache.xpath.compiler.Keywords;
 import org.apache.xpath.composite.XPathNamedFunctionReference;
 import org.apache.xpath.functions.Function;
 import org.apache.xpath.functions.WrongNumberArgsException;
-import org.apache.xpath.objects.XPathInlineFunctionParameter;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XMLNodeCursorImpl;
 import org.apache.xpath.objects.XObject;
 import org.apache.xpath.objects.XPathInlineFunction;
+import org.apache.xpath.objects.XPathInlineFunctionParameter;
 import org.apache.xpath.operations.Variable;
 import org.apache.xpath.patterns.NodeTest;
 import org.apache.xpath.util.XPath3ExpressionUtil;
@@ -100,11 +100,7 @@ public class FuncForEachPair extends XPathHigherOrderBuiltinFunction {
         	   elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression((NodeTest)dtmIter, srcLocator);
            }
            else {
-              QName varQname = (((Variable)m_arg2).getElemVariable()).getName();
-              throw new javax.xml.transform.TransformerException("FORG0006 : The third argument to function call "
-							                                                                        + "fn:for-each-pair is a variable reference '" + 
-							                                                                        varQname.getLocalName() + "', that cannot be "
-							                                                                        + "evaluated to a function item.", srcLocator);  
+        	   throw new TransformerException("FORG0006 : An XPath 3.1 function 'for-each-pair' third argument is not a function.", srcLocator);  
            }
         }        
         else if (m_arg2 instanceof XPathInlineFunction) {
@@ -119,8 +115,7 @@ public class FuncForEachPair extends XPathHigherOrderBuiltinFunction {
            elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression((NodeTest)m_arg2, srcLocator);           
         }
         else {
-           throw new javax.xml.transform.TransformerException("FORG0006 : The third argument to function call "
-                                                                    									+ "fn:for-each-pair is not a function item.", srcLocator);
+           throw new TransformerException("FORG0006 : An XPath 3.1 function 'for-each-pair' third argument is not a function.", srcLocator);
         }
         
         ResultSequence inpSeq1 = constructSequenceFromXPathExpression(m_arg0, xctxt); 
@@ -174,9 +169,8 @@ public class FuncForEachPair extends XPathHigherOrderBuiltinFunction {
         		   evalResult = evaluateForEachPairNamedFuncReference(function, inpSeq1, inpSeq2, xctxt);
         	   } 
         	   catch (WrongNumberArgsException ex) {				 
-        		   throw new javax.xml.transform.TransformerException("XPTY0004 : Wrong number of arguments provided, "
-        				   																					  + "during function call " 
-        				                                                                                      + funcExpandedName + ".", srcLocator);
+        		   throw new TransformerException("XPTY0004 : Wrong number of arguments provided, during function call " 
+        				                                                                                               + funcExpandedName + ".", srcLocator);
         	   }               
            }
         }
@@ -250,16 +244,16 @@ public class FuncForEachPair extends XPathHigherOrderBuiltinFunction {
             }
         }
         else {
-            throw new javax.xml.transform.TransformerException("XPTY0004 : An XPath inline function definition argument to "
-									                                                                     + "function call fn:for-each-pair has " + funcParamList.size() + " "
-									                                                                     + "parameters. Expected 2.", srcLocator); 
+        	throw new TransformerException("XPTY0004 : An XPath 3.1 function 'for-each-pair' third argument, is a "
+        			                                                                                        + "function specifying " + funcParamList.size() + " "
+                                                                                                            + "parameters. Expected 2.", srcLocator);
         }
         
         return resultSeq;
     }
     
     /**
-     * Method definition to evaluate function call fn:for-each-pair.
+     * Method definition, to evaluate function call fn:for-each-pair.
      * 
      * @param function								An XPath compiled built-in function definition
      * @param inpSeq1								A first sequence of values

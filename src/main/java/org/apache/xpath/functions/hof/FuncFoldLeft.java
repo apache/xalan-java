@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.Map;
 
 import javax.xml.transform.SourceLocator;
+import javax.xml.transform.TransformerException;
 
 import org.apache.xalan.templates.ElemFunction;
 import org.apache.xalan.templates.XMLNSDecl;
@@ -30,15 +31,14 @@ import org.apache.xml.dtm.DTMCursorIterator;
 import org.apache.xml.utils.QName;
 import org.apache.xpath.XPath;
 import org.apache.xpath.XPathContext;
-import org.apache.xpath.axes.LocPathIterator;
 import org.apache.xpath.composite.XPathNamedFunctionReference;
 import org.apache.xpath.functions.XSL3FunctionService;
 import org.apache.xpath.functions.XSLFunctionBuilder;
-import org.apache.xpath.objects.XPathInlineFunctionParameter;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XMLNodeCursorImpl;
 import org.apache.xpath.objects.XObject;
 import org.apache.xpath.objects.XPathInlineFunction;
+import org.apache.xpath.objects.XPathInlineFunctionParameter;
 import org.apache.xpath.operations.Variable;
 import org.apache.xpath.patterns.NodeTest;
 import org.apache.xpath.util.XPath3ExpressionUtil;
@@ -118,12 +118,8 @@ public class FuncFoldLeft extends XPathHigherOrderBuiltinFunction {
            if (arg2XObj instanceof XPathInlineFunction) {
               foldLeftInlineFuncArg = (XPathInlineFunction)arg2XObj;
            }
-           else {
-               QName varQname = (((Variable)m_arg2).getElemVariable()).getName();
-               throw new javax.xml.transform.TransformerException("FORG0006 : The third argument to function call "
-                                                                        + "fn:fold-left is a variable reference '" + 
-                                                                           varQname.getLocalName() + "', that cannot be "
-                                                                        + "evaluated to a function item.", srcLocator);  
+           else {               
+              throw new TransformerException("FORG0006 : An XPath 3.1 function 'fold-left' third argument is not a function.", srcLocator);  
            }
         }        
         else if (m_arg2 instanceof XPathInlineFunction) {
@@ -138,8 +134,7 @@ public class FuncFoldLeft extends XPathHigherOrderBuiltinFunction {
            elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression((NodeTest)m_arg2, srcLocator);          
         }
         else {
-           throw new javax.xml.transform.TransformerException("FORG0006 : The third argument to function call "
-                                                                                 						+ "fn:fold-left is not an XPath function reference.", srcLocator);
+           throw new TransformerException("FORG0006 : An XPath 3.1 function 'fold-left' third argument is not a function.", srcLocator);
         }
         
         if (foldLeftInlineFuncArg != null) {
@@ -163,6 +158,7 @@ public class FuncFoldLeft extends XPathHigherOrderBuiltinFunction {
         		XPath3ExpressionUtil.verifyXPathInlineFuncContextItemAccess(inlineFuncXPath.getExpression(), inlineFnXPathStr, srcLocator);
         		
         		int size1 = foldLeftFirstArgSeq.size();        		
+        		
         		for (int idx = 0; idx < size1; idx++) {
         			Map<QName, XObject> inlineFunctionVarMap = xctxt.getXPathVarMap();
         			
@@ -183,9 +179,8 @@ public class FuncFoldLeft extends XPathHigherOrderBuiltinFunction {
         		}
         	}
         	else {
-        		throw new javax.xml.transform.TransformerException("XPTY0004 : An inline function definition argument to "
-																					        				+ "function fn:fold-left has " + funcParamList.size() + " "
-																					        				+ "parameters. Expected 2.", srcLocator); 
+        		throw new TransformerException("XPTY0004 : An XPath 3.1 function 'fold-left' third argument, is a function specifying " + funcParamList.size() + " "
+																					        				                            + "parameters. Expected 2.", srcLocator); 
         	}
         }
         else if (xpathNamedFunctionRef != null) {            

@@ -258,7 +258,7 @@ public class FuncCodePointsToString extends FunctionOneArg {
            }
         }
         else {
-           String str1 = xObj.str();
+           String str1 = XslTransformEvaluationHelper.getStrVal(xObj);
            
            double dbl = (Double.valueOf(str1)).doubleValue();
            

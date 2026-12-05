@@ -56,6 +56,7 @@ import org.w3c.dom.Node;
 
 import xml.xpath31.processor.types.XSAnyAtomicType;
 import xml.xpath31.processor.types.XSBoolean;
+import xml.xpath31.processor.types.XSInteger;
 import xml.xpath31.processor.types.XSNumericType;
 import xml.xpath31.processor.types.XSString;
 
@@ -161,252 +162,263 @@ public class XPathSequenceConstructor extends Expression {
            
            XPath xpathObj = null;
            
-           if (xpathExprStr.startsWith("(") && xpathExprStr.endsWith(")")) {
-        	  String str1 = (xpathExprStr.substring(1, xpathExprStr.length() - 1)).trim();
-        	  String[] str2 = str1.split("=>");
-        	  
-        	  if ((str2.length == 2) && StringUtil.isStrHasBalancedParentheses(str2[0], '(', ')') 
-        			                 && StringUtil.isStrHasBalancedParentheses(str2[1], '(', ')')) {
-        		 xpathExprStr = str1; 
-        	  }
+           XObject xObj1 = null;
+           
+           if (xpathExprStr.startsWith("$")) {
+        	   xObj1 = getSequenceItem(xpathExprStr, xctxt, srcLocator, currentNode, prefixTable);
            }
            
-           String str1_a = xpathExprStr.replaceAll("\\s*", "");
-           
-           if (str1_a.startsWith("(") && str1_a.endsWith("))")) {
-        	  xpathExprStr = (xpathExprStr.substring(1, xpathExprStr.length() - 1)).trim();
+           if (xObj1 != null) {
+        	   resultSeq.add(xObj1);
            }
-           
-           try {
-              xpathObj = new XPath(xpathExprStr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
-           }
-           catch (TransformerException ex) {
-        	  boolean isXPathExprOk = false;
-        	  
-        	  if (xpathExprStr.startsWith("(") && xpathExprStr.endsWith(")")) {
-        		 String str1 = (xpathExprStr.substring(1, xpathExprStr.length() - 1)).trim();
-        		 
-        		 try {
-        		    xpathObj = new XPath(str1, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
-        		    
-        		    if (xpathObj.getExpression() instanceof Function) {
-        		      isXPathExprOk = true;
-        		    }
-        		 }
-        		 catch (TransformerException ex2) {
-        			if (m_list_temp1.contains(str1)) {
-        			   throw ex2;  
-        			} 
-        			
-        			m_list_temp1.add(str1);
-        		 }
-        	  }
-        	   
-        	  if (!isXPathExprOk) {
-        		  if (m_list_temp1.contains(xpathExprStr)) {
-        			  throw ex;  
-        		  }
+           else {
+        	   if (xpathExprStr.startsWith("(") && xpathExprStr.endsWith(")")) {
+        		   String str1 = (xpathExprStr.substring(1, xpathExprStr.length() - 1)).trim();
+        		   String[] str2 = str1.split("=>");
 
-        		  m_list_temp1.add(xpathExprStr);
+        		   if ((str2.length == 2) && StringUtil.isStrHasBalancedParentheses(str2[0], '(', ')') 
+        				   && StringUtil.isStrHasBalancedParentheses(str2[1], '(', ')')) {
+        			   xpathExprStr = str1; 
+        		   }
+        	   }
 
-        		  if (!xpathExprStr.startsWith("(") && !xpathExprStr.endsWith(")")) {        		         		 
-        			  xpathObj = new XPath("(" + xpathExprStr + ")", srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
-        		  }
+        	   String str1_a = xpathExprStr.replaceAll("\\s*", "");
 
-        		  if (xpathObj == null) {
-        			  xpathObj = new XPath("(" + xpathExprStr + ")", srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
-        		  }
-        	  }
-           }
-           
-           if (m_vars != null) {
-              xpathObj.fixupVariables(m_vars, m_globals_size);
-           }
-           
-           boolean isXpathCtxtActive = false;
-           
-           try {
-        	   if (currentNode == DTM.NULL) {
-        		   String[] strArr1 = xpathExprStr.split("/");
-        		   
-        		   if ((strArr1.length > 0) && strArr1[0].startsWith("$")) {
-        			   String varName = (strArr1[0]).substring(1);
-        			   varName = varName.trim();
-        			   
-        			   Map<QName, XObject> map1 = xctxt.getXPathVarMap();
-        			   XObject xObj = map1.get(new QName(varName));
-        			   
-        			   if (xObj instanceof XMLNodeCursorImpl) {
-        				   currentNode = ((XMLNodeCursorImpl)xObj).asNode(xctxt);            			  
-        				   xctxt.pushCurrentNode(currentNode);
+        	   if (str1_a.startsWith("(") && str1_a.endsWith("))")) {
+        		   xpathExprStr = (xpathExprStr.substring(1, xpathExprStr.length() - 1)).trim();
+        	   }                      
 
-        				   isXpathCtxtActive = true;
+        	   try {
+        		   xpathObj = new XPath(xpathExprStr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
+        	   }
+        	   catch (TransformerException ex) {
+        		   boolean isXPathExprOk = false;
+
+        		   if (xpathExprStr.startsWith("(") && xpathExprStr.endsWith(")")) {
+        			   String str1 = (xpathExprStr.substring(1, xpathExprStr.length() - 1)).trim();
+
+        			   try {
+        				   xpathObj = new XPath(str1, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
+
+        				   if (xpathObj.getExpression() instanceof Function) {
+        					   isXPathExprOk = true;
+        				   }
+        			   }
+        			   catch (TransformerException ex2) {
+        				   if (m_list_temp1.contains(str1)) {
+        					   throw ex2;  
+        				   } 
+
+        				   m_list_temp1.add(str1);
+        			   }
+        		   }
+
+        		   if (!isXPathExprOk) {
+        			   if (m_list_temp1.contains(xpathExprStr)) {
+        				   throw ex;  
+        			   }
+
+        			   m_list_temp1.add(xpathExprStr);
+
+        			   if (!xpathExprStr.startsWith("(") && !xpathExprStr.endsWith(")")) {        		         		 
+        				   xpathObj = new XPath("(" + xpathExprStr + ")", srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
+        			   }
+
+        			   if (xpathObj == null) {
+        				   xpathObj = new XPath("(" + xpathExprStr + ")", srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
         			   }
         		   }
         	   }
 
-        	   Expression xpathExpr = xpathObj.getExpression();
+        	   if (m_vars != null) {
+        		   xpathObj.fixupVariables(m_vars, m_globals_size);
+        	   }
 
-        	   if (xpathExpr instanceof LocPathIterator) {        		           		           		   
-        		   isSourceKind1 = true;
-        		   LocPathIterator locPathIterator = (LocPathIterator)xpathExpr;                              
+        	   boolean isXpathCtxtActive = false;
 
-        		   DTMCursorIterator dtmIter = null;                     
-        		   
-        		   try {
-        			   dtmIter = locPathIterator.asIterator(xctxt, currentNode);
+        	   try {
+        		   if (currentNode == DTM.NULL) {
+        			   String[] strArr1 = xpathExprStr.split("/");
+
+        			   if ((strArr1.length > 0) && strArr1[0].startsWith("$")) {
+        				   String varName = (strArr1[0]).substring(1);
+        				   varName = varName.trim();
+
+        				   Map<QName, XObject> map1 = xctxt.getXPathVarMap();
+        				   XObject xObj = map1.get(new QName(varName));
+
+        				   if (xObj instanceof XMLNodeCursorImpl) {
+        					   currentNode = ((XMLNodeCursorImpl)xObj).asNode(xctxt);            			  
+        					   xctxt.pushCurrentNode(currentNode);
+
+        					   isXpathCtxtActive = true;
+        				   }
+        			   }
         		   }
-        		   catch (ClassCastException ex) {
-        			   // No op
-        		   }
 
-        		   if (dtmIter != null) {        			           			   
-        			   boolean isEmptyNodeSet = true;
-        			   
-        			   int nextNode = DTM.NULL;
-        			   
-        			   while ((nextNode = dtmIter.nextNode()) != DTM.NULL)
-        			   {
-        				   isEmptyNodeSet = false;
-        				   XMLNodeCursorImpl xNodeSetItem = new XMLNodeCursorImpl(nextNode, xctxt);
-        				   resultSeq.add(xNodeSetItem);                                            
+        		   Expression xpathExpr = xpathObj.getExpression();
+
+        		   if (xpathExpr instanceof LocPathIterator) {        		           		           		   
+        			   isSourceKind1 = true;
+        			   LocPathIterator locPathIterator = (LocPathIterator)xpathExpr;                              
+
+        			   DTMCursorIterator dtmIter = null;                     
+
+        			   try {
+        				   dtmIter = locPathIterator.asIterator(xctxt, currentNode);
+        			   }
+        			   catch (ClassCastException ex) {
+        				   // No op
         			   }
 
-        			   if (isEmptyNodeSet) {
-        				   xpathExprStr = StringUtil.xmlNsSeparatorWhitespaceNormalization(xpathExprStr);
-        				   
+        			   if (dtmIter != null) {        			           			   
+        				   boolean isEmptyNodeSet = true;
+
+        				   int nextNode = DTM.NULL;
+
+        				   while ((nextNode = dtmIter.nextNode()) != DTM.NULL)
+        				   {
+        					   isEmptyNodeSet = false;
+        					   XMLNodeCursorImpl xNodeSetItem = new XMLNodeCursorImpl(nextNode, xctxt);
+        					   resultSeq.add(xNodeSetItem);                                            
+        				   }
+
+        				   if (isEmptyNodeSet) {
+        					   xpathExprStr = StringUtil.xmlNsSeparatorWhitespaceNormalization(xpathExprStr);
+
+        					   if (prefixTable != null) {
+        						   xpathExprStr = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(xpathExprStr, prefixTable);
+        					   }
+
+        					   XPath xpathObj2 = new XPath(xpathExprStr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
+
+        					   if (m_vars != null) {
+        						   xpathObj2.fixupVariables(m_vars, m_globals_size);
+        					   }
+
+        					   Expression xpathExpr2 = xpathObj2.getExpression();        				      					   
+
+        					   if (xpathExpr2 instanceof XPathNamedFunctionReference) {
+        						   resultSeq.add((XPathNamedFunctionReference)xpathExpr2); 
+        					   }
+        				   }
+        			   }
+        			   else if (xpathExprStr.startsWith("$") && xpathExprStr.contains("[") && xpathExprStr.endsWith("]")) {
+        				   String varRefXPathExprStr = "$" + xpathExprStr.substring(1, xpathExprStr.indexOf('['));
+        				   String xpathIndexExprStr = xpathExprStr.substring(xpathExprStr.indexOf('[') + 1, xpathExprStr.indexOf(']'));
+
+        				   // Evaluate the, variable reference XPath expression
         				   if (prefixTable != null) {
-    						   xpathExprStr = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(xpathExprStr, prefixTable);
-    					   }
+        					   varRefXPathExprStr = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(
+        							   varRefXPathExprStr, prefixTable);
+        				   }
 
-    					   XPath xpathObj2 = new XPath(xpathExprStr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
-    					   
-    					   if (m_vars != null) {
-    						   xpathObj2.fixupVariables(m_vars, m_globals_size);
-    					   }
+        				   XPath varXPathObj = new XPath(varRefXPathExprStr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
 
-    					   Expression xpathExpr2 = xpathObj2.getExpression();        				      					   
-    					   
-    					   if (xpathExpr2 instanceof XPathNamedFunctionReference) {
-    						  resultSeq.add((XPathNamedFunctionReference)xpathExpr2); 
-    					   }
-        			   }
-        		   }
-        		   else if (xpathExprStr.startsWith("$") && xpathExprStr.contains("[") && xpathExprStr.endsWith("]")) {
-        			   String varRefXPathExprStr = "$" + xpathExprStr.substring(1, xpathExprStr.indexOf('['));
-        			   String xpathIndexExprStr = xpathExprStr.substring(xpathExprStr.indexOf('[') + 1, xpathExprStr.indexOf(']'));
+        				   if (m_vars != null) {
+        					   varXPathObj.fixupVariables(m_vars, m_globals_size);
+        				   }
 
-        			   // Evaluate the, variable reference XPath expression
-        			   if (prefixTable != null) {
-        				   varRefXPathExprStr = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(
-        						   																			varRefXPathExprStr, prefixTable);
-        			   }
+        				   XObject varEvalResult = varXPathObj.execute(xctxt, xctxt.getCurrentNode(), xctxt.getNamespaceContext());
 
-        			   XPath varXPathObj = new XPath(varRefXPathExprStr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
-        			   
-        			   if (m_vars != null) {
-        				   varXPathObj.fixupVariables(m_vars, m_globals_size);
-        			   }
+        				   // Evaluate the, xdm sequence index XPath expression
+        				   if (prefixTable != null) {
+        					   xpathIndexExprStr = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(
+        							   xpathIndexExprStr, 
+        							   prefixTable);
+        				   }
 
-        			   XObject varEvalResult = varXPathObj.execute(xctxt, xctxt.getCurrentNode(), xctxt.getNamespaceContext());
+        				   XPath xpathIndexObj = new XPath(xpathIndexExprStr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
 
-        			   // Evaluate the, xdm sequence index XPath expression
-        			   if (prefixTable != null) {
-        				   xpathIndexExprStr = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(
-																			        						   xpathIndexExprStr, 
-																			        						   prefixTable);
-        			   }
+        				   if (m_vars != null) {
+        					   xpathIndexObj.fixupVariables(m_vars, m_globals_size);
+        				   }
 
-        			   XPath xpathIndexObj = new XPath(xpathIndexExprStr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
-        			   
-        			   if (m_vars != null) {
-        				   xpathIndexObj.fixupVariables(m_vars, m_globals_size);
-        			   }
+        				   XObject seqIndexEvalResult = xpathIndexObj.execute(xctxt, xctxt.getCurrentNode(), xctxt.getNamespaceContext());
 
-        			   XObject seqIndexEvalResult = xpathIndexObj.execute(xctxt, xctxt.getCurrentNode(), xctxt.getNamespaceContext());
+        				   if (varEvalResult instanceof ResultSequence) {
+        					   ResultSequence varEvalResultSeq = (ResultSequence)varEvalResult; 
 
-        			   if (varEvalResult instanceof ResultSequence) {
-        				   ResultSequence varEvalResultSeq = (ResultSequence)varEvalResult; 
+        					   if (seqIndexEvalResult instanceof XNumber) {
+        						   double dValIndex = ((XNumber)seqIndexEvalResult).num();
 
-        				   if (seqIndexEvalResult instanceof XNumber) {
-        					   double dValIndex = ((XNumber)seqIndexEvalResult).num();
-        					   
-        					   if (dValIndex == (int)dValIndex) {
-        						   XObject evalResult = varEvalResultSeq.item((int)dValIndex - 1);
-        						   resultSeq.add(evalResult);
+        						   if (dValIndex == (int)dValIndex) {
+        							   XObject evalResult = varEvalResultSeq.item((int)dValIndex - 1);
+        							   resultSeq.add(evalResult);
+        						   }
+        						   else {
+        							   throw new javax.xml.transform.TransformerException("XPTY0004 : An index value used with a sequence reference, is not an integer.", srcLocator);  
+        						   }
+        					   }
+        					   else if (seqIndexEvalResult instanceof XSNumericType) {
+        						   String indexStrVal = ((XSNumericType)seqIndexEvalResult).stringValue();
+        						   double dValIndex = (Double.valueOf(indexStrVal)).doubleValue();
+
+        						   if (dValIndex == (int)dValIndex) {
+        							   XObject evalResult = varEvalResultSeq.item((int)dValIndex - 1);
+        							   resultSeq.add(evalResult);
+        						   }
+        						   else {
+        							   throw new javax.xml.transform.TransformerException("XPTY0004 : An index value used with a sequence reference, is not an integer.", srcLocator);  
+        						   }
         					   }
         					   else {
-        						   throw new javax.xml.transform.TransformerException("XPTY0004 : An index value used with a sequence reference, is not an integer.", srcLocator);  
+        						   throw new javax.xml.transform.TransformerException("XPTY0004 : An index value used with a sequence reference, is not numeric.", srcLocator);  
         					   }
-        				   }
-        				   else if (seqIndexEvalResult instanceof XSNumericType) {
-        					   String indexStrVal = ((XSNumericType)seqIndexEvalResult).stringValue();
-        					   double dValIndex = (Double.valueOf(indexStrVal)).doubleValue();
-        					   
-        					   if (dValIndex == (int)dValIndex) {
-        						   XObject evalResult = varEvalResultSeq.item((int)dValIndex - 1);
-        						   resultSeq.add(evalResult);
-        					   }
-        					   else {
-        						   throw new javax.xml.transform.TransformerException("XPTY0004 : An index value used with a sequence reference, is not an integer.", srcLocator);  
-        					   }
-        				   }
-        				   else {
-        					   throw new javax.xml.transform.TransformerException("XPTY0004 : An index value used with a sequence reference, is not numeric.", srcLocator);  
         				   }
         			   }
         		   }
-        	   }
-        	   else if (xpathExpr instanceof XSL3ConstructorOrExtensionFunction) {
-        		   XSL3ConstructorOrExtensionFunction xsl3ConstructorOrExtensionFunction = (XSL3ConstructorOrExtensionFunction)xpathExpr;        	           	   
-        		   XObject funcEvalResult = xsl3ConstructorOrExtensionFunction.execute(xctxt);        	           	           	          	   
-        		   
-        		   resultSeq.add(funcEvalResult);
-        	   }
-        	   else if (xpathExpr instanceof XPathNamedFunctionReference) {
-        		   resultSeq.add((XPathNamedFunctionReference)xpathExpr);
-        	   }
-        	   else {        		   
-        		   if (xpathExpr instanceof XPathForExpr) {
-        			   isSourceKind2 = true; 
+        		   else if (xpathExpr instanceof XSL3ConstructorOrExtensionFunction) {
+        			   XSL3ConstructorOrExtensionFunction xsl3ConstructorOrExtensionFunction = (XSL3ConstructorOrExtensionFunction)xpathExpr;        	           	   
+        			   XObject funcEvalResult = xsl3ConstructorOrExtensionFunction.execute(xctxt);        	           	           	          	   
+
+        			   resultSeq.add(funcEvalResult);
         		   }
-
-        		   XObject xPathExprPartResult = xpathObj.execute(xctxt, currentNode, xctxt.getNamespaceContext());                              
-
-        		   if (xPathExprPartResult instanceof XMLNodeCursorImpl) {
-        			   DTMManager dtmMgr = (DTMManager)xctxt;
-
-        			   XMLNodeCursorImpl xNodeSet = (XMLNodeCursorImpl)xPathExprPartResult;
-        			   DTMCursorIterator sourceNodes = xNodeSet.iter();
-
-        			   int nextNode = DTM.NULL;
-
-        			   while ((nextNode = sourceNodes.nextNode()) != DTM.NULL) {
-        				   XMLNodeCursorImpl xNodeSetItem = new XMLNodeCursorImpl(nextNode, dtmMgr);        				   
-        				   resultSeq.add(xNodeSetItem);
-        			   }               
+        		   else if (xpathExpr instanceof XPathNamedFunctionReference) {
+        			   resultSeq.add((XPathNamedFunctionReference)xpathExpr);
         		   }
-        		   else if (xPathExprPartResult instanceof ResultSequence) {
-        			   ResultSequence inpResultSeq = (ResultSequence)xPathExprPartResult;
-        			   int rSeqLength = inpResultSeq.size();
-        			   
-        			   for (int idx1 = 0; idx1 < rSeqLength; idx1++) {
-        				   XObject xObj = inpResultSeq.item(idx1);
-        				   resultSeq.add(xObj);                 
+        		   else {        		   
+        			   if (xpathExpr instanceof XPathForExpr) {
+        				   isSourceKind2 = true; 
+        			   }
+
+        			   XObject xPathExprPartResult = xpathObj.execute(xctxt, currentNode, xctxt.getNamespaceContext());                              
+
+        			   if (xPathExprPartResult instanceof XMLNodeCursorImpl) {
+        				   DTMManager dtmMgr = (DTMManager)xctxt;
+
+        				   XMLNodeCursorImpl xNodeSet = (XMLNodeCursorImpl)xPathExprPartResult;
+        				   DTMCursorIterator sourceNodes = xNodeSet.iter();
+
+        				   int nextNode = DTM.NULL;
+
+        				   while ((nextNode = sourceNodes.nextNode()) != DTM.NULL) {
+        					   XMLNodeCursorImpl xNodeSetItem = new XMLNodeCursorImpl(nextNode, dtmMgr);        				   
+        					   resultSeq.add(xNodeSetItem);
+        				   }               
+        			   }
+        			   else if (xPathExprPartResult instanceof ResultSequence) {
+        				   ResultSequence inpResultSeq = (ResultSequence)xPathExprPartResult;
+        				   int rSeqLength = inpResultSeq.size();
+
+        				   for (int idx1 = 0; idx1 < rSeqLength; idx1++) {
+        					   XObject xObj = inpResultSeq.item(idx1);
+        					   resultSeq.add(xObj);                 
+        				   }
+        			   }
+        			   else {
+        				   // We're assuming here that, an input value is an xdm sequence 
+        				   // with cardinality one.
+
+        				   resultSeq.add(xPathExprPartResult);               
         			   }
         		   }
-        		   else {
-        			   // We're assuming here that, an input value is an xdm sequence 
-        			   // with cardinality one.
-        			   
-        			   resultSeq.add(xPathExprPartResult);               
+        	   }
+        	   finally {
+        		   if (isXpathCtxtActive) {
+        			   xctxt.popCurrentNode();
         		   }
         	   }
-           }
-           finally {
-        	  if (isXpathCtxtActive) {
-        		 xctxt.popCurrentNode();
-        	  }
            }
         }
         
@@ -1119,6 +1131,74 @@ public class XPathSequenceConstructor extends Expression {
 			}
 		}
 		
+		return result;
+	}
+	
+	/**
+	 * Method definition, to get an xdm item from an index for 
+	 * an xdm sequence.
+	 * 
+	 * @param xpathExprStr                      An XPath expression string
+	 * @param xctxt                             An XPath context object
+	 * @param srcLocator                        An XSL source locator object
+	 * @param currentNode                       An XPath current context node
+	 * @param prefixTable                       An XSL transformation prefix table
+	 * @return                                  An xdm object. May be null.
+	 * @throws TransformerException
+	 */
+	private XObject getSequenceItem(String xpathExprStr, XPathContext xctxt, SourceLocator srcLocator, int currentNode,
+			                                                                                          List<XMLNSDecl> prefixTable) throws TransformerException {
+		
+		XObject result = null;
+
+		int size1 = xpathExprStr.length();
+		int idx1 = xpathExprStr.indexOf('[');  
+		int idx2 = xpathExprStr.indexOf(']');
+
+		if ((idx1 > -1) && (idx2 > -1) && (idx1 == xpathExprStr.lastIndexOf('[')) && (idx2 == xpathExprStr.lastIndexOf(']'))
+				                                                                  && (size1 == (idx2 + 1))) {
+			String xpathPrefixStr = xpathExprStr.substring(0, idx1);
+			String xpathPredicateStr = xpathExprStr.substring(idx1 + 1, idx2);
+
+			if (prefixTable != null) {
+				xpathPrefixStr = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(xpathPrefixStr, prefixTable);
+				xpathPredicateStr = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(xpathPredicateStr, prefixTable);
+
+				XPath xpathObj1 = new XPath(xpathPrefixStr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
+
+				if (m_vars != null) {
+					xpathObj1.fixupVariables(m_vars, m_globals_size);
+				}
+
+				XObject xObj = xpathObj1.execute(xctxt, currentNode, xctxt.getNamespaceContext());
+
+				if (xObj instanceof ResultSequence) {
+					ResultSequence rSeq = (ResultSequence)xObj;
+
+					XPath xpathObj2 = new XPath(xpathPredicateStr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
+
+					if (m_vars != null) {
+						xpathObj2.fixupVariables(m_vars, m_globals_size);
+					}
+
+					XObject xObj2 = xpathObj2.execute(xctxt, currentNode, xctxt.getNamespaceContext());
+
+					if (xObj2 instanceof XNumber) {
+						xObj2 = XslTransformEvaluationHelper.getXNumberNormalizedValue((XNumber)xObj2); 
+					}
+
+					if (xObj2 instanceof XSInteger) {
+						XSInteger xsInteger = (XSInteger)xObj2;
+						int intVal = (xsInteger.intValue()).intValue();
+
+						if ((intVal >= 1) && (intVal <= rSeq.size())) {
+							result = rSeq.item(intVal - 1); 
+						}
+					}
+				}
+			}
+		}
+
 		return result;
 	}
 	

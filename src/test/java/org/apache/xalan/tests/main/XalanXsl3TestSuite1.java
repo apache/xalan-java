@@ -72,7 +72,7 @@ import org.apache.xalan.tests.xslt3.XslFunctionTests;
 import org.apache.xalan.tests.xslt3.XslHigherOrderFunctionTests;
 import org.apache.xalan.tests.xslt3.XslImportSchemaTests;
 import org.apache.xalan.tests.xslt3.XslLiteralResultElementValidationTests;
-import org.apache.xalan.tests.xslt3.XslMiscTests;
+import org.apache.xalan.tests.xslt3.XslMiscellaneousTests;
 import org.apache.xalan.tests.xslt3.XslRecursiveFunctionTests;
 import org.apache.xalan.tests.xslt3.XslSortSeqConstructorTests;
 import org.apache.xalan.tests.xslt3.XslTemplateMiscTests;
@@ -110,7 +110,7 @@ import org.junit.runners.Suite.SuiteClasses;
                 XslLiteralResultElementValidationTests.class, XslAttributeValidationTests.class,
                 XPathExprFunctionCallSuffixTests.class, XslEvaluateTests.class, XslValueofTests.class,
                 XslCopyofValidationTests.class, XslCopyValidationTests.class, FnPositionTests.class,
-                XslForEachGroupWithCollationTests.class, XslMiscTests.class, FnSortMiscTests.class,
+                XslForEachGroupWithCollationTests.class, XslMiscellaneousTests.class, FnSortMiscTests.class,
                 XslTemplateMiscTests.class, XPathGeneralComparisonOpMiscTests.class, XslSortSeqConstructorTests.class,
                 XslApplyTemplatesTests.class })
 public class XalanXsl3TestSuite1 {
