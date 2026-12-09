@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-10-17T16:31:50Z" fail="1" name="op-numeric-add" pass="130" run="131" skipped="11" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-09T16:30:36Z" fail="1" name="op-numeric-add" pass="130" run="131" skipped="11" statusUnknown="0">
    <testResult status="pass" testName="op-numeric-addint2args-1"/>
    <testResult status="pass" testName="op-numeric-addint2args-2"/>
    <testResult status="pass" testName="op-numeric-addint2args-3"/>
@@ -102,7 +102,7 @@
    <testResult status="pass" testName="K-NumericAdd-37"/>
    <testResult status="pass" testName="K-NumericAdd-38"/>
    <testResult status="pass" testName="K-NumericAdd-39"/>
-   <testResult status="fail" testName="K-NumericAdd-40"/>
+   <testResult status="pass" testName="K-NumericAdd-40"/>
    <testResult status="pass" testName="K-NumericAdd-41"/>
    <testResult status="pass" testName="K-NumericAdd-42"/>
    <testResult status="pass" testName="K-NumericAdd-43"/>
@@ -111,7 +111,7 @@
    <testResult status="pass" testName="K-NumericAdd-46"/>
    <testResult status="pass" testName="K-NumericAdd-47"/>
    <testResult status="pass" testName="K-NumericAdd-48"/>
-   <testResult status="pass" testName="K-NumericAdd-49"/>
+   <testResult status="fail" testName="K-NumericAdd-49"/>
    <testResult status="pass" testName="K-NumericAdd-50"/>
    <testResult status="pass" testName="K-NumericAdd-51"/>
    <testResult status="pass" testName="K-NumericAdd-52"/>

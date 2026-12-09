@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-11-03T13:39:06Z" fail="0" name="fn-adjust-date-to-timezone" pass="41" run="41" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-09T16:29:18Z" fail="0" name="fn-adjust-date-to-timezone" pass="41" run="41" statusUnknown="0">
    <testResult status="pass" testName="fn-adjust-date-to-timezone1args-1"/>
    <testResult status="pass" testName="fn-adjust-date-to-timezone1args-2"/>
    <testResult status="pass" testName="fn-adjust-date-to-timezone1args-3"/>

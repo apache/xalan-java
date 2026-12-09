@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-09-22T10:38:48Z" fail="3" name="fn-day-from-dateTime" pass="24" run="27" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-09T16:29:23Z" fail="3" name="fn-day-from-dateTime" pass="24" run="27" statusUnknown="0">
    <testResult status="pass" testName="fn-day-from-dateTime1args-1"/>
    <testResult status="pass" testName="fn-day-from-dateTime1args-2"/>
    <testResult status="pass" testName="fn-day-from-dateTime1args-3"/>

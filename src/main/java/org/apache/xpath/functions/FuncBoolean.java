@@ -107,6 +107,10 @@ public class FuncBoolean extends FunctionOneArg
     		}
     	}
     	
+    	if ((xObj instanceof ResultSequence) && (((ResultSequence)xObj).size() == 1)) {
+    	   xObj = ((ResultSequence)xObj).item(0); 
+    	}
+    	
     	if (xObj instanceof XNumber) {
     	   xObj = XslTransformEvaluationHelper.getXNumberNormalizedValue((XNumber)xObj);
     	}

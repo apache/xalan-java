@@ -43,9 +43,9 @@ import org.apache.xpath.functions.XSL3ConstructorOrExtensionFunction;
 import org.apache.xpath.functions.XSL3FunctionService;
 import org.apache.xpath.functions.XSLFunctionBuilder;
 import org.apache.xpath.functions.string.FuncConcat;
-import org.apache.xpath.objects.XPathInlineFunctionParameter;
 import org.apache.xpath.objects.XObject;
 import org.apache.xpath.objects.XPathInlineFunction;
+import org.apache.xpath.objects.XPathInlineFunctionParameter;
 import org.apache.xpath.operations.Variable;
 import org.apache.xpath.patterns.NodeTest;
 
@@ -85,6 +85,8 @@ public class FuncFunctionArity extends FunctionDef1Arg
 		XObject result = null;
 		
 		SourceLocator srcLocator = xctxt.getSAXLocator();
+		
+		XObject xObjArg = getFunctionArgEffectiveValue(m_arg0, xctxt);	
 				
 		if (m_arg0 instanceof Variable) {
 		   Variable var1 = (Variable)m_arg0;
@@ -154,7 +156,12 @@ public class FuncFunctionArity extends FunctionDef1Arg
 		   XPathNamedFunctionReference xpathNamedFunctionReference = (XPathNamedFunctionReference)m_arg0;
 		   
 		   result = getFunctionArityXPathNamedFuncReference(xpathNamedFunctionReference, xctxt);
-		}		
+		}
+		else if (xObjArg instanceof XPathNamedFunctionReference) {
+		   XPathNamedFunctionReference xpathNamedFunctionReference = (XPathNamedFunctionReference)xObjArg;
+			   
+		   result = getFunctionArityXPathNamedFuncReference(xpathNamedFunctionReference, xctxt);
+		}
 		
 		if(m_arg0 instanceof SelfIteratorNoPredicate) {
 		   XObject xctxtItem = xctxt.getXPath3ContextItem();
@@ -241,7 +248,7 @@ public class FuncFunctionArity extends FunctionDef1Arg
 			List<XPathInlineFunctionParameter> funcParamList = xpathInlineFunction.getFuncParamList();
 			
 			result = new XSInteger(String.valueOf(funcParamList.size()));
-		}
+		}		
 		
 		return result;
 	}

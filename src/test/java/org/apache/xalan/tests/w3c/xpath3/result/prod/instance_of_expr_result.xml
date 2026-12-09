@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-11-27T14:37:56Z" fail="21" name="prod-InstanceofExpr" pass="252" run="273" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-09T16:30:55Z" fail="20" name="prod-InstanceofExpr" pass="253" run="273" statusUnknown="0">
    <testResult status="pass" testName="instanceof1"/>
    <testResult status="pass" testName="instanceof2"/>
    <testResult status="pass" testName="instanceof3"/>
@@ -271,5 +271,5 @@
    <testResult status="pass" testName="K2-SeqExprInstanceOf-95"/>
    <testResult status="pass" testName="K2-SeqExprInstanceOf-96"/>
    <testResult status="pass" testName="K2-SeqExprInstanceOf-97"/>
-   <testResult status="fail" testName="cbcl-instance-of-001"/>
+   <testResult status="pass" testName="cbcl-instance-of-001"/>
 </testrun>

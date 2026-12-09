@@ -122,7 +122,7 @@ public class FuncForEach extends Function2Args {
 		   verifyInlineFunctionParamCardinality(inlineFuncArg, srcLocator);
 
 		   if (xObj0 != null && !(xObj0 instanceof ResultSequence)) {
-			   xObj0 = castSingletonItemToResultSequence(xObj0); 
+			   xObj0 = getXdmSequenceFromXdmItem(xObj0, xctxt); 
 		   }
 
 		   result = evaluateFnForEach(xctxt, xObj0, dtmIterArg, inlineFuncArg); 
@@ -131,7 +131,7 @@ public class FuncForEach extends Function2Args {
 		   XPathNamedFunctionReference namedFuncRef = (XPathNamedFunctionReference)m_arg1;
 
 		   if (xObj0 != null && !(xObj0 instanceof ResultSequence)) {
-			   xObj0 = castSingletonItemToResultSequence(xObj0); 
+			   xObj0 = getXdmSequenceFromXdmItem(xObj0, xctxt); 
 		   }
 
 		   result = evaluateNamedFunctionReference(xObj0, dtmIterArg, namedFuncRef, xctxt);
@@ -143,7 +143,7 @@ public class FuncForEach extends Function2Args {
 				                                                                                        (NodeTest)m_arg1, srcLocator);
 
 		   if (xObj0 != null && !(xObj0 instanceof ResultSequence)) {
-			   xObj0 = castSingletonItemToResultSequence(xObj0); 
+			   xObj0 = getXdmSequenceFromXdmItem(xObj0, xctxt); 
 		   }
 
 		   result = evaluateFnForEach(xObj0, dtmIterArg, elemFunction, transformerImpl, xctxt); 
@@ -161,7 +161,7 @@ public class FuncForEach extends Function2Args {
 			   verifyInlineFunctionParamCardinality(inlineFuncArg, srcLocator);
 
 			   if (xObj0 != null && !(xObj0 instanceof ResultSequence)) {
-				   xObj0 = castSingletonItemToResultSequence(xObj0); 
+				   xObj0 = getXdmSequenceFromXdmItem(xObj0, xctxt); 
 			   }
 
 			   result = evaluateFnForEach(xctxt, xObj0, dtmIterArg, inlineFuncArg);   
@@ -170,7 +170,7 @@ public class FuncForEach extends Function2Args {
 			   XPathNamedFunctionReference namedFuncRef = (XPathNamedFunctionReference)arg1VarValue;
 
 			   if (xObj0 != null && !(xObj0 instanceof ResultSequence)) {
-				   xObj0 = castSingletonItemToResultSequence(xObj0); 
+				   xObj0 = getXdmSequenceFromXdmItem(xObj0, xctxt); 
 			   }
 
 			   result = evaluateNamedFunctionReference(xObj0, dtmIterArg, namedFuncRef, xctxt);
@@ -184,7 +184,7 @@ public class FuncForEach extends Function2Args {
 					   																						(NodeTest)dtmIter, srcLocator);
 
 			   if (xObj0 != null && !(xObj0 instanceof ResultSequence)) {
-				   xObj0 = castSingletonItemToResultSequence(xObj0); 
+				   xObj0 = getXdmSequenceFromXdmItem(xObj0, xctxt); 
 			   }
 
 			   result = evaluateFnForEach(xObj0, dtmIterArg, elemFunction, transformerImpl, xctxt); 

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-10-13T16:36:33Z" fail="0" name="op-time-equal" pass="52" run="52" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-09T16:30:40Z" fail="0" name="op-time-equal" pass="52" run="52" statusUnknown="0">
    <testResult status="pass" testName="op-time-equal2args-1"/>
    <testResult status="pass" testName="op-time-equal2args-2"/>
    <testResult status="pass" testName="op-time-equal2args-3"/>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-09T16:29:23Z" fail="3" name="fn-data" pass="49" run="52" skipped="6" statusUnknown="0">
+   <testResult status="pass" testName="fn-dataint1args-1"/>
+   <testResult status="pass" testName="fn-dataint1args-2"/>
+   <testResult status="pass" testName="fn-dataint1args-3"/>
+   <testResult status="pass" testName="fn-dataintg1args-1"/>
+   <testResult status="pass" testName="fn-dataintg1args-2"/>
+   <testResult status="pass" testName="fn-dataintg1args-3"/>
+   <testResult status="pass" testName="fn-datadec1args-1"/>
+   <testResult status="pass" testName="fn-datadec1args-2"/>
+   <testResult status="pass" testName="fn-datadec1args-3"/>
+   <testResult status="pass" testName="fn-datadbl1args-1"/>
+   <testResult status="pass" testName="fn-datadbl1args-2"/>
+   <testResult status="pass" testName="fn-datadbl1args-3"/>
+   <testResult status="pass" testName="fn-dataflt1args-1"/>
+   <testResult status="pass" testName="fn-dataflt1args-2"/>
+   <testResult status="pass" testName="fn-dataflt1args-3"/>
+   <testResult status="pass" testName="fn-datalng1args-1"/>
+   <testResult status="pass" testName="fn-datalng1args-2"/>
+   <testResult status="pass" testName="fn-datalng1args-3"/>
+   <testResult status="pass" testName="fn-datausht1args-1"/>
+   <testResult status="pass" testName="fn-datausht1args-2"/>
+   <testResult status="pass" testName="fn-datausht1args-3"/>
+   <testResult status="pass" testName="fn-datanint1args-1"/>
+   <testResult status="pass" testName="fn-datanint1args-2"/>
+   <testResult status="pass" testName="fn-datanint1args-3"/>
+   <testResult status="pass" testName="fn-datapint1args-1"/>
+   <testResult status="pass" testName="fn-datapint1args-2"/>
+   <testResult status="pass" testName="fn-datapint1args-3"/>
+   <testResult status="pass" testName="fn-dataulng1args-1"/>
+   <testResult status="pass" testName="fn-dataulng1args-2"/>
+   <testResult status="pass" testName="fn-dataulng1args-3"/>
+   <testResult status="pass" testName="fn-datanpi1args-1"/>
+   <testResult status="pass" testName="fn-datanpi1args-2"/>
+   <testResult status="pass" testName="fn-datanpi1args-3"/>
+   <testResult status="pass" testName="fn-datanni1args-1"/>
+   <testResult status="pass" testName="fn-datanni1args-2"/>
+   <testResult status="pass" testName="fn-datanni1args-3"/>
+   <testResult status="pass" testName="fn-datasht1args-1"/>
+   <testResult status="pass" testName="fn-datasht1args-2"/>
+   <testResult status="pass" testName="fn-datasht1args-3"/>
+   <testResult status="pass" testName="K-DataFunc-2"/>
+   <testResult status="pass" testName="K-DataFunc-3"/>
+   <testResult status="pass" testName="K-DataFunc-4"/>
+   <testResult status="pass" testName="K2-DataFunc-1"/>
+   <testResult status="pass" testName="K2-DataFunc-2"/>
+   <testResult status="fail" testName="K2-DataFunc-4"/>
+   <testResult status="fail" testName="K2-DataFunc-5"/>
+   <testResult status="pass" testName="fn-data-2"/>
+   <testResult status="pass" testName="fn-data-3"/>
+   <testResult status="pass" testName="fn-data-5"/>
+   <testResult status="pass" testName="fn-data-6"/>
+   <testResult status="fail" testName="fn-data-7"/>
+   <testResult status="pass" testName="cbcl-data-001"/>
+   <testResult reason="schemaValidation" status="skipped" testName="cbcl-data-002"/>
+   <testResult reason="schemaValidation" status="skipped" testName="cbcl-data-003"/>
+   <testResult reason="schemaValidation" status="skipped" testName="cbcl-data-004"/>
+   <testResult reason="schemaValidation" status="skipped" testName="cbcl-data-005"/>
+   <testResult reason="schemaValidation" status="skipped" testName="cbcl-data-006"/>
+   <testResult reason="schemaValidation" status="skipped" testName="cbcl-data-007"/>
+</testrun>

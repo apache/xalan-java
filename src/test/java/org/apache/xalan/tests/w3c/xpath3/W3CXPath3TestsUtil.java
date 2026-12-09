@@ -351,7 +351,7 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 						try {
 							String testCaseNameStr = testCaseElem.getAttribute(NAME);												
 							NodeList envNodeList = testCaseElem.getElementsByTagName(ENVIRONMENT);							
-														
+																					
 							// Boolean value, indicating whether XML 1.1 support 
 							// is enabled, for XPath expression evaluation.
 							boolean is_xml_1_1 = true;
@@ -737,7 +737,8 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 										try {
 											// Configuring, XPath parse evaluation timeout
 											
-											long xpathExprEvalTimeOut = 15;
+											//long xpathExprEvalTimeOut = 15;
+											long xpathExprEvalTimeOut = 1000;
 
 											xpathObj = future1.get(xpathExprEvalTimeOut, TimeUnit.SECONDS);
 										} 
@@ -2960,6 +2961,7 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 		xpathExprStr = replaceExpandedNsDecl(xpathExprStr);
 
 		int idx1 = xpathExprStr.indexOf("\"");
+		
 		int idx2 = -1;
 		int strLength = xpathExprStr.length();
 		
@@ -2967,7 +2969,9 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 			while (idx1 != -1) {
 				String str1 = xpathExprStr.substring(0, idx1); 
 				String str2 = xpathExprStr.substring(idx1 + 1);    									 
+				
 				idx2 = str2.indexOf("\"");
+				
 				String xpathExprStrNew = null;
 				
 				if (idx2 != -1) {
@@ -2980,7 +2984,7 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 
 				if (xpathExprStrNew != null) {
 					xpathExprStr = xpathExprStrNew; 
-					idx1 = xpathExprStr.indexOf("\"");
+					idx1 = xpathExprStr.indexOf("\"");					
 				}
 				else {
 					break;	

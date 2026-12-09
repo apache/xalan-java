@@ -20,11 +20,16 @@ package org.apache.xpath.functions;
 import org.apache.xalan.res.XSLMessages;
 import org.apache.xalan.templates.StylesheetRoot;
 import org.apache.xalan.transformer.TransformerImpl;
+import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
+import org.apache.xml.dtm.DTM;
+import org.apache.xml.dtm.DTMCursorIterator;
 import org.apache.xpath.Expression;
 import org.apache.xpath.ExpressionNode;
 import org.apache.xpath.ExpressionOwner;
+import org.apache.xpath.XPathContext;
 import org.apache.xpath.XPathVisitor;
 import org.apache.xpath.objects.ResultSequence;
+import org.apache.xpath.objects.XMLNodeCursorImpl;
 import org.apache.xpath.objects.XObject;
 
 /**
@@ -209,22 +214,39 @@ public class Function2Args extends FunctionOneArg
  }
  
  /**
-  * Method definition to convert a singleton XDM item to a sequence 
-  * containing that one item.
+  * Method definition, to get an xdm sequence from an xdm item.
   * 
-  * @param xObj					    A singleton item to be cast to a sequence
-  * @return							An XObject instance representing the returned sequence						
+  * @param xObj					    The supplied xdm item
+  * @param xctxt					An XPath context object
+  * @return							An xdm result sequence						
   */
- protected XObject castSingletonItemToResultSequence(XObject xObj) {	  
-	  
-	 XObject result = null;
-	  
-	  ResultSequence rSeq = new ResultSequence();
-	  rSeq.add(xObj);
-	  
-	  result = rSeq;
-	  
-	  return result;
+ protected XObject getXdmSequenceFromXdmItem(XObject xObj, XPathContext xctxt) {	  
+
+	 ResultSequence rSeq = new ResultSequence();
+	 
+	 if (xObj instanceof XMLNodeCursorImpl) {
+		 XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)xObj;
+		 DTMCursorIterator dtmCursorIterator = xmlNodeCursorImpl.iter();
+
+		 int nextNode = DTM.NULL;
+
+		 while ((nextNode = dtmCursorIterator.nextNode()) != DTM.NULL) {
+			 XMLNodeCursorImpl xmlNodeCursorImpl1 = new XMLNodeCursorImpl(nextNode, xctxt);
+
+			 rSeq.add(xmlNodeCursorImpl1);
+		 }
+	 }
+	 else if (xObj instanceof ResultSequence) {
+		 ResultSequence rSeq1 = new ResultSequence(); 
+		 XslTransformEvaluationHelper.expandResultSequence((ResultSequence)xObj, rSeq1);
+
+		 rSeq = rSeq1;
+	 }
+	 else {
+		 rSeq.add(xObj);
+	 }
+
+	 return rSeq;
  }
 
 }

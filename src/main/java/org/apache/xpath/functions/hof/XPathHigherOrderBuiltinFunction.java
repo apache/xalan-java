@@ -50,7 +50,7 @@ public class XPathHigherOrderBuiltinFunction extends Function3Args {
     private static final long serialVersionUID = 5970365027214826130L;
 
     /**
-     * Method definition to evaluate an XPath expression to produce a sequence,
+     * Method definition, to evaluate an XPath expression to produce a sequence,
      * that can be used as argument to an XPath higher order function call.
      *  
      * @param xpathExpr      An XPath compiled expression
@@ -64,7 +64,7 @@ public class XPathHigherOrderBuiltinFunction extends Function3Args {
                                                                                        throws javax.xml.transform.TransformerException {        
         ResultSequence resultSeq = new ResultSequence();
         
-        int contextNode = xctxt.getContextNode();
+        final int sourceNode = xctxt.getCurrentNode();
 
         if (xpathExpr instanceof XPathRange) {
             resultSeq = (ResultSequence)(((XPathRange)xpathExpr).execute(xctxt));    
@@ -115,7 +115,7 @@ public class XPathHigherOrderBuiltinFunction extends Function3Args {
         }
         else if (xpathExpr instanceof LocPathIterator) {            
             DTMManager dtmMgr = (DTMManager)xctxt;        
-            DTMCursorIterator arg0DtmIterator = xpathExpr.asIterator(xctxt, contextNode);        
+            DTMCursorIterator arg0DtmIterator = xpathExpr.asIterator(xctxt, sourceNode);        
 
             int nextNode;
 
@@ -145,7 +145,24 @@ public class XPathHigherOrderBuiltinFunction extends Function3Args {
         }
         else {
         	XObject xObj = xpathExpr.execute(xctxt);
-        	resultSeq.add(xObj);
+        	
+        	if (xObj instanceof XMLNodeCursorImpl) {
+        	   XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)xObj;
+        	   DTMCursorIterator dtmCursorIterator = xmlNodeCursorImpl.iter();
+        	   
+        	   int nextNode = DTM.NULL;
+        	   
+        	   while ((nextNode = dtmCursorIterator.nextNode()) != DTM.NULL) {
+        		  XMLNodeCursorImpl xmlNodeCursorImpl1 = new XMLNodeCursorImpl(nextNode, xctxt);
+        		  resultSeq.add(xmlNodeCursorImpl1);
+        	   }
+        	}
+        	else if (xObj instanceof ResultSequence) {
+        	   XslTransformEvaluationHelper.expandResultSequence((ResultSequence)xObj, resultSeq);
+        	}
+        	else {
+        	   resultSeq.add(xObj);
+        	}
         }
 
         return resultSeq;

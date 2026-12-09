@@ -42,7 +42,7 @@ import org.apache.xpath.objects.XObject;
  * 
  * @xsl.usage advanced
  */
-public class XPathIdentityExpr extends Expression {	
+public class XPath3IdentityExpr extends Expression {	
 
 	private static final long serialVersionUID = -7777603348399435402L;
 	
@@ -69,9 +69,9 @@ public class XPathIdentityExpr extends Expression {
 		
 		SourceLocator srcLocator = xctxt.getSAXLocator(); 
 		
-		final int sourceNode = xctxt.getCurrentNode();
+		int sourceNode = xctxt.getCurrentNode();
 		
-		List<XMLNSDecl> prefixTable = XslTransformEvaluationHelper.getXSLNsPrefixTable(xctxt);
+		List<XMLNSDecl> prefixTable = XslTransformEvaluationHelper.getXSLNsPrefixTable(xctxt);				
 		
 		if (prefixTable != null) {
 		   m_xpathExprStr = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(m_xpathExprStr, prefixTable); 
@@ -79,7 +79,7 @@ public class XPathIdentityExpr extends Expression {
 		
 		XPath xpathObj = null;
 		
-		if (!m_is_seqType) {
+		if (!m_is_seqType) {		   			
 		   xpathObj = new XPath(m_xpathExprStr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);		  
 		}
 		else {
@@ -90,7 +90,7 @@ public class XPathIdentityExpr extends Expression {
 			xpathObj.fixupVariables(m_vars, m_globals_size);
 		}
 		
-		result = xpathObj.execute(xctxt, sourceNode, xctxt.getNamespaceContext()); 
+		result = xpathObj.execute(xctxt, sourceNode, xctxt.getNamespaceContext());
 		
 		return result;
 	}

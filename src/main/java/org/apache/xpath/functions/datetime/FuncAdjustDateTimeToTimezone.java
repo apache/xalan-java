@@ -179,7 +179,7 @@ public class FuncAdjustDateTimeToTimezone extends FunctionMultiArgs {
 				xsDateTimeSuffix = xsDateTimeSuffix.substring(0, a1);
 			}
 			else if (xsDateTimeSuffix.contains("+")) {
-				int a1 = xsDateTimeSuffix.indexOf('-');
+				int a1 = xsDateTimeSuffix.indexOf('+');
 				xsDateTimeSuffix = xsDateTimeSuffix.substring(0, a1);
 			}
 			else if (xsDateTimeSuffix.contains("-")) {

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-09-03T10:18:23Z" fail="35" name="fn-format-integer" pass="42" run="77" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-09T16:29:41Z" fail="35" name="fn-format-integer" pass="42" run="77" statusUnknown="0">
    <testResult status="pass" testName="format-integer-001"/>
    <testResult status="pass" testName="format-integer-002"/>
    <testResult status="pass" testName="format-integer-003"/>

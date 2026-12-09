@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-11-27T14:36:32Z" fail="0" name="fn-ceiling" pass="87" run="87" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-09T16:29:19Z" fail="0" name="fn-ceiling" pass="87" run="87" statusUnknown="0">
    <testResult status="pass" testName="fn-ceilingint1args-1"/>
    <testResult status="pass" testName="fn-ceilingint1args-2"/>
    <testResult status="pass" testName="fn-ceilingint1args-3"/>

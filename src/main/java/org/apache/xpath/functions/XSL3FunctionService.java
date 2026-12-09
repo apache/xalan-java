@@ -211,7 +211,7 @@ public class XSL3FunctionService {
     				    				
     				XObject xObj = XslTransformEvaluationHelper.getXNumberNormalizedValue(xNumber);
     				funcArgVector.setElementAt(xObj, idx);
-    			}
+    			}    			
     		}
     		
     		if (!((Constants.S_EXTENSIONS_JAVA_URL).equals(funcNamespace) || (Constants.S_EXTENSIONS_XALANLIB_URL).equals(funcNamespace))) {

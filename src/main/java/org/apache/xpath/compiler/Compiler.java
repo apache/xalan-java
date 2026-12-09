@@ -50,7 +50,7 @@ import org.apache.xpath.compiler.XPathParser.XPathArrayConsFuncArgs;
 import org.apache.xpath.compiler.XPathParser.XPathSequenceConsFuncArgs;
 import org.apache.xpath.composite.XPathArrayConstructor;
 import org.apache.xpath.composite.XPathForExpr;
-import org.apache.xpath.composite.XPathIdentityExpr;
+import org.apache.xpath.composite.XPath3IdentityExpr;
 import org.apache.xpath.composite.XPathLetExpr;
 import org.apache.xpath.composite.XPathSequenceBinaryOp;
 import org.apache.xpath.composite.XPathSequenceConstructor;
@@ -364,7 +364,7 @@ public class Compiler extends XPathOpMap
       expr = XPathParser.m_xpathLiteralWithPredicate;
       break;
     case OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR:
-    	XPathIdentityExpr xpathIdentityExpr = (XPathParser.m_xpathIdentityExprList).get(0);
+    	XPath3IdentityExpr xpathIdentityExpr = (XPathParser.m_xpathIdentityExprList).get(0);
     	(XPathParser.m_xpathIdentityExprList).remove(0);
         
     	expr = xpathIdentityExpr;

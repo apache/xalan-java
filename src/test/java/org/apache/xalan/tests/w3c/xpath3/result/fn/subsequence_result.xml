@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-11-25T10:12:02Z" fail="8" name="fn-subsequence" pass="97" run="105" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-09T16:29:50Z" fail="9" name="fn-subsequence" pass="96" run="105" statusUnknown="0">
    <testResult status="pass" testName="fn-subsequence-mix-args-001"/>
    <testResult status="pass" testName="fn-subsequence-mix-args-002"/>
    <testResult status="pass" testName="fn-subsequence-mix-args-003"/>
@@ -75,7 +75,7 @@
    <testResult status="pass" testName="K2-SeqSubsequenceFunc-5"/>
    <testResult status="pass" testName="K2-SeqSubsequenceFunc-6"/>
    <testResult status="pass" testName="K2-SeqSubsequenceFunc-7"/>
-   <testResult status="pass" testName="K2-SeqSubsequenceFunc-8"/>
+   <testResult status="fail" testName="K2-SeqSubsequenceFunc-8"/>
    <testResult status="pass" testName="K2-SeqSubsequenceFunc-9"/>
    <testResult status="pass" testName="K2-SeqSubsequenceFunc-10"/>
    <testResult status="pass" testName="cbcl-subsequence-001"/>

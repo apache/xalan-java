@@ -28,7 +28,7 @@ import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xpath.Expression;
 import org.apache.xpath.XPath;
 import org.apache.xpath.XPathContext;
-import org.apache.xpath.composite.XPathIdentityExpr;
+import org.apache.xpath.composite.XPath3IdentityExpr;
 import org.apache.xpath.composite.XPathNamedFunctionReference;
 import org.apache.xpath.composite.XPathSequenceConstructor;
 import org.apache.xpath.functions.FuncArgPlaceholder;
@@ -684,8 +684,8 @@ public class XPathArrowOp extends XPathOperator
     		  }
     	  }    	  
       }
-      else if (m_right instanceof XPathIdentityExpr) {
-    	  XPathIdentityExpr xpathIdentityExpr = (XPathIdentityExpr)m_right;
+      else if (m_right instanceof XPath3IdentityExpr) {
+    	  XPath3IdentityExpr xpathIdentityExpr = (XPath3IdentityExpr)m_right;
     	  
     	  java.lang.String xpathArrowOpRightStr = xpathIdentityExpr.getXpathExprStr();
     	  

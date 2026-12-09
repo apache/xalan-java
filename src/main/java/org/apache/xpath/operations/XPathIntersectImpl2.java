@@ -124,7 +124,11 @@ public class XPathIntersectImpl2 extends Expression
 
 	  XObject xObj1 = xpath1.execute(xctxt, sourceNode, xctxt.getNamespaceContext());
 	  
-	  List<Integer> nodeHandleLstFirst = new ArrayList<Integer>(); 
+	  List<Integer> nodeHandleLstFirst = new ArrayList<Integer>();
+	  
+	  if (xObj1 instanceof ResultSequence) {
+		 xObj1 = XslTransformEvaluationHelper.getXNodeSetFromResultSequence((ResultSequence)xObj1, xctxt.getDTMManager());	 
+	  }
 	  
 	  if (xObj1 instanceof XMLNodeCursorImpl) {
 		 XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)xObj1;
@@ -134,7 +138,7 @@ public class XPathIntersectImpl2 extends Expression
 		 while ((nextNode = dtmCursorIterator.nextNode()) != DTM.NULL) {
 			nodeHandleLstFirst.add(nextNode); 
 		 }		 
-	  }
+	  }	  
 	  
       XPath xpath2 = new XPath(m_rstr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
 	  
@@ -145,6 +149,10 @@ public class XPathIntersectImpl2 extends Expression
 	  XObject xObj2 = xpath2.execute(xctxt, sourceNode, xctxt.getNamespaceContext());
 	  
 	  List<Integer> nodeHandleLstSecond = new ArrayList<Integer>();
+	  
+	  if (xObj2 instanceof ResultSequence) {
+		  xObj2 = XslTransformEvaluationHelper.getXNodeSetFromResultSequence((ResultSequence)xObj2, xctxt.getDTMManager());	 
+	  }
 	  
 	  if (xObj2 instanceof XMLNodeCursorImpl) {
 		 XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)xObj2;

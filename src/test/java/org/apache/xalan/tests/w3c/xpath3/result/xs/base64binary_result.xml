@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-10-30T10:40:56Z" fail="0" name="xs-base64Binary" pass="39" run="39" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-09T16:36:00Z" fail="0" name="xs-base64Binary" pass="39" run="39" statusUnknown="0">
    <testResult status="pass" testName="base64-001"/>
    <testResult status="pass" testName="base64-002"/>
    <testResult status="pass" testName="base64-003"/>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-10-13T16:36:31Z" fail="0" name="op-anyURI-equal" pass="22" run="22" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-09T16:30:26Z" fail="0" name="op-anyURI-equal" pass="22" run="22" statusUnknown="0">
    <testResult status="pass" testName="K-AnyURIEqual-1"/>
    <testResult status="pass" testName="K-AnyURIEqual-2"/>
    <testResult status="pass" testName="K-AnyURIEqual-3"/>

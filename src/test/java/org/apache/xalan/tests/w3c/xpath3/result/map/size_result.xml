@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-09-22T10:38:39Z" fail="2" name="map-size" pass="13" run="15" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-09T16:30:09Z" fail="2" name="map-size" pass="13" run="15" statusUnknown="0">
    <testResult status="pass" testName="map-size-001"/>
    <testResult status="pass" testName="map-size-002"/>
    <testResult status="pass" testName="map-size-003"/>

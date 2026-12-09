@@ -43,6 +43,7 @@ import org.apache.xpath.functions.XSL3FunctionService;
 import org.apache.xpath.functions.XSLFunctionBuilder;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XObject;
+import org.apache.xpath.objects.XPath3FunctionItem;
 import org.apache.xpath.objects.XPathInlineFunction;
 import org.apache.xpath.operations.Variable;
 import org.apache.xpath.patterns.NodeTest;
@@ -84,6 +85,8 @@ public class FuncFunctionName extends FunctionDef1Arg
 		SourceLocator srcLocator = xctxt.getSAXLocator();
 		
 		FunctionTable funcTable = xctxt.getFunctionTable();
+		
+		XObject xObjArg = getFunctionArgEffectiveValue(m_arg0, xctxt);	
 		
 		if (m_arg0 instanceof Variable) {
 			Variable var1 = (Variable)m_arg0;
@@ -145,6 +148,11 @@ public class FuncFunctionName extends FunctionDef1Arg
 			
 			result = getFunctionNameFromNamedFuncRef(xpathNamedFunctionReference, funcTable, srcLocator);			   			   
 		}
+		else if (xObjArg instanceof XPathNamedFunctionReference) {
+            XPathNamedFunctionReference xpathNamedFunctionReference = (XPathNamedFunctionReference)xObjArg;
+			
+			result = getFunctionNameFromNamedFuncRef(xpathNamedFunctionReference, funcTable, srcLocator);	
+		}
 		else if (m_arg0 instanceof NodeTest) {
 			NodeTest nodeTest = (NodeTest)m_arg0;
 
@@ -167,9 +175,24 @@ public class FuncFunctionName extends FunctionDef1Arg
 		else if (m_arg0 instanceof XPathInlineFunction) {
 			result = new ResultSequence();
 		}
+		else if (xObjArg instanceof XPath3FunctionItem) {
+			XPath3FunctionItem xpath3FunctionItem = (XPath3FunctionItem)xObjArg;
+			
+			if (xpath3FunctionItem.getFunction() != null) {
+			   Function function = xpath3FunctionItem.getFunction();
+			   String localName = function.getLocalName();
+			   String funcNs = function.getNamespace();
+			   
+			   result =  new XSQName(null, localName, funcNs); 
+			}
+			else {
+			   throw new javax.xml.transform.TransformerException("XPST0017 : An XPath function definition for the supplied function "
+						                                                                                          + "reference not found.", srcLocator);
+			}
+		}
 		else {
 			throw new javax.xml.transform.TransformerException("XPST0017 : An XPath function definition for the supplied function "
-																												+ "reference not found.", srcLocator); 
+																												        + "reference not found.", srcLocator); 
 		}
 
 		return result;

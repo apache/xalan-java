@@ -44,9 +44,15 @@ import org.w3c.dom.Element;
  * 
  * 1) Run W3C XPath 3.1 test suite for Xalan-J implementation using following 
  *    classes, with the specified sequence:
- *    org.apache.xalan.tests.w3c.xpath3.W3CXPath3Tests1,
- *    org.apache.xalan.tests.w3c.xpath3.W3CXPath3Tests2,
- *    org.apache.xalan.tests.w3c.xpath3.W3CXPath3Tests3
+ *    
+ *    org.apache.xalan.tests.w3c.xpath3.W3CXPath3ArrayTests,
+ *    org.apache.xalan.tests.w3c.xpath3.W3CXPath3FnBuiltInFuncTests,
+ *    org.apache.xalan.tests.w3c.xpath3.W3CXPath3MapTests,
+ *    org.apache.xalan.tests.w3c.xpath3.W3CXPath3MathTests,
+ *    org.apache.xalan.tests.w3c.xpath3.W3CXPath3OpTestsOne,
+ *    org.apache.xalan.tests.w3c.xpath3.W3CXPath3OpTestsTwo,
+ *    org.apache.xalan.tests.w3c.xpath3.W3CXPath3ProdTests,
+ *    org.apache.xalan.tests.w3c.xpath3.W3CXPath3XmlSchemaTypeTests
  *    
  * 2) Run this class, to produce Xalan-J, W3C XPath 3.1 test suite 
  *    aggregate results. 

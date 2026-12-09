@@ -27,6 +27,7 @@ import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xml.dtm.DTM;
 import org.apache.xml.dtm.DTMCursorIterator;
 import org.apache.xpath.XPathContext;
+import org.apache.xpath.composite.XPathNamedFunctionReference;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XBoolean;
 import org.apache.xpath.objects.XBooleanStatic;
@@ -91,7 +92,7 @@ public class FuncData extends FunctionDef1Arg
     		 																										     + "that cannot be atomized.", srcLocator);  
     	  }
       }
-      else if (m_arg0 instanceof XPathInlineFunction) {
+      else if ((m_arg0 instanceof XPathInlineFunction) || (m_arg0 instanceof XPathNamedFunctionReference)) {
     	  throw new TransformerException("FOTY0013 : An XPath 3.1 function call 'data' has argument as function type, "
     	  																					                          + "that cannot be atomized.", srcLocator);
       }

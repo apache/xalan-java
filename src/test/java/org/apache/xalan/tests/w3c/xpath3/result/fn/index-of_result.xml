@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-01T11:39:47Z" fail="3" name="fn-index-of" pass="50" run="53" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-09T16:29:43Z" fail="2" name="fn-index-of" pass="51" run="53" statusUnknown="0">
    <testResult status="pass" testName="fn-indexof-mix-args-001"/>
    <testResult status="pass" testName="fn-indexof-mix-args-002"/>
    <testResult status="pass" testName="fn-indexof-mix-args-003"/>
@@ -48,7 +48,7 @@
    <testResult status="pass" testName="K-SeqIndexOfFunc-25"/>
    <testResult status="pass" testName="cbcl-fn-indexof-1"/>
    <testResult status="pass" testName="cbcl-fn-indexof-2"/>
-   <testResult status="fail" testName="cbcl-fn-indexof-3"/>
+   <testResult status="pass" testName="cbcl-fn-indexof-3"/>
    <testResult status="pass" testName="cbcl-fn-indexof-4"/>
    <testResult status="pass" testName="cbcl-fn-indexof-5"/>
    <testResult status="pass" testName="cbcl-fn-indexof-006"/>

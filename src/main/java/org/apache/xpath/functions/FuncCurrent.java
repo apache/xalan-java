@@ -94,8 +94,9 @@ public class FuncCurrent extends Function
 				}
 			}
 			else if (subContextList instanceof StepPattern) {        	         	 
-				throw new RuntimeException(XSLMessages.createMessage(XSLTErrorResources.ER_PROCESSOR_ERROR, null));
-
+				// throw new RuntimeException(XSLMessages.createMessage(XSLTErrorResources.ER_PROCESSOR_ERROR, null));
+				
+				currentNode = xctxt.getContextNode();
 			}
 		} 
 		else {

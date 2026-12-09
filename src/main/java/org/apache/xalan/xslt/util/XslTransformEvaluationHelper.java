@@ -562,10 +562,10 @@ public class XslTransformEvaluationHelper {
     	int size1 = resultSeq.size();
     	
     	for (int idx = 0; idx < size1; idx++) {
-    		XObject resultSeqItem = resultSeq.item(idx);
+    		XObject rSeqItem = resultSeq.item(idx);
 
     		if (collationUri != null) {    			    			
-    			String str1 = XslTransformEvaluationHelper.getStrVal(resultSeqItem);
+    			String str1 = XslTransformEvaluationHelper.getStrVal(rSeqItem);
     			String str2 = XslTransformEvaluationHelper.getStrVal(srch);
     					
     			int cmpResult = xpathCollationSupport.compareStringsUsingCollation(str1, str2, collationUri);
@@ -579,25 +579,25 @@ public class XslTransformEvaluationHelper {
     		else {
     			VcEquals vcEquals = new VcEquals();
     			
-    			if (resultSeqItem instanceof XSDateTime) {
-    			   XSDateTime xsDateTime = (XSDateTime)resultSeqItem;
+    			if (rSeqItem instanceof XSDateTime) {
+    			   XSDateTime xsDateTime = (XSDateTime)rSeqItem;
     			   
     			   if (!xsDateTime.isDateTimeTimezoned()) {
-    				  resultSeqItem = adjustXsDateTimeToImplicitTimezone(xsDateTime, xctxt);
+    				  rSeqItem = adjustXsDateTimeToImplicitTimezone(xsDateTime, xctxt);
     			   }
     			}
-    			else if (resultSeqItem instanceof XSDate) {
-    				XSDate xsDate = (XSDate)resultSeqItem;
+    			else if (rSeqItem instanceof XSDate) {
+    				XSDate xsDate = (XSDate)rSeqItem;
 
     				if (!xsDate.isDateTimezoned()) {
-    				   resultSeqItem = adjustXsDateToImplicitTimezone(xsDate, xctxt); 
+    				   rSeqItem = adjustXsDateToImplicitTimezone(xsDate, xctxt); 
     				}
     			}
-    			else if (resultSeqItem instanceof XSTime) {
-    				XSTime xsTime = (XSTime)resultSeqItem;
+    			else if (rSeqItem instanceof XSTime) {
+    				XSTime xsTime = (XSTime)rSeqItem;
 
     				if (!xsTime.isTimetimezoned()) {
-    				   resultSeqItem = adjustXsTimeToImplicitTimezone(xsTime, xctxt); 
+    				   rSeqItem = adjustXsTimeToImplicitTimezone(xsTime, xctxt); 
     				}
     			}
     			
@@ -623,7 +623,7 @@ public class XslTransformEvaluationHelper {
      				}
      			}
     			
-    			vcEquals.setLeftRight(resultSeqItem, srch);
+    			vcEquals.setLeftRight(rSeqItem, srch);
 
     			try {
     				XObject xObj1 = vcEquals.execute(xctxt);

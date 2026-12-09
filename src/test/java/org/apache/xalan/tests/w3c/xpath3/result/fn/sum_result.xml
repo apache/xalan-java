@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-10-30T10:42:59Z" fail="2" name="fn-sum" pass="220" run="222" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-09T16:29:50Z" fail="3" name="fn-sum" pass="219" run="222" statusUnknown="0">
    <testResult status="pass" testName="fn-sumint1args-1"/>
    <testResult status="pass" testName="fn-sumint1args-2"/>
    <testResult status="pass" testName="fn-sumint1args-3"/>
@@ -190,7 +190,7 @@
    <testResult status="pass" testName="K-SeqSUMFunc-24"/>
    <testResult status="pass" testName="K-SeqSUMFunc-25"/>
    <testResult status="pass" testName="K-SeqSUMFunc-26"/>
-   <testResult status="pass" testName="K-SeqSUMFunc-27"/>
+   <testResult status="fail" testName="K-SeqSUMFunc-27"/>
    <testResult status="pass" testName="K-SeqSUMFunc-28"/>
    <testResult status="pass" testName="K-SeqSUMFunc-29"/>
    <testResult status="pass" testName="K-SeqSUMFunc-30"/>

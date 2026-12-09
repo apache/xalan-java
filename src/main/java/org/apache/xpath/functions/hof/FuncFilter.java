@@ -117,7 +117,7 @@ public class FuncFilter extends Function2Args {
 		   verifyInlineFunctionParamCardinality(inlineFuncArg, srcLocator);
 
 		   if (xObjectArg != null && !(xObjectArg instanceof ResultSequence)) {
-			   xObjectArg = castSingletonItemToResultSequence(xObjectArg); 
+			   xObjectArg = getXdmSequenceFromXdmItem(xObjectArg, xctxt); 
 		   }
 
 		   resultSeq = evaluateFnFilter(xctxt, xObjectArg, dtmIterArg, inlineFuncArg); 
@@ -128,7 +128,7 @@ public class FuncFilter extends Function2Args {
 		   ElemFunction elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression((NodeTest)m_arg1, srcLocator);
 
 		   if (xObjectArg != null && !(xObjectArg instanceof ResultSequence)) {
-			   xObjectArg = castSingletonItemToResultSequence(xObjectArg); 
+			   xObjectArg = getXdmSequenceFromXdmItem(xObjectArg, xctxt); 
 		   }
 
 		   resultSeq = evaluateFnFilter(xctxt, xObjectArg, dtmIterArg, elemFunction, transformerImpl);            
@@ -142,7 +142,7 @@ public class FuncFilter extends Function2Args {
 			   verifyInlineFunctionParamCardinality(inlineFuncArg, srcLocator);
 
 			   if (xObjectArg != null && !(xObjectArg instanceof ResultSequence)) {
-				   xObjectArg = castSingletonItemToResultSequence(xObjectArg); 
+				   xObjectArg = getXdmSequenceFromXdmItem(xObjectArg, xctxt); 
 			   }
 
 			   resultSeq = evaluateFnFilter(xctxt, xObjectArg, dtmIterArg, inlineFuncArg);   
