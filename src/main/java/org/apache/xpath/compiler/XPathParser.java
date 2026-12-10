@@ -92,6 +92,7 @@ import org.apache.xml.utils.PrefixResolver;
 import org.apache.xpath.Expression;
 import org.apache.xpath.ExpressionNode;
 import org.apache.xpath.XPathStaticContext;
+import org.apache.xpath.composite.XPath3IdentityExpr;
 import org.apache.xpath.composite.XPath3StepExpr;
 import org.apache.xpath.composite.XPathArrayComparison;
 import org.apache.xpath.composite.XPathArrayConstructor;
@@ -105,7 +106,6 @@ import org.apache.xpath.composite.XPathForAndQuantifiedExprVarBinding;
 import org.apache.xpath.composite.XPathForExpr;
 import org.apache.xpath.composite.XPathFuncArgFuncCallWithPredicate;
 import org.apache.xpath.composite.XPathFunctionCall2;
-import org.apache.xpath.composite.XPath3IdentityExpr;
 import org.apache.xpath.composite.XPathIfExpr;
 import org.apache.xpath.composite.XPathLetExpr;
 import org.apache.xpath.composite.XPathLetExprVarBinding;
@@ -10478,6 +10478,12 @@ public class XPathParser
     	if (idx != -1) {
     		String xpathPrefixStr = xpathExprStr.substring(0, idx);    	  
     		String xpathSuffixStr = xpathExprStr.substring(idx + 1);
+    		
+    		Pattern pattern1 = Pattern.compile(".*(text|node|comment)\\(\\s*\\)");
+    		Matcher matcher1 = pattern1.matcher(xpathSuffixStr);
+    		
+    		Pattern pattern2 = Pattern.compile("(.*\\(\\)|.*\\(\\.\\))");
+    		Matcher matcher2 = pattern2.matcher(xpathSuffixStr);
 
     		if (xpathPrefixStr.endsWith(XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI) || 
 										    				xpathPrefixStr.endsWith(XPathStaticContext.XPATH_BUILT_IN_MATH_FUNCS_NS_URI) ||
@@ -10487,10 +10493,8 @@ public class XPathParser
 
     			Expr(); 
     		}
-    		else if ((isXPathBuiltInFunctionCall(xpathPrefixStr) || xpathPrefixStr.startsWith("/") || "".equals(xpathPrefixStr)) 
-											    				&& (xpathSuffixStr.endsWith("text()") || 
-											    						xpathSuffixStr.endsWith("node()") || 
-											    						xpathSuffixStr.endsWith("comment()"))) {
+    		else if ((isXPathBuiltInFunctionCall(xpathPrefixStr) || xpathPrefixStr.startsWith("/") 
+    				                                             || "".equals(xpathPrefixStr)) && matcher1.matches()) {
     			appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_BUILT_IN_NODE_KIND_EXPR);
 
     			if (xpathPrefixStr.endsWith("/")) {
@@ -10508,7 +10512,7 @@ public class XPathParser
     				m_xpathBuiltInNodeKindExpr.setXpathPrefixStr(xpathPrefixStr);
     			}    		  
     		}
-    		else if (!isStrHasXPathAxisNamePrefix(xpathSuffixStr) && (xpathSuffixStr.endsWith("()") || xpathSuffixStr.endsWith("(.)"))) {    		      		  
+    		else if (!isStrHasXPathAxisNamePrefix(xpathSuffixStr) && matcher2.matches()) {    		      		  
     			insertOp(opPos, 2, OpCodes.XPath3OpCodes.OP_XPATH_EXPR_WITH_FUNC_CALL_SUFFIX);    		  
 
     			m_xpathExprWithFuncCallSuffix = new XPathExprFunctionCallSuffix();

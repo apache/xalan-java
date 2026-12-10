@@ -98,12 +98,14 @@ public class FileComparisonUtil {
 
 		StringReader strReader1 = new StringReader(xmlStr1);
 		StringReader strReader2 = new StringReader(xmlStr2);
+		
 		Document document1 = m_xmlDocumentBuilder.parse(new InputSource(strReader1));
 		Document document2 = m_xmlDocumentBuilder.parse(new InputSource(strReader2));
+		
 		String xmlNormalizedStr1 = XslTransformEvaluationHelper.serializeXmlDomElementNode(
 																						document1.getDocumentElement());            	  
 		String xmlNormalizedStr2 = XslTransformEvaluationHelper.serializeXmlDomElementNode(
-																						document2.getDocumentElement());
+																						document2.getDocumentElement());				
 		
 		result = xmlNormalizedStr1.equals(xmlNormalizedStr2); 
 

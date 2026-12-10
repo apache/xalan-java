@@ -257,6 +257,8 @@ public class XslTransformTestsUtil extends FileComparisonUtil {
         finally {
         	m_fileComparisonType = XSLTestConstants.XML;
         	
+        	m_encoding = null;
+        	
         	if (m_initTemplateName != null) {
         		m_xslTransformerFactory.setAttribute(XalanProperties.INIT_TEMPLATE, null);
         		m_initTemplateName = null;

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><bst>
+  <node value="50">
+    <left>
+      <node value="30">
+        <left>
+          <node value="20">
+            <left/>
+            <right/>
+          </node>
+        </left>
+        <right>
+          <node value="40">
+            <left/>
+            <right/>
+          </node>
+        </right>
+      </node>
+    </left>
+    <right>
+      <node value="70">
+        <left>
+          <node value="60">
+            <left/>
+            <right/>
+          </node>
+        </left>
+        <right>
+          <node value="80">
+            <left/>
+            <right/>
+          </node>
+        </right>
+      </node>
+    </right>
+  </node>
+</bst>

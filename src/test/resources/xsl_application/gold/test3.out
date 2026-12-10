@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><bst>
+  <node value="mno">
+    <left>
+      <node value="lno">
+        <left>
+          <node value="kpo">
+            <left/>
+            <right/>
+          </node>
+        </left>
+        <right>
+          <node value="mao">
+            <left/>
+            <right/>
+          </node>
+        </right>
+      </node>
+    </left>
+    <right>
+      <node value="nno">
+        <left/>
+        <right>
+          <node value="pqr">
+            <left/>
+            <right/>
+          </node>
+        </right>
+      </node>
+    </right>
+  </node>
+</bst>

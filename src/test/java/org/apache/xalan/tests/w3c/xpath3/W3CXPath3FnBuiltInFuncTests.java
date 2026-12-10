@@ -112,8 +112,8 @@ import org.junit.runners.Suite.SuiteClasses;
  * @xsl.usage advanced
  */
 @RunWith(Suite.class)
-@SuiteClasses({ XPath3FnAbsTests.class, XPath3FnAdjustDateToTimezoneTests.class, XPath3FnAdjustDateTimeToTimezoneTests.class, 
-	            XPath3FnAdjustTimeToTimezoneTests.class, XPath3FnAnalyzeStringTests.class, XPath3FnApplyTests.class, XPath3FnAvgTests.class,
+@SuiteClasses({ XPath3FnAbsTests.class, XPath3FnAvgTests.class, XPath3FnAdjustDateToTimezoneTests.class, XPath3FnAdjustDateTimeToTimezoneTests.class, 
+	            XPath3FnAdjustTimeToTimezoneTests.class, XPath3FnAnalyzeStringTests.class, XPath3FnApplyTests.class,
 	            XPath3FnBaseUriTests.class, XPath3FnBooleanTests.class, XPath3FnCeilingTests.class, XPath3FnCodepointEqualTests.class,
 	            XPath3FnCodepointsToStringTests.class, XPath3FnCompareTests.class, XPath3FnConcatTests.class, XPath3FnContainsTests.class,
 	            XPath3FnContainsTokenTests.class, XPath3FnCountTests.class, XPath3FnCurrentDateTests.class, XPath3FnCurrentDateTimeTests.class,
@@ -133,7 +133,7 @@ import org.junit.runners.Suite.SuiteClasses;
 	            XPath3FnNumberTests.class, XPath3FnRandomNumberGeneratorTests.class, XPath3FnTailTests.class, XPath3FnTrueTests.class,
 	            XPath3FnFunction4Tests.class, XPath3FnReplaceTests.class, XPath3FnUpperCaseTests.class, XPath3FnStringJoinTests.class,
 	            XPath3FnFunction1Tests.class, XPath3StringFunctionTests.class, XPath3FnSumTests.class, XPath3FnTokenizeTests.class, 
-	            XPath3FnSubsequenceTests.class})
+	            XPath3FnSubsequenceTests.class })
 public class W3CXPath3FnBuiltInFuncTests {
 	
 }

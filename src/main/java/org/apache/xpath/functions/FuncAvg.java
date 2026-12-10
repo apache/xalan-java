@@ -23,6 +23,7 @@ import java.math.RoundingMode;
 import javax.xml.transform.SourceLocator;
 import javax.xml.transform.TransformerException;
 
+import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xml.dtm.DTM;
 import org.apache.xml.dtm.DTMCursorIterator;
 import org.apache.xpath.XPathContext;
@@ -143,46 +144,77 @@ public class FuncAvg extends FunctionOneArg
     		   resultTypeStr = XPathSequenceTypeSupport.DOUBLE;
     		}
     		else if (isNumericSeq) {
+    			if (xObj instanceof XNumber) {
+    			   xObj = XslTransformEvaluationHelper.getXNumberNormalizedValue((XNumber)xObj);
+    			}
+    			
     			if ((xObj instanceof XSNumericType) || (xObj instanceof XNumber)) {
     				if (xObj instanceof XSDouble) {
-    					if (XPathSequenceTypeSupport.FLOAT.equals(resultTypeStr)) {
-    						double dbl = ((XSDouble)xObj).doubleValue();    						
-    						
+    					double dbl = ((XSDouble)xObj).doubleValue(); 
+    					
+    					if (XPathSequenceTypeSupport.FLOAT.equals(resultTypeStr)) {  						    						
     						dblSum1 = floatSum1;     						
     						dblSum1 += dbl;
     					}
     					else {    						
-    						double dbl = ((XSDouble)xObj).doubleValue();
     						dblSum1 += dbl;
     					}
     					
     					resultTypeStr = XPathSequenceTypeSupport.DOUBLE;
     				}
     				else if (xObj instanceof XNumber) {
-    					if (XPathSequenceTypeSupport.FLOAT.equals(resultTypeStr)) {
-    						double dbl = ((XNumber)xObj).num();    						
-    						dblSum1 = floatSum1;
-    						
+    					double dbl = ((XNumber)xObj).num();
+    					
+    					if (XPathSequenceTypeSupport.FLOAT.equals(resultTypeStr)) {   						
+    						dblSum1 = floatSum1;    						
     						dblSum1 += dbl;
     					}
     					else {    						
-    						double dbl = ((XNumber)xObj).num();
     						dblSum1 += dbl;
     					}
     					
     					resultTypeStr = XPathSequenceTypeSupport.DOUBLE;
     				}
     				else if (xObj instanceof XSFloat) {
+    					float flt = ((XSFloat)xObj).floatValue();
+    					
     					if (XPathSequenceTypeSupport.DOUBLE.equals(resultTypeStr)) {
-    					    double dbl = ((XSFloat)xObj).floatValue();
-    					    dblSum1 += dbl;
+    					    dblSum1 += flt;
     					}
-    					else {    						    						
-    						float flt = ((XSFloat)xObj).floatValue();    						
+    					else {    						    						   						
     						floatSum1 += flt;
     						
     						resultTypeStr = XPathSequenceTypeSupport.FLOAT;
     					}    					    					
+    				}
+    				else if (xObj instanceof XSInteger) {
+    					if (XPathSequenceTypeSupport.DOUBLE.equals(resultTypeStr)) {
+    						XSInteger xsInteger = (XSInteger)xObj;
+    						String str1 = xsInteger.stringValue();
+    						
+    						double dbl = Double.valueOf(str1);
+    						dblSum1 += dbl;
+    					}
+    					else if (XPathSequenceTypeSupport.FLOAT.equals(resultTypeStr)) {
+    						XSInteger xsInteger = (XSInteger)xObj;
+    						String str1 = xsInteger.stringValue();
+    						
+    						float flt = Float.valueOf(str1);
+    						floatSum1 += flt;
+    					}
+    					else if (XPathSequenceTypeSupport.DECIMAL.equals(resultTypeStr)) {    						    						
+    						XSInteger xsInteger = (XSInteger)xObj;
+    						String str1 = xsInteger.stringValue();
+    						
+    						BigDecimal bigDecimal = new BigDecimal(str1);
+    						decimalSum1 = decimalSum1.add(bigDecimal);
+    					}
+    					else {    								
+    						XSInteger xsInteger = (XSInteger)xObj;
+    						decimalSum1 = new BigDecimal(xsInteger.stringValue());
+    								
+    						resultTypeStr = XPathSequenceTypeSupport.DECIMAL;
+    					}
     				}
     				else if (xObj instanceof XSDecimal) {
     					if (XPathSequenceTypeSupport.DOUBLE.equals(resultTypeStr)) {
@@ -206,10 +238,10 @@ public class FuncAvg extends FunctionOneArg
     					else {    					       					   
                            XSDecimal xsDecimal = (XSDecimal)xObj;
     					   
-                           BigDecimal bigDecimal = xsDecimal.getValue();
-    					   resultTypeStr = XPathSequenceTypeSupport.DECIMAL;
+                           BigDecimal bigDecimal = xsDecimal.getValue();    					       					   
+    					   decimalSum1 = decimalSum1.add(bigDecimal);
     					   
-    					   decimalSum1 = decimalSum1.add(bigDecimal); 
+    					   resultTypeStr = XPathSequenceTypeSupport.DECIMAL;
     					}    					
     				}
     			}
@@ -219,12 +251,21 @@ public class FuncAvg extends FunctionOneArg
     				try {
     				    double dbl = Double.valueOf(str1);
     				    
-    				    if (XPathSequenceTypeSupport.FLOAT.equals(resultTypeStr)) {   						    						
+    				    if (XPathSequenceTypeSupport.DOUBLE.equals(resultTypeStr)) {    						
+    						dblSum1 += dbl;
+    				    }
+    				    else if (XPathSequenceTypeSupport.FLOAT.equals(resultTypeStr)) {   						    						
     						dblSum1 = floatSum1;     						
     						dblSum1 += dbl;
     					}
+    				    else if (XPathSequenceTypeSupport.DECIMAL.equals(resultTypeStr)) {
+    				    	BigDecimal bigDecimal = new BigDecimal(dbl);    				    	    				    	
+    				    	BigDecimal bigDecimalSum = decimalSum1.add(bigDecimal);    				    	
+    				    	
+    				    	dblSum1 = bigDecimalSum.doubleValue(); 
+    				    }
     					else {    						
-    						dblSum1 += dbl;
+    						dblSum1 = dbl;
     					}
     					
     					resultTypeStr = XPathSequenceTypeSupport.DOUBLE;
@@ -279,19 +320,39 @@ public class FuncAvg extends FunctionOneArg
     	 }
     	 
     	 if (isXdmNodeSeq) {
-    		result = new XSDouble(dblSum1 / size1); 
+    		if (size1 > 1) {
+    		   result = new XSDouble(dblSum1 / size1);
+    		}
+    		else {
+    		   result = new XSDouble(dblSum1);
+    		}
     	 }
     	 else if (isNumericSeq) {
     		 if (XPathSequenceTypeSupport.DOUBLE.equals(resultTypeStr)) {
-    			result = new XSDouble(dblSum1 / size1); 
+    			 if (size1 > 1) {
+    				 result = new XSDouble(dblSum1 / size1);
+    			 }
+    			 else {
+    				 result = new XSDouble(dblSum1);
+    			 } 
     		 }
-    		 else if (XPathSequenceTypeSupport.FLOAT.equals(resultTypeStr)) {
-    			result = new XSFloat(floatSum1 / size1); 
+    		 else if (XPathSequenceTypeSupport.FLOAT.equals(resultTypeStr)) {    			
+    			 if (size1 > 1) {
+    				 result = new XSFloat(floatSum1 / size1);
+    			 }
+    			 else {
+    				 result = new XSFloat(floatSum1);
+    			 }
     		 }
     		 else {
-    			BigDecimal bigDecimalResult = decimalSum1.divide(BigDecimal.valueOf(size1), DECIMAL_RESULT_SCALE, RoundingMode.HALF_UP);
-    			
-    			result = new XSDecimal(bigDecimalResult);
+    			 if (size1 > 1) {
+    				 BigDecimal bigDecimalResult = decimalSum1.divide(BigDecimal.valueOf(size1), DECIMAL_RESULT_SCALE, RoundingMode.HALF_UP);
+
+    				 result = new XSDecimal(bigDecimalResult);
+    			 }
+    			 else {
+    				 result = new XSDecimal(decimalSum1);  
+    			 }
     		 }
     	 }
     	 else if (isXsYearMonthDurationSeq) {
@@ -317,10 +378,10 @@ public class FuncAvg extends FunctionOneArg
     	 double dblSum1 = 0.0;
     	 int count = 0;
     	 
-    	 DTMCursorIterator dtmCursorIter = xmlNodeCursorImpl.iter();
+    	 DTMCursorIterator dtmCursorIterator = xmlNodeCursorImpl.iter();
     	 int nextNode = DTM.NULL;
     	 
-    	 while ((nextNode = dtmCursorIter.nextNode()) != DTM.NULL) {
+    	 while ((nextNode = dtmCursorIterator.nextNode()) != DTM.NULL) {
     		XMLNodeCursorImpl node1 = new XMLNodeCursorImpl(nextNode, xctxt);    		
     		String str1 = node1.str();    		
     		count++;
@@ -333,31 +394,58 @@ public class FuncAvg extends FunctionOneArg
     		   		                                                                                       + "since one of the supplied xdm "
     		   		                                                                                       + "node value could'nt be cast to schema type double.", srcLocator);
     		}
-    	 }
+    	 }    	     	 
     	 
-    	 double avg1 = (dblSum1 / count);
-    	 
-    	 result = new XSDouble(avg1);
-      }      
-      else if (arg0Obj instanceof XNumber) {
-    	 XNumber xNumber = (XNumber)arg0Obj;
-    	 
-    	 if (xNumber.getXsDecimal() != null) {
-    		result = xNumber.getXsDecimal();  
+    	 if (count > 1) {
+    		 double avg1 = (dblSum1 / count);
+
+    		 result = new XSDouble(avg1); 
     	 }
-    	 else if (xNumber.getXsDouble() != null) {
-    		result = xNumber.getXsDouble(); 
-    	 }
-    	 else if (xNumber.getXsInteger() != null) {
-    		result = xNumber.getXsInteger();  
+    	 else if (count == 1) {
+    		 result = new XSDouble(dblSum1); 
     	 }
     	 else {
-    		result = new XSDouble(xNumber.num()); 
+    		 result = new ResultSequence();
     	 }
+      }      
+      else if (arg0Obj instanceof XNumber) {
+    	  XNumber xNumber = (XNumber)arg0Obj;    	
+
+    	  arg0Obj = XslTransformEvaluationHelper.getXNumberNormalizedValue(xNumber);
+    	      	     	  
+    	  if (arg0Obj instanceof XSDouble) {
+    		  result = arg0Obj;  
+    	  }
+    	  else if (arg0Obj instanceof XNumber) {
+    		  result = new XSDouble(xNumber.num()); 
+    	  }
+    	  else if (arg0Obj instanceof XSDecimal) {
+    		  result = arg0Obj;  
+    	  }
+    	  else if (arg0Obj instanceof XSInteger) {
+    		  XSInteger xsInteger = (XSInteger)arg0Obj;    		  
+    		  
+    		  result = new XSDecimal(xsInteger.stringValue());
+    	  } 
       }
       else if ((arg0Obj instanceof XSNumericType) || (arg0Obj instanceof XSYearMonthDuration) 
     		                                      || (arg0Obj instanceof XSDayTimeDuration)) {
-    	 result = arg0Obj;  
+    	 if (arg0Obj instanceof XSNumericType) {
+    		if ((arg0Obj instanceof XSDouble) || (arg0Obj instanceof XSFloat)) {
+    		   result = arg0Obj; 
+    		}
+    		else if (arg0Obj instanceof XSInteger) {
+    			XSInteger xsInteger = (XSInteger)arg0Obj;
+
+    			result = new XSDecimal(xsInteger.stringValue());
+    		}
+    		else {    			
+    			result = arg0Obj;
+    		}
+    	 }
+    	 else {
+    		result = arg0Obj; 
+    	 }
       }
       else if (arg0Obj instanceof XSDuration) {
     	 throw new TransformerException("FORG0006 : An XPath 3.1 function 'avg' is supplied with "
