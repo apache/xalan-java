@@ -17,6 +17,9 @@
  */
 package org.apache.xpath.functions.string;
 
+import java.net.URI;
+import java.net.URL;
+
 import javax.xml.transform.SourceLocator;
 
 import org.apache.xalan.res.XSLMessages;
@@ -142,6 +145,20 @@ public class FuncContains extends XSL3StringCollationAwareFunction
 		  }
 		  else {
 			  collationUri = getArgStringValue(xctxt, m_arg2);
+		  }
+		  
+		  try {
+			  URI uri = new URI(collationUri);
+
+			  if (!uri.isAbsolute() && (xctxt.getStaticBaseUri() != null)) {
+				  URI resolvedUri = (new URI(xctxt.getStaticBaseUri())).resolve(collationUri);
+				  URL resolvedCollationUrl = resolvedUri.toURL();
+
+				  collationUri = resolvedCollationUrl.toString(); 
+			  }
+		  }
+		  catch (Exception ex) {
+			 // No op 
 		  }
 	  }
 

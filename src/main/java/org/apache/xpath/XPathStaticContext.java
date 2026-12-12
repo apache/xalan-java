@@ -88,7 +88,7 @@ public class XPathStaticContext extends XPathDynamicContext {
 	 * The default collation uri (the default collation for Xalan-J's XSL 3 support 
 	 * is, "Unicode Codepoint Collation").
 	 */
-	private String m_default_collation = XPathCollationSupport.UNICODE_CODEPOINT_COLLATION_URI;
+	protected String m_default_collation = XPathCollationSupport.UNICODE_CODEPOINT_COLLATION_URI;
 
 	/**
 	 * An XPathCollationSupport object instance to support, collations within XPath implementation.
@@ -103,6 +103,11 @@ public class XPathStaticContext extends XPathDynamicContext {
 	
 	/** The base URL of the source tree. */
 	private String m_urlOfSource;
+	
+	/**
+	 * Absolute URI of an XSL stylesheet. May be null.
+	 */
+	protected String m_static_base_uri;
 
 	public XPathCollationSupport getXPathCollationSupport() {
 		return m_collationSupport;
@@ -110,6 +115,10 @@ public class XPathStaticContext extends XPathDynamicContext {
 
 	public String getDefaultCollation() {
 		return m_default_collation;
+	}
+	
+	public void setDefaultCollation(String collationUri) {
+		this.m_default_collation = collationUri;
 	}
 	
 	public FunctionTable getFunctionTable() {
@@ -150,6 +159,14 @@ public class XPathStaticContext extends XPathDynamicContext {
 
 	public void setInScopeAttributeDeclarations(Map<QName, XSAttributeDeclaration> inScopeAttrDeclarationMap) {
 		this.m_inScopeAttrDeclarationMap = inScopeAttrDeclarationMap;
+	}
+
+	public String getStaticBaseUri() {
+		return m_static_base_uri;
+	}
+
+	public void setStaticBaseUri(String staticBaseUri) {
+		this.m_static_base_uri = staticBaseUri;
 	}
 
 }

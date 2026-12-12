@@ -17,6 +17,8 @@
 package org.apache.xpath.functions.string;
 
 import java.math.BigInteger;
+import java.net.URI;
+import java.net.URL;
 
 import javax.xml.transform.SourceLocator;
 import javax.xml.transform.TransformerException;
@@ -158,6 +160,20 @@ public class FuncCompare extends XSL3StringCollationAwareFunction {
 	    	
 	    	if (!(obj2 instanceof FuncArgPlaceholder)) {	    			    		
 	    		collationUri = XslTransformEvaluationHelper.getStrVal(xObj2);
+	    		
+	    		try {
+	    			URI uri = new URI(collationUri);
+
+	    			if (!uri.isAbsolute() && (xctxt.getStaticBaseUri() != null)) {
+	    				URI resolvedUri = (new URI(xctxt.getStaticBaseUri())).resolve(collationUri);
+	    				URL resolvedCollationUrl = resolvedUri.toURL();
+
+	    				collationUri = resolvedCollationUrl.toString(); 
+	    			}
+	    		}
+	    		catch (Exception ex) {
+	    			// No op 
+	    		}
 	    	}
 	    }
 	    

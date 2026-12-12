@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<testResult dateTime="2026-12-12T11:10:28Z" desc="W3C XPath 3.1 test suite results" fail="1753" pass="13633" run="15386" skipped="26" success="88.61%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
+<testResult dateTime="2026-12-12T16:47:09Z" desc="W3C XPath 3.1 test suite results" fail="1748" pass="13643" run="15391" skipped="26" success="88.64%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
   <array>
     <array-append fail="0" pass="8" run="8" success="100.0%"/>
     <array-filter fail="0" pass="12" run="12" success="100.0%"/>
@@ -46,7 +46,7 @@
     <fn-floor fail="0" pass="88" run="88" success="100.0%"/>
     <fn-format-integer fail="35" pass="42" run="77" success="54.55%"/>
     <fn-function-arity fail="6" pass="15" run="21" success="71.43%"/>
-    <fn-function-lookup fail="152" pass="458" run="610" success="75.08%"/>
+    <fn-function-lookup fail="151" pass="459" run="610" success="75.25%"/>
     <fn-function-name fail="5" pass="18" run="23" success="78.26%"/>
     <fn-generate-id fail="6" pass="14" run="20" skipped="1" success="70.0%"/>
     <fn-head fail="0" pass="8" run="8" success="100.0%"/>
@@ -85,13 +85,14 @@
     <fn-random-number-generator fail="4" pass="36" run="40" success="90.0%"/>
     <fn-replace fail="12" pass="77" run="89" success="86.52%"/>
     <fn-starts-with fail="0" pass="39" run="39" success="100.0%"/>
+    <fn-static-base-uri fail="0" pass="5" run="5" success="100.0%"/>
     <fn-string-join fail="0" pass="39" run="39" success="100.0%"/>
     <fn-string-length fail="0" pass="32" run="32" success="100.0%"/>
     <fn-string-to-codepoints fail="0" pass="44" run="44" success="100.0%"/>
     <fn-string fail="1" pass="69" run="70" success="98.57%"/>
     <fn-subsequence fail="9" pass="96" run="105" success="91.43%"/>
-    <fn-substring-after fail="3" pass="35" run="38" success="92.11%"/>
-    <fn-substring-before fail="1" pass="36" run="37" success="97.3%"/>
+    <fn-substring-after fail="0" pass="38" run="38" success="100.0%"/>
+    <fn-substring-before fail="0" pass="37" run="37" success="100.0%"/>
     <fn-substring fail="6" pass="42" run="48" success="87.5%"/>
     <fn-sum fail="3" pass="219" run="222" success="98.65%"/>
     <fn-tail fail="0" pass="5" run="5" success="100.0%"/>

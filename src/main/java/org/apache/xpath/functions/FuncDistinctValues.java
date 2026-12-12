@@ -17,6 +17,9 @@
  */
 package org.apache.xpath.functions;
 
+import java.net.URI;
+import java.net.URL;
+
 import javax.xml.transform.SourceLocator;
 import javax.xml.transform.TransformerException;
 
@@ -78,7 +81,21 @@ public class FuncDistinctValues extends XSL3StringCollationAwareFunction {
 		   
 		   XObject collationXObj = getFunctionArgEffectiveValue(m_arg1, xctxt);
 		   
-		   collationUri = XslTransformEvaluationHelper.getStrVal(collationXObj); 			 			 
+		   collationUri = XslTransformEvaluationHelper.getStrVal(collationXObj);
+		   
+		   try {
+         	  URI uri = new URI(collationUri);
+
+         	  if (!uri.isAbsolute() && (xctxt.getStaticBaseUri() != null)) {
+         		  URI resolvedUri = (new URI(xctxt.getStaticBaseUri())).resolve(collationUri);
+         		  URL resolvedCollationUrl = resolvedUri.toURL();
+
+         		  collationUri = resolvedCollationUrl.toString(); 
+         	  }
+           }
+           catch (Exception ex) {
+         	  // No op 
+           }
 	   }	   
 
 	   XObject arg0Obj = getFunctionArgEffectiveValue(m_arg0, xctxt);

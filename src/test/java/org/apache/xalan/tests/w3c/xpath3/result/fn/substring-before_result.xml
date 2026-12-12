@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-09T16:29:50Z" fail="1" name="fn-substring-before" pass="36" run="37" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-12T16:45:03Z" fail="0" name="fn-substring-before" pass="37" run="37" statusUnknown="0">
    <testResult status="pass" testName="fn-substring-before-1"/>
    <testResult status="pass" testName="fn-substring-before-2"/>
    <testResult status="pass" testName="fn-substring-before-3"/>
@@ -21,7 +21,7 @@
    <testResult status="pass" testName="fn-substring-before-20"/>
    <testResult status="pass" testName="fn-substring-before-21"/>
    <testResult status="pass" testName="fn-substring-before-22"/>
-   <testResult status="fail" testName="fn-substring-before-23"/>
+   <testResult status="pass" testName="fn-substring-before-23"/>
    <testResult status="pass" testName="fn-substring-before-24"/>
    <testResult status="pass" testName="fn-substring-before-25"/>
    <testResult status="pass" testName="fn-substring-before-26"/>

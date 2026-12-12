@@ -17,6 +17,8 @@
  */
 package org.apache.xpath.functions.string;
 
+import java.net.URI;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -126,7 +128,21 @@ public class FuncContainsToken extends FunctionMultiArgs {
            else {
               XObject arg2EvalResult = getFunctionArgEffectiveValue(m_arg2, xctxt);
               
-              collationUri = XslTransformEvaluationHelper.getStrVal(arg2EvalResult); 
+              collationUri = XslTransformEvaluationHelper.getStrVal(arg2EvalResult);
+              
+              try {
+            	  URI uri = new URI(collationUri);
+
+            	  if (!uri.isAbsolute() && (xctxt.getStaticBaseUri() != null)) {
+            		  URI resolvedUri = (new URI(xctxt.getStaticBaseUri())).resolve(collationUri);
+            		  URL resolvedCollationUrl = resolvedUri.toURL();
+
+            		  collationUri = resolvedCollationUrl.toString(); 
+            	  }
+              }
+              catch (Exception ex) {
+            	  // No op 
+              }
            }
            
            XPathCollationSupport xpathCollationSupport = xctxt.getXPathCollationSupport();

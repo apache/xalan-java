@@ -18,6 +18,8 @@
 package org.apache.xpath.functions;
 
 import java.math.BigInteger;
+import java.net.URI;
+import java.net.URL;
 
 import javax.xml.transform.SourceLocator;
 import javax.xml.transform.TransformerException;
@@ -100,6 +102,20 @@ public class FuncIndexOf extends FunctionMultiArgs {
 
 			if (!((collationXObj instanceof ResultSequence) && (((ResultSequence)collationXObj).size() == 0))) {			   
 				collationUri = XslTransformEvaluationHelper.getStrVal(collationXObj);
+				
+				try {
+					URI uri = new URI(collationUri);
+
+					if (!uri.isAbsolute() && (xctxt.getStaticBaseUri() != null)) {
+						URI resolvedUri = (new URI(xctxt.getStaticBaseUri())).resolve(collationUri);
+						URL resolvedCollationUrl = resolvedUri.toURL();
+
+						collationUri = resolvedCollationUrl.toString(); 
+					}
+				}
+				catch (Exception ex) {
+					// No op 
+				}
 			}
 			else {
 				throw new javax.xml.transform.TransformerException("XPTY0004 : An XPath 3.1 function 'index-of' cannot have an empty "

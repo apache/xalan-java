@@ -629,6 +629,9 @@ public class FunctionTable
   
   /** The 'type-available()' id. */
   public static final int FUNC_TYPE_AVAILABLE = 202;
+  
+  /** The 'static-base-uri()' id. */
+  public static final int FUNC_STATIC_BASE_URI = 203;
 
   // Proprietary
 
@@ -657,7 +660,7 @@ public class FunctionTable
    * Number of built in functions. Please update this, as
    * built-in functions are added.
    */
-  private static final int NUM_BUILT_IN_FUNCS = 203;
+  private static final int NUM_BUILT_IN_FUNCS = 204;
 
   /**
    * Number of built-in functions that may be added.
@@ -921,6 +924,8 @@ public class FunctionTable
 	   m_functions[FUNC_FORMAT_NUMBER] = org.apache.xpath.functions.FuncFormatNumber.class;
 	   
 	   m_functions[FUNC_TYPE_AVAILABLE] = org.apache.xpath.functions.FuncTypeAvailable.class;
+	   
+	   m_functions[FUNC_STATIC_BASE_URI] = org.apache.xpath.functions.FuncStaticBaseUri.class;
   }
 
   static {
@@ -1170,6 +1175,8 @@ public class FunctionTable
 	  m_functionId.put(Integer.valueOf(FUNC_FORMAT_NUMBER), Keywords.FUNC_FORMAT_NUMBER);
 	  
 	  m_functionId.put(Integer.valueOf(FUNC_TYPE_AVAILABLE), Keywords.FUNC_TYPE_AVAILABLE);
+	  
+	  m_functionId.put(Integer.valueOf(FUNC_STATIC_BASE_URI), Keywords.FUNC_STATIC_BASE_URI);
   }
   
   /**
@@ -1660,7 +1667,7 @@ public class FunctionTable
 		    	  id = FUNC_STARTS_WITH;
 		    	  break;
 		      case "static-base-uri":
-		    	  // Not implemented
+		    	  id = FUNC_STATIC_BASE_URI;
 		    	  break;
 		      case "string":
 		    	  id = FUNC_STRING;

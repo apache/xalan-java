@@ -847,6 +847,9 @@ public class Keywords
   /** type-available function string. */
   public static final String FUNC_TYPE_AVAILABLE = "type-available";
   
+  /** static-base-uri function string. */
+  public static final String FUNC_STATIC_BASE_URI = "static-base-uri";
+  
   // Proprietary, built in functions
 
   /** current function string (Proprietary). */

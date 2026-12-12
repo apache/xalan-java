@@ -17,6 +17,8 @@
  */
 package org.apache.xpath.functions.hof;
 
+import java.net.URI;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -114,7 +116,21 @@ public class FuncSort extends FunctionMultiArgs
            }
            else {
               // The collation uri, is explicitly provided during the function call fn:sort               
-              collationUri = XslTransformEvaluationHelper.getStrVal(XObjArg1); 
+              collationUri = XslTransformEvaluationHelper.getStrVal(XObjArg1);
+              
+              try {
+    			  URI uri = new URI(collationUri);
+
+    			  if (!uri.isAbsolute() && (xctxt.getStaticBaseUri() != null)) {
+    				  URI resolvedUri = (new URI(xctxt.getStaticBaseUri())).resolve(collationUri);
+    				  URL resolvedCollationUrl = resolvedUri.toURL();
+
+    				  collationUri = resolvedCollationUrl.toString(); 
+    			  }
+    		  }
+    		  catch (Exception ex) {
+    			 // No op 
+    		  }
            }
         }
         

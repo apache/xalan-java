@@ -89,6 +89,7 @@ import org.apache.xalan.tests.w3c.xpath3.fn.XPath3FnNotTests;
 import org.apache.xalan.tests.w3c.xpath3.fn.XPath3FnNumberTests;
 import org.apache.xalan.tests.w3c.xpath3.fn.XPath3FnRandomNumberGeneratorTests;
 import org.apache.xalan.tests.w3c.xpath3.fn.XPath3FnReplaceTests;
+import org.apache.xalan.tests.w3c.xpath3.fn.XPath3FnStaticBaseUriTests;
 import org.apache.xalan.tests.w3c.xpath3.fn.XPath3FnStringJoinTests;
 import org.apache.xalan.tests.w3c.xpath3.fn.XPath3FnSubsequenceTests;
 import org.apache.xalan.tests.w3c.xpath3.fn.XPath3FnSumTests;
@@ -132,8 +133,8 @@ import org.junit.runners.Suite.SuiteClasses;
 	            XPath3FnNodeNameTests.class, XPath3FnNormalizeSpaceTests.class, XPath3FnNormalizeUnicodeTests.class, XPath3FnNotTests.class,
 	            XPath3FnNumberTests.class, XPath3FnRandomNumberGeneratorTests.class, XPath3FnTailTests.class, XPath3FnTrueTests.class,
 	            XPath3FnFunction4Tests.class, XPath3FnReplaceTests.class, XPath3FnUpperCaseTests.class, XPath3FnStringJoinTests.class,
-	            XPath3FnFunction1Tests.class, XPath3StringFunctionTests.class, XPath3FnSumTests.class, XPath3FnTokenizeTests.class, 
-	            XPath3FnSubsequenceTests.class })
+	            XPath3FnFunction1Tests.class, XPath3StringFunctionTests.class, XPath3FnStaticBaseUriTests.class, XPath3FnSumTests.class, 
+	            XPath3FnTokenizeTests.class, XPath3FnSubsequenceTests.class })
 public class W3CXPath3FnBuiltInFuncTests {
 	
 }

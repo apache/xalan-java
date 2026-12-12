@@ -949,6 +949,10 @@ public class TransformerImpl extends Transformer implements Runnable, DTMWSFilte
     		 // stylesheet contains one or more xsl:message instructions.
 		     outputProperties.setProperty(OutputKeys.OMIT_XML_DECLARATION, "yes");
     	  }
+    	  
+    	  String static_base_uri = m_stylesheetRoot.getBaseIdentifier();
+    	  
+    	  getXPathContext().setStaticBaseUri(static_base_uri);
 
     	  if (source != null) {
     		  // Validate an XML input document, if validation parameter is set 

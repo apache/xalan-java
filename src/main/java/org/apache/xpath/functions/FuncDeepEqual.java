@@ -18,6 +18,8 @@
 package org.apache.xpath.functions;
 
 import java.io.ByteArrayInputStream;
+import java.net.URI;
+import java.net.URL;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -107,7 +109,21 @@ public class FuncDeepEqual extends FunctionMultiArgs {
 			  
 		     XObject collationXObj = getFunctionArgEffectiveValue(m_arg2, xctxt);
 		     
-		     collationUri = XslTransformEvaluationHelper.getStrVal(collationXObj); 			 			 
+		     collationUri = XslTransformEvaluationHelper.getStrVal(collationXObj);
+		     
+		     try {
+		    	 URI uri = new URI(collationUri);
+
+		    	 if (!uri.isAbsolute() && (xctxt.getStaticBaseUri() != null)) {
+		    		 URI resolvedUri = (new URI(xctxt.getStaticBaseUri())).resolve(collationUri);
+		    		 URL resolvedCollationUrl = resolvedUri.toURL();
+
+		    		 collationUri = resolvedCollationUrl.toString(); 
+		    	 }
+		     }
+		     catch (Exception ex) {
+		    	 // No op 
+		     }
 		  }
 		  else {
 			 collationUri = xctxt.getDefaultCollation(); 

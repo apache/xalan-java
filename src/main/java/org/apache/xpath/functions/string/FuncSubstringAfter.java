@@ -17,6 +17,8 @@
  */
 package org.apache.xpath.functions.string;
 
+import java.net.URI;
+import java.net.URL;
 import java.text.CollationElementIterator;
 import java.text.RuleBasedCollator;
 import java.util.ArrayList;
@@ -125,21 +127,45 @@ public class FuncSubstringAfter extends XSL3StringCollationAwareFunction
 		  else {
 			  collationUri = getArgStringValue(xctxt, m_arg2);
 		  }
+		  
+		  try {
+			  URI uri = new URI(collationUri);
+
+			  if (!uri.isAbsolute() && (xctxt.getStaticBaseUri() != null)) {
+				  URI resolvedUri = (new URI(xctxt.getStaticBaseUri())).resolve(collationUri);
+				  URL resolvedCollationUrl = resolvedUri.toURL();
+
+				  collationUri = resolvedCollationUrl.toString(); 
+			  }
+		  }
+		  catch (Exception ex) {
+			 // No op 
+		  }
 	  }
 	        
 	  XPathCollationSupport xPathCollationSupport = xctxt.getXPathCollationSupport();	  
 	    
 	  if ((arg0StrValue != null) && (arg1StrValue != null)) {	    	
 		  if (numOfArgs == 2) {
-			  int index = arg0StrValue.indexOf(arg1StrValue);
+			  int idx = arg0StrValue.indexOf(arg1StrValue);
 				 
-			  result = ((index == -1) ? new XSString("") : new XSString(arg0StrValue.substring(index + arg1StrValue.length())));
+			  result = ((idx == -1) ? new XSString("") : new XSString(arg0StrValue.substring(idx + arg1StrValue.length())));
 		  }
 		  else if (collationUri != null) {
 			  if (collationUri.equals(xctxt.getDefaultCollation())) {
-				  int index = arg0StrValue.indexOf(arg1StrValue);
+				  int idx = arg0StrValue.indexOf(arg1StrValue);
 
-				  result = ((index == -1) ? new XSString("") : new XSString(arg0StrValue.substring(index + arg1StrValue.length())));
+				  result = ((idx == -1) ? new XSString("") : new XSString(arg0StrValue.substring(idx + arg1StrValue.length())));
+			  }
+			  else if ((XPathCollationSupport.HTML_ASCII_CASE_INSENSITIVE_COLLATION_URI).equals(collationUri) ||
+					   (XPathCollationSupport.CASE_BLIND_COLLATION_URI1).equals(collationUri) ||
+					   (XPathCollationSupport.CASE_BLIND_COLLATION_URI2).equals(collationUri)) {
+				  String str0 = arg0StrValue.toLowerCase();
+				  String str1 = arg1StrValue.toLowerCase();
+				  
+				  int idx = str0.indexOf(str1);				  
+				  
+				  result = ((idx == -1) ? new XSString("") : new XSString(arg0StrValue.substring(idx + arg1StrValue.length())));
 			  }
 			  else {
 				  RuleBasedCollator textCollator = (RuleBasedCollator)(xPathCollationSupport.getUCACollatorFromCollationUri(collationUri));

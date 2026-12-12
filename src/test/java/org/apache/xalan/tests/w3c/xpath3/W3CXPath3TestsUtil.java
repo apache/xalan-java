@@ -117,6 +117,8 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
     
     public static final String SOURCE = "source";
     
+    public static final String STATIC_BASE_URI = "static-base-uri";
+    
     public static final String FILE = "file";
     
     public static final String DEPENDENCY = "dependency";
@@ -357,6 +359,8 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 							boolean is_xml_1_1 = true;
 
 							xctxt = getXPathContext();
+							
+							String staticBaseUri = null;
 
 							PrefixResolver xmlNsPrefixResolver = null;						
 							String envName = null;                        
@@ -368,6 +372,7 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 
 							if (envNodeList.getLength() > 0) {
 								Element elem = (Element)(envNodeList.item(0));
+								
 								envName = elem.getAttribute(REF);
 								
 								if ((envName != null) && !EMPTY_STRING.equals(envName) && !EMPTY.equals(envName)) {																	
@@ -439,8 +444,8 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 														}
 													}
 												}
-											}
-
+											}																						
+											
 											isEnvNodeResolved = true;
 
 											break;
@@ -531,6 +536,16 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 												continue;
 											}
 										}
+									}
+								}
+								else {
+									NodeList nodeList2 = elem.getElementsByTagName(STATIC_BASE_URI);
+									int size2 = nodeList2.getLength();
+
+									if (size2 == 1) {
+										staticBaseUri = ((Element)(nodeList2.item(0))).getAttribute(URI);
+										
+										xctxt.setStaticBaseUri(staticBaseUri);
 									}
 								}
 							}
@@ -1468,7 +1483,7 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 															xpathExpectedObj = xpathObj.execute(xctxt, DTM.NULL, xmlNsPrefixResolver);
 														}
 														catch (TransformerException ex) {
-															int ii = 0;
+															// No op
 														}
 														finally {
 															xpathVarMap.remove(new QName(RESULT));
