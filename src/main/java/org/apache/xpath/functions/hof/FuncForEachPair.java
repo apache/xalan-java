@@ -23,8 +23,10 @@ import javax.xml.transform.SourceLocator;
 import javax.xml.transform.TransformerException;
 
 import org.apache.xalan.templates.ElemFunction;
+import org.apache.xalan.templates.StylesheetRoot;
 import org.apache.xalan.templates.XMLNSDecl;
 import org.apache.xalan.transformer.TransformerImpl;
+import org.apache.xalan.xslt.util.XslTransformData;
 import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xml.dtm.DTMCursorIterator;
 import org.apache.xml.utils.QName;
@@ -127,15 +129,18 @@ public class FuncForEachPair extends XPathHigherOrderBuiltinFunction {
         }
         else if (xpathNamedFunctionReference != null) {
            XPathNamedFunctionReference namedFuncRef = (XPathNamedFunctionReference)xpathNamedFunctionReference;
+           
            String funcNamespace = namedFuncRef.getFuncNamespace();
-           String funcLocalName = namedFuncRef.getFuncName();
+           String funcLocalName = namedFuncRef.getFuncLocalName();
+           
            int funcArity = 0;           
+           
            if ((XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI).equals(funcNamespace) && 
         		                                                                     (Keywords.FUNC_CONCAT_STRING).equals(funcLocalName)) {
-        	   funcArity = namedFuncRef.getConcatArity();
+        	   funcArity = namedFuncRef.getFnConcatRuntimeArity();
            }
            else {
-        	   funcArity = namedFuncRef.getArity(); 
+        	   funcArity = namedFuncRef.getRuntimeArity(); 
            }
            
            FunctionTable funcTable = xctxt.getFunctionTable();
@@ -155,6 +160,7 @@ public class FuncForEachPair extends XPathHigherOrderBuiltinFunction {
            }
 
            String funcExpandedName = null;
+           
            if (funcNamespace != null) {
         	   funcExpandedName = "{" + funcNamespace + ":" + funcLocalName + "}#" + funcArity;
            }
@@ -172,6 +178,14 @@ public class FuncForEachPair extends XPathHigherOrderBuiltinFunction {
         		   throw new TransformerException("XPTY0004 : Wrong number of arguments provided, during function call " 
         				                                                                                               + funcExpandedName + ".", srcLocator);
         	   }               
+           }
+           else if (namedFuncRef.getXslStylesheetFunction() != null) {
+        	   elemFunction = namedFuncRef.getXslStylesheetFunction();
+        	   
+        	   StylesheetRoot stylesheetRoot = XslTransformData.m_stylesheetRoot;
+        	   transformerImpl = stylesheetRoot.getTransformerImpl();
+        	   
+        	   evalResult = evaluateFnForEachPair(elemFunction, inpSeq1, inpSeq2, transformerImpl, xctxt); 
            }
         }
         else if ((elemFunction != null) && (transformerImpl != null)) {

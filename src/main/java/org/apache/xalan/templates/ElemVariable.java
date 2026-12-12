@@ -83,6 +83,7 @@ import org.apache.xpath.objects.XdmAttributeItem;
 import org.apache.xpath.objects.XdmCommentItem;
 import org.apache.xpath.objects.XdmNamespaceItem;
 import org.apache.xpath.objects.XdmProcessingInstructionItem;
+import org.apache.xpath.operations.InstanceOf;
 import org.apache.xpath.operations.Variable;
 import org.apache.xpath.operations.XPathArrowOp;
 import org.apache.xpath.operations.XPathOperator;
@@ -479,8 +480,10 @@ public class ElemVariable extends ElemTemplateElement
     
     if (m_useWhen != null) {              
     	boolean result1 = isXPathExpressionStatic(m_useWhen.getExpression());
+    	
     	if (result1) {
     		XObject useWhenResult = m_useWhen.execute(xctxt, sourceNode, xctxt.getNamespaceContext());
+    		
     		if (useWhenResult.bool()) {
     			var = getValue(transformer, sourceNode); 
     		}
@@ -499,6 +502,7 @@ public class ElemVariable extends ElemTemplateElement
     
     if (var instanceof ResultSequence) {
     	ResultSequence rSeq = (ResultSequence)var;
+    	
     	if (rSeq.isXdmParentlessSiblingNodes()) {
     		var = getNodeSetFromSequence(xctxt, rSeq);
     	}
@@ -590,6 +594,48 @@ public class ElemVariable extends ElemTemplateElement
     try {        
        if (m_selectPattern != null) {          
          selectExpression = m_selectPattern.getExpression();
+         
+         if (selectExpression instanceof NodeTest) {
+        	 NodeTest nodeTest = (NodeTest)selectExpression;
+
+        	 String funcNameRef = nodeTest.getLocalName();
+        	 String funcNamespace = nodeTest.getNamespace(); 
+        	 
+        	 int idx = funcNameRef.indexOf('#');
+        	 
+        	 if (funcNameRef.contains("#") && (idx == funcNameRef.lastIndexOf('#'))) {
+        		String funcLocalName = funcNameRef.substring(0, idx);
+        		
+        		int arity = Integer.valueOf(funcNameRef.substring(idx + 1)); 
+        		
+        		XPathNamedFunctionReference xpathNamedFunctionReference = new XPathNamedFunctionReference();
+        		xpathNamedFunctionReference.setFuncLocalName(funcLocalName);
+        		xpathNamedFunctionReference.setFuncNamespace(funcNamespace);
+        		
+        		if ((funcNamespace == null) || ((XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI).equals(funcNamespace))) {
+        		   if ((Keywords.FUNC_CONCAT_STRING).equals(funcLocalName)) {
+        			   xpathNamedFunctionReference.setFnConcatRuntimeArity(arity); 
+        		   }
+        		   else {
+        			   xpathNamedFunctionReference.setRuntimeArity((short)arity); 
+        		   }
+        		}
+        		else {
+        		   xpathNamedFunctionReference.setRuntimeArity((short)arity); 
+        		}
+        		
+        		StylesheetRoot stylesheetRoot = XslTransformData.m_stylesheetRoot;
+        		
+        		QName qName = new QName(funcNamespace, funcLocalName);
+        		ElemFunction elemFunction = stylesheetRoot.getXslFunction(qName, arity);
+        		
+        		if (elemFunction != null) {
+        		   xpathNamedFunctionReference.setXslStylesheetFunction(elemFunction, stylesheetRoot);
+        		}
+        		
+        		selectExpression = xpathNamedFunctionReference; 
+        	 }
+         }
                 
          if (selectExpression instanceof XSL3ConstructorOrExtensionFunction) {        	
         	XSL3ConstructorOrExtensionFunction xpathFunc = (XSL3ConstructorOrExtensionFunction)selectExpression;
@@ -600,6 +646,7 @@ public class ElemVariable extends ElemTemplateElement
             	if ((m_asAttr != null) && ((evalResult instanceof XPathMap) || (evalResult instanceof XPathArray))) {
             		XPathSequenceType seqExpectedTypeData = XPathSequenceTypeSupport.getSequenceTypeDataFromSeqTypeStr(m_asAttr, xctxt, srcLocator);
             		XPathSequenceTypeKindTest seqTypeKindTest = seqExpectedTypeData.getSequenceTypeKindTest();
+            		
             		if ((seqTypeKindTest != null) && (seqTypeKindTest.getKindVal() == XPathSequenceTypeSupport.ITEM_KIND)) {
             			return evalResult;
             		}            		            		
@@ -608,6 +655,7 @@ public class ElemVariable extends ElemTemplateElement
             	if ((m_asAttr != null) && (evalResult instanceof XSUntypedAtomic)) {
             		XPathSequenceType seqExpectedTypeData = XPathSequenceTypeSupport.getSequenceTypeDataFromSeqTypeStr(m_asAttr, xctxt, srcLocator);
             		int xsBuiltInTypeId = seqExpectedTypeData.getBuiltInSequenceType();
+            		
             		if ((xsBuiltInTypeId == XPathSequenceTypeSupport.XS_UNTYPED_ATOMIC) || (xsBuiltInTypeId == XPathSequenceTypeSupport.ITEM_KIND)) {
             		   return evalResult;
             		}
@@ -617,8 +665,10 @@ public class ElemVariable extends ElemTemplateElement
             	String funcNamespace = ((XSL3ConstructorOrExtensionFunction)selectExpression).getNamespace();
             	
             	String evalResultStrValue = XslTransformEvaluationHelper.getStrVal(evalResult);
+            	
             	if ((m_asAttr != null) && !(Constants.XS_VALID_TRUE).equals(evalResultStrValue)) {           	     
                    evalResult = XPathSequenceTypeSupport.castXdmValueToAnotherType(evalResult, m_asAttr, null, xctxt);
+                   
                    if (evalResult == null) {                	  
                 	  throw new TransformerException("XTTE0570 : An XSL variable " + m_qname.toString() + "'s evaluation result, doesn't "
                 	  		                                                                            + "match an expected xdm sequence type " 
@@ -628,8 +678,10 @@ public class ElemVariable extends ElemTemplateElement
             	else if ((m_asAttr != null) && (Constants.XS_VALID_TRUE).equals(evalResultStrValue)) {
             	   PrefixResolver prefixResolver = xctxt.getNamespaceContext();
             	   QName asAttrQName = new QName(m_asAttr, prefixResolver);
+            	   
             	   String typeName = asAttrQName.getLocalName();
             	   String typeNamespace = asAttrQName.getNamespace();
+            	   
             	   if (funcName.equals(typeName) && typeNamespace.equals(funcNamespace)) {            		  
             	      XObject valToBeValidated = (((XSL3ConstructorOrExtensionFunction)selectExpression).getArg(0)).execute(xctxt);
             	      evalResult = valToBeValidated; 
@@ -659,6 +711,7 @@ public class ElemVariable extends ElemTemplateElement
                                                           (evalResult instanceof XMLNodeCursorImpl)) {
                 if (m_asAttr != null) {
                 	evalResult = XPathSequenceTypeSupport.castXdmValueToAnotherType(evalResult, m_asAttr, null, xctxt);
+                	
                 	if (evalResult == null) {
                 		throw new TransformerException("XTTE0570 : An XSL variable " + m_qname.toString() + "'s evaluation result, doesn't "
 																		                                  + "match an expected xdm sequence type " 
@@ -674,6 +727,7 @@ public class ElemVariable extends ElemTemplateElement
             
             if (m_asAttr != null) {
                evalResult = XPathSequenceTypeSupport.castXdmValueToAnotherType(evalResult, m_asAttr, null, xctxt);
+               
                if (evalResult == null) {
             	   throw new javax.xml.transform.TransformerException("XTTE0570 : An XSL variable's value is not of an expected "
             	   		                                                                           + "XPath sequence type " + m_asAttr +".", srcLocator); 
@@ -687,6 +741,7 @@ public class ElemVariable extends ElemTemplateElement
             
             if (m_asAttr != null) {
                evalResult = XPathSequenceTypeSupport.castXdmValueToAnotherType(evalResult, m_asAttr, null, xctxt);
+               
                if (evalResult == null) {
             	   throw new javax.xml.transform.TransformerException("XTTE0570 : An XSL variable's value is not of an expected "
             	   		                                                                           + "XPath sequence type " + m_asAttr +".", srcLocator); 
@@ -747,6 +802,7 @@ public class ElemVariable extends ElemTemplateElement
             
             if (m_asAttr != null) {
                evalResult = XPathSequenceTypeSupport.castXdmValueToAnotherType(evalResult, m_asAttr, null, xctxt);
+               
                if (evalResult == null) {
             	  throw new javax.xml.transform.TransformerException("XTTE0570 : An XSL variable " + m_qname.toString() + "'s evaluation result, "
             	  		                                                                           + "doesn't match the specified xdm sequence type " 
@@ -758,6 +814,7 @@ public class ElemVariable extends ElemTemplateElement
         }
         else if (selectExpression instanceof SelfIteratorNoPredicate) {
             XObject xpath3ContextItem = xctxt.getXPath3ContextItem();
+            
             if (xpath3ContextItem != null) {               
               if (m_asAttr != null) {
                  xpath3ContextItem = XPathSequenceTypeSupport.castXdmValueToAnotherType(xpath3ContextItem, m_asAttr, 
@@ -786,9 +843,12 @@ public class ElemVariable extends ElemTemplateElement
             
             if (dtmIter != null) {
                ResultSequence resultSeq = null;
+               
                if (func != null) {            	  
             	  resultSeq = new ResultSequence();
-            	  int nextNode;
+            	  
+            	  int nextNode = DTM.NULL;
+            	  
             	  while ((nextNode = dtmIter.nextNode()) != DTM.NULL)
                   {
                       XMLNodeCursorImpl xdmNodeObj = new XMLNodeCursorImpl(nextNode, xctxt);
@@ -802,7 +862,9 @@ public class ElemVariable extends ElemTemplateElement
                }
                else if (dfc != null) {            	   
             	   resultSeq = new ResultSequence();
-            	   int nextNode;
+            	   
+            	   int nextNode = DTM.NULL;
+            	   
             	   while ((nextNode = dtmIter.nextNode()) != DTM.NULL)
             	   {
             		   XMLNodeCursorImpl xdmNodeObj = new XMLNodeCursorImpl(nextNode, xctxt);
@@ -873,6 +935,7 @@ public class ElemVariable extends ElemTemplateElement
 
                        if (seqIndexEvalResult instanceof XNumber) {
                            double dValIndex = ((XNumber)seqIndexEvalResult).num();
+                           
                            if (dValIndex == (int)dValIndex) {
                                XObject evalResult = varEvalResultSeq.item((int)dValIndex - 1);
                                resultSeq.add(evalResult);
@@ -885,6 +948,7 @@ public class ElemVariable extends ElemTemplateElement
                        else if (seqIndexEvalResult instanceof XSNumericType) {
                            String indexStrVal = ((XSNumericType)seqIndexEvalResult).stringValue();
                            double dValIndex = (Double.valueOf(indexStrVal)).doubleValue();
+                           
                            if (dValIndex == (int)dValIndex) {
                                XObject evalResult = varEvalResultSeq.item((int)dValIndex - 1);
                                resultSeq.add(evalResult);
@@ -917,6 +981,7 @@ public class ElemVariable extends ElemTemplateElement
         	try {            	
     			ExpressionNode expressionNode = selectExpression.getExpressionOwner();
     			ExpressionNode stylesheetRootNode = null;
+    			
     			while (expressionNode != null) {
     				stylesheetRootNode = expressionNode;
     				expressionNode = expressionNode.exprGetParent();                     
@@ -937,13 +1002,16 @@ public class ElemVariable extends ElemTemplateElement
     				int hashCharIdx = funcLocalNameRef.indexOf('#');
     				String funcNameRef2 = funcLocalNameRef.substring(0, hashCharIdx);
     				int funcArity = Integer.valueOf(funcLocalNameRef.substring(hashCharIdx + 1));        		   
+    				
     				ElemTemplate elemTemplate = templateList.getXslFunction(new QName(funcNamespace, funcNameRef2), funcArity);
     				ElemFunction elemFunction = null;
+    				
     				if (elemTemplate != null) {
     					elemFunction = (ElemFunction)elemTemplate;
     					int xslFuncDefnParamCount = elemFunction.getArity();                      
     					String str = funcLocalNameRef.substring(hashCharIdx + 1);
     					int funcRefParamCount = (Integer.valueOf(str)).intValue();
+    					
     					if (funcRefParamCount != xslFuncDefnParamCount) {
     						throw new javax.xml.transform.TransformerException("FORG0006 : An XPath named function reference " + funcLocalNameRef + 
 																					    								     " cannot resolve to a function "
@@ -974,6 +1042,9 @@ public class ElemVariable extends ElemTemplateElement
         }
         else if (selectExpression instanceof XPathBuiltInNodeKindExpr) {
         	var = ((XPathBuiltInNodeKindExpr)selectExpression).execute(xctxt);
+        }
+        else if (selectExpression instanceof XPathNamedFunctionReference) {
+        	var = (XPathNamedFunctionReference)selectExpression; 
         }
   
         if (var == null) {        	        	
@@ -1013,6 +1084,7 @@ public class ElemVariable extends ElemTemplateElement
     		  // child instruction with a "select" attribute.
     		  
     		  ElemSequence elemSequence = (ElemSequence)(getFirstChildElem());
+    		  
     		  if ((elemSequence.getSelect() != null) && (elemSequence.getNextSiblingElem() == null)) {
     			  XPath xpath1 = elemSequence.getSelect();
     			  var = xpath1.execute(xctxt, sourceNode, xctxt.getNamespaceContext());    			  
@@ -1025,10 +1097,13 @@ public class ElemVariable extends ElemTemplateElement
     				  XPathSequenceType seqExpectedTypeData = (XPathSequenceType)seqTypeExpressionEvalResult;    				      				  
     				  int occIndicator = seqExpectedTypeData.getItemTypeOccurrenceIndicator();    				      				      				  
     				  XPathSequenceTypeKindTest seqTypeKindTest = seqExpectedTypeData.getSequenceTypeKindTest();
+    				  
     				  if ((seqTypeKindTest != null) && (seqTypeKindTest.getKindVal() == XPathSequenceTypeSupport.ITEM_KIND)) {
     					 boolean occurenceCheckOk = false;
+    					 
     					 if (var instanceof ResultSequence) {
     						int seqSize = ((ResultSequence)var).size();
+    						
     						if (seqSize == 0) {
     							if ((occIndicator == XPathSequenceTypeSupport.OccurrenceIndicator.ZERO_OR_MANY) || 
     								(occIndicator == XPathSequenceTypeSupport.OccurrenceIndicator.ZERO_OR_ONE)) {
@@ -1070,8 +1145,10 @@ public class ElemVariable extends ElemTemplateElement
     		  rootNodeHandleRtf = transformer.transformToGlobalRTF(this);
 
     		  int attrCount = (SerializerUtils.m_xdmAttrList).size();
+    		  
     		  if (attrCount > 0) {
     			  ResultSequence rSeq = new ResultSequence();
+    			  
     			  for (int idx = 0; idx < attrCount; idx++) {
     				  rSeq.add((SerializerUtils.m_xdmAttrList).get(idx)); 
     			  }
@@ -1094,8 +1171,10 @@ public class ElemVariable extends ElemTemplateElement
     						  ResultSequence rSeq2 = (ResultSequence)var;
     						  int rSeqLength = rSeq2.size();
     						  int count = 0;
+    						  
     						  for (int idx = 0; idx < rSeqLength; idx++) {
     							  XObject xObj = rSeq2.item(idx);
+    							  
     							  if (xObj instanceof XdmAttributeItem) {
     								  count++;
     							  }
@@ -1104,6 +1183,7 @@ public class ElemVariable extends ElemTemplateElement
     						  if ((rSeqLength >= 1) && (count == rSeqLength)) {
     							  boolean isXdmValueConformsType = false;
     							  int seqTypeOccrIndicator = seqExpectedTypeData.getItemTypeOccurrenceIndicator();
+    							  
     							  if ((seqTypeOccrIndicator == OccurrenceIndicator.ZERO_OR_MANY) 
     									                                                     || (seqTypeOccrIndicator == OccurrenceIndicator.ONE_OR_MANY)) {
     								  isXdmValueConformsType = true;
@@ -1130,8 +1210,10 @@ public class ElemVariable extends ElemTemplateElement
     		  }
     		  
     		  int nsCount = (SerializerUtils.m_xdmNamespaceList).size();
+    		  
     		  if (nsCount > 0) {
     			  ResultSequence rSeq = new ResultSequence();
+    			  
     			  for (int idx = 0; idx < nsCount; idx++) {
     				  rSeq.add((SerializerUtils.m_xdmNamespaceList).get(idx)); 
     			  }
@@ -1154,8 +1236,10 @@ public class ElemVariable extends ElemTemplateElement
     						  ResultSequence rSeq2 = (ResultSequence)var;
     						  int rSeqLength = rSeq2.size();
     						  int count = 0;
+    						  
     						  for (int idx = 0; idx < rSeqLength; idx++) {
     							  XObject xObj = rSeq2.item(idx);
+    							  
     							  if (xObj instanceof XdmNamespaceItem) {
     								  count++;
     							  }
@@ -1164,6 +1248,7 @@ public class ElemVariable extends ElemTemplateElement
     						  if ((rSeqLength >= 1) && (count == rSeqLength)) {
     							  boolean isXdmValueConformsType = false;
     							  int seqTypeOccrIndicator = seqExpectedTypeData.getItemTypeOccurrenceIndicator();
+    							  
     							  if ((seqTypeOccrIndicator == OccurrenceIndicator.ZERO_OR_MANY) 
     									                                                     || (seqTypeOccrIndicator == OccurrenceIndicator.ONE_OR_MANY)) {
     								  isXdmValueConformsType = true;
@@ -1196,11 +1281,13 @@ public class ElemVariable extends ElemTemplateElement
     		  boolean isSeqConstructOk = true;
     		  
     		  if (m_asAttr != null) {    			  
-    			  while (elemTemplateElement != null) {
-    				 if (elemTemplateElement instanceof ElemText) {
+    			  while (elemTemplateElement != null) {    				 
+    				  if (elemTemplateElement instanceof ElemText) {
     					 ElemTemplateElement elem1 = (ElemTemplateElement)elemTemplateElement; 
+    					 
     					 while (elem1 instanceof ElemText) {
     						 elem1 = elem1.getFirstChildElem();
+    						 
     						 if (elem1 instanceof ElemTextLiteral) {
     							 ElemTextLiteral elemTextLiteral = (ElemTextLiteral)elem1;
     							 char[] chrArray = elemTextLiteral.getChars();
@@ -1224,6 +1311,7 @@ public class ElemVariable extends ElemTemplateElement
     					 String prefix = QName.getPrefixPart(nodeName);
     					 String localName = QName.getLocalPart(nodeName); 
     					 String namespace = prefixResolver.getNamespaceForPrefix(prefix);
+    					 
     					 if (namespace == null) {
     						List<XMLNSDecl> prefixTable = getPrefixTable();
     						namespace = XslTransformEvaluationHelper.getNsUriFromPrefix(prefix, prefixTable);
@@ -1291,8 +1379,10 @@ public class ElemVariable extends ElemTemplateElement
     			  if (seqExpectedTypeData.getBuiltInSequenceType() != 0) {
     				 int rSeqLength = rSeq.size();
     				 ResultSequence rSeq2 = new ResultSequence(); 
+    				 
     				 for (int idx = 0; idx < rSeqLength; idx++) {
     					XObject xObj = rSeq.item(idx);
+    					
     					if (xObj instanceof XdmAttributeItem) {
     					   XdmAttributeItem xdmAttributeItem = (XdmAttributeItem)xObj;
     					   String attrStrValue = xdmAttributeItem.getAttrStrValue();
@@ -1312,21 +1402,26 @@ public class ElemVariable extends ElemTemplateElement
     			  else {
     				 int rSeqSize = rSeq.size();
     				 ResultSequence rSeqCopy = new ResultSequence(); 
- 					 for (int idx = 0; idx < rSeqSize; idx++) {
+ 					 
+    				 for (int idx = 0; idx < rSeqSize; idx++) {
  						 XObject xObj = rSeq.item(idx);
+ 						 
  						 if (xObj instanceof XdmAttributeItem) {
  							 XdmAttributeItem xdmAttributeItem = (XdmAttributeItem)xObj;
  							 String localName = xdmAttributeItem.getAttrLocalName();
  							 String namespace = xdmAttributeItem.getAttrNodeNs();
  							 QName qName = new QName(namespace, localName);
  							 boolean isSeqItemOk = true;
+ 							 
  							 for (int idx2 = idx + 1; idx2 < rSeqSize; idx2++) {
  								 XObject xObj2 = rSeq.item(idx2);
+ 								 
  								 if (xObj2 instanceof XdmAttributeItem) {
  									 XdmAttributeItem xdmAttributeItem2 = (XdmAttributeItem)xObj2;
  									 String localName2 = xdmAttributeItem2.getAttrLocalName();
  									 String namespace2 = xdmAttributeItem2.getAttrNodeNs();
  									 QName qName2 = new QName(namespace2, localName2);
+ 									 
  									 if (qName2.equals(qName)) {
  										isSeqItemOk = false;
  										
@@ -1345,6 +1440,7 @@ public class ElemVariable extends ElemTemplateElement
  					 }    				  
     				  
     			     var = XPathSequenceTypeSupport.castXdmValueToAnotherType(rSeqCopy, seqExpectedTypeData, false);
+    			     
     			     if (var != null) {
     			    	 return var; 
     			     }
@@ -1360,6 +1456,7 @@ public class ElemVariable extends ElemTemplateElement
     			  // child instruction with a "select" attribute.
     			  
     			  ElemSequence elemSequence = (ElemSequence)(getFirstChildElem());
+    			  
     			  if ((elemSequence.getSelect() != null) && (elemSequence.getNextSiblingElem() == null)) {
     				  XPath xpath1 = elemSequence.getSelect();
     				  var = xpath1.execute(xctxt, sourceNode, xctxt.getNamespaceContext());    				  
@@ -1497,6 +1594,7 @@ public class ElemVariable extends ElemTemplateElement
   public void endCompose(StylesheetRoot sroot) throws TransformerException
   {
     super.endCompose(sroot);
+    
     if (m_parentNode instanceof Stylesheet)
     {
     	StylesheetRoot.ComposeState cstate = sroot.getComposeState();
@@ -1613,6 +1711,7 @@ public class ElemVariable extends ElemTemplateElement
   public boolean isPsuedoVar()
   {
   	java.lang.String ns = m_qname.getNamespaceURI();
+  	
   	if ((null != ns) && ns.equals(RedundentExprEliminator.PSUEDOVARNAMESPACE))
   	{
   		if (m_qname.getLocalName().startsWith("#"))
@@ -1660,8 +1759,10 @@ public class ElemVariable extends ElemTemplateElement
 	  boolean result = false;
 
 	  ExpressionNode exprNode = selectExpression.getExpressionOwner();
+	  
 	  if (exprNode != null) {
 		  exprNode = exprNode.exprGetParent();
+		  
 		  if (exprNode instanceof StylesheetRoot) {
 			  result = true; 
 		  }
@@ -1684,6 +1785,7 @@ public class ElemVariable extends ElemTemplateElement
 	  
 	  List<Integer> nodeHandleList = new ArrayList<Integer>();
 	  int rSeqLength = rSeq.size(); 
+	  
 	  for (int idx = 0; idx < rSeqLength; idx++) {
 		  XObject xObj = rSeq.item(idx);
 		  XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)xObj;    			
@@ -1727,9 +1829,13 @@ public class ElemVariable extends ElemTemplateElement
 		
 		int seqTypeOccrIndicator = seqExpectedTypeData.getItemTypeOccurrenceIndicator();
 
-		int seqTypeKindVal = 0;    	
+		int seqTypeKindVal = 0;
+		
+		List<XMLNSDecl> prefixTable = XslTransformEvaluationHelper.getXSLNsPrefixTable(xctxt);
+		
 		if (seqTypeKindTest != null) {
 			seqTypeKindVal = seqTypeKindTest.getKindVal();    		
+			
 			if ((seqTypeKindVal == XPathSequenceTypeSupport.DOCUMENT_KIND) && ((seqTypeOccrIndicator == XPathSequenceTypeSupport.OccurrenceIndicator.ZERO_OR_ONE) || 
 				                                                             (seqTypeOccrIndicator == XPathSequenceTypeSupport.OccurrenceIndicator.ZERO_OR_MANY))) {
 				if (var.equals(XString.EMPTYSTRING)) {
@@ -1778,6 +1884,7 @@ public class ElemVariable extends ElemTemplateElement
 			
 			XPathSequenceTypeFunctionTest sequenceTypeFunctionTest = seqExpectedTypeData.getSequenceTypeFunctionTest();
 			boolean isSeqCardinalityOk = false;
+			
 			if ((funcItemSeqSize == 0) && ((seqTypeOccrIndicator == XPathSequenceTypeSupport.OccurrenceIndicator.ZERO_OR_MANY) || 
 					                       (seqTypeOccrIndicator == XPathSequenceTypeSupport.OccurrenceIndicator.ZERO_OR_ONE))) {
 			   isSeqCardinalityOk = true;
@@ -1804,6 +1911,7 @@ public class ElemVariable extends ElemTemplateElement
 			
 			if (sequenceTypeFunctionTest != null) {
 			   int funcRefCount = (XslTransformData.m_xpathNamedFunctionRefSequence).size();
+			   
 			   if (sequenceTypeFunctionTest.isAnyFunctionTest()) {	
 				   if (funcRefCount == 1) {
 					   result = (XslTransformData.m_xpathNamedFunctionRefSequence).item(0);
@@ -1816,33 +1924,37 @@ public class ElemVariable extends ElemTemplateElement
 				   List<String> funcParamSpecList = sequenceTypeFunctionTest.getTypedFunctionTestParamSpecList();
 				   String funcReturnTypeSpec = sequenceTypeFunctionTest.getTypedFunctionTestReturnType();
 				   
-				   List<XMLNSDecl> prefixTable = (List<XMLNSDecl>)this.getPrefixTable();
-				   
 				   for (int idx = 0; idx < funcRefCount; idx++) {
 					  XPathNamedFunctionReference funcRef1 = (XPathNamedFunctionReference)((XslTransformData.m_xpathNamedFunctionRefSequence).item(idx));
 					  ElemFunction elemFunction = funcRef1.getXslStylesheetFunction();
+					  
 					  if (elemFunction != null) {    					  
-						  String funcLocalName = funcRef1.getFuncName(); 
+						  String funcLocalName = funcRef1.getFuncLocalName(); 
 						  String funcNamespace = funcRef1.getFuncNamespace();    					  
 						  int xpathNamedFuncRefArity = 0;           
-		            	  if ((XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI).equals(funcNamespace) && 
+		            	  
+						  if ((XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI).equals(funcNamespace) && 
 		            			  															        (Keywords.FUNC_CONCAT_STRING).equals(funcLocalName)) {
-		            		  xpathNamedFuncRefArity = funcRef1.getConcatArity();
+		            		  xpathNamedFuncRefArity = funcRef1.getFnConcatRuntimeArity();
 		            	  }
 		            	  else {
-		            		  xpathNamedFuncRefArity = funcRef1.getArity(); 
+		            		  xpathNamedFuncRefArity = funcRef1.getRuntimeArity(); 
 		            	  }
 						  
 						  int funcTypeSpecArity = funcParamSpecList.size();
+						  
 						  if (xpathNamedFuncRefArity == funcTypeSpecArity) {
 							 List<ElemParam> elemFuncParamList = elemFunction.getFuncParamList();
+							 
 							 for (int i = 0; i < elemFuncParamList.size(); i++) {
 								 boolean ok1 = false;
+								 
 								 for (int j = 0; j < funcParamSpecList.size(); j++) {
 		                            if (i == j) {
 		                               ElemParam elemParam1 = elemFuncParamList.get(i);
 		                               String paramSpec1 = funcParamSpecList.get(j);
 		                               String elemParamAs = elemParam1.getAs();
+		                               
 		                               if (elemParamAs == null) {                                    	  
 		                            	  ok1 = true;
 		                            	  break;  
@@ -1882,6 +1994,7 @@ public class ElemVariable extends ElemTemplateElement
 						  }
 						  
 						  String elemFuncAs = elemFunction.getAs();
+						  
 						  if ((elemFuncAs != null) && (funcReturnTypeSpec != null)) {
 							  elemFuncAs = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(elemFuncAs, prefixTable);
 							  XPath seqTypeXPath1 = new XPath(elemFuncAs, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null, true);    	    	                                       	
@@ -1923,6 +2036,7 @@ public class ElemVariable extends ElemTemplateElement
 
 			if (seqExpectedTypeData.getBuiltInSequenceType() == XPathSequenceTypeSupport.XS_QNAME) {
 				String strValue = var.str();
+				
 				if (strValue.contains(ElemSequence.STRING_VAL_SER_SUFFIX)) {
 					strValue = (strValue.replace(ElemSequence.STRING_VAL_SER_SUFFIX, " ")).trim();					
 					
@@ -1930,6 +2044,7 @@ public class ElemVariable extends ElemTemplateElement
 					int size1 = strArray.length;
 					
 					boolean isSeqTypeOccrIndicatorOk = false;
+					
 					if (seqTypeOccrIndicator == OccurrenceIndicator.ZERO_OR_MANY) {
 						isSeqTypeOccrIndicatorOk = true;
 					}
@@ -1946,15 +2061,19 @@ public class ElemVariable extends ElemTemplateElement
 					if (isSeqTypeOccrIndicatorOk) {
 					   ResultSequence rSeq = new ResultSequence();
 					   boolean isErr = false;
+					   
 					   for (int idx = 0; idx < size1; idx++) {
 						  String str1 = strArray[idx];
 						  XSQName xsQName = null;
+						  
 						  if (str1.startsWith("{")) {
 							 String nsUri = null;
 							 String localPart = null;
 							 int idx2 = str1.lastIndexOf("}");
+							 
 							 if (idx2 > 1) {
 								 nsUri = str1.substring(1, idx2);
+								 
 								 if (!(nsUri.contains("{") || nsUri.contains("}")) && (str1.length() > (idx2 + 1))) {
 									localPart = str1.substring(idx2 + 1);  
 								 }
@@ -1998,6 +2117,7 @@ public class ElemVariable extends ElemTemplateElement
 					   }
 					   
 					   int size2 = rSeq.size();
+					   
 					   if (size2 == 1) {
 						  result = rSeq.item(0);  
 					   }
@@ -2020,6 +2140,7 @@ public class ElemVariable extends ElemTemplateElement
 			
 			if (seqExpectedTypeData.getBuiltInSequenceType() == XPathSequenceTypeSupport.STRING) {
 				String strValue = var.str();
+				
 				if (strValue.contains(ElemSequence.STRING_VAL_SER_DOUBLE_SUFFIX) || 
 						                                                   strValue.contains(ElemSequence.STRING_VAL_SER_INTEGER_SUFFIX) || 
 						                                                   strValue.contains(ElemSequence.STRING_VAL_SER_DECIMAL_SUFFIX) || 
@@ -2033,6 +2154,7 @@ public class ElemVariable extends ElemTemplateElement
 			if (seqExpectedTypeData.getBuiltInSequenceType() == XPathSequenceTypeSupport.XS_INTEGER) {
 				String strValue = var.str();
 				boolean isResultStaticTypeOk = false;
+				
 				if (strValue.contains(ElemSequence.STRING_VAL_SER_DOUBLE_SUFFIX)) {
 					strValue = (strValue.replace(ElemSequence.STRING_VAL_SER_DOUBLE_SUFFIX, " ")).trim();
 					isResultStaticTypeOk = true;
@@ -2046,10 +2168,11 @@ public class ElemVariable extends ElemTemplateElement
 				   String[] strArray = strValue.split(" ");
 				   int arrLength1 = strArray.length;
 				   ResultSequence rSeq = new ResultSequence();
+				   
 				   for (int idx = 0; idx < arrLength1; idx++) {
 					  String str1 = strArray[idx];
+					  
 					  try {
-					     Integer intValue = Integer.valueOf(str1);
 					     rSeq.add(new XSInteger(str1));
 					  }
 					  catch (NumberFormatException ex) {
@@ -2062,6 +2185,7 @@ public class ElemVariable extends ElemTemplateElement
 				   int rSeqLength = rSeq.size(); 
 				   
 				   boolean isSeqTypeOccrIndicatorOk = false;
+				   
 				   if (seqTypeOccrIndicator == OccurrenceIndicator.ZERO_OR_MANY) {
 					   isSeqTypeOccrIndicatorOk = true;
 				   }
@@ -2100,11 +2224,13 @@ public class ElemVariable extends ElemTemplateElement
 				int nodeHandle = xNodeSetForDom.asNode(xctxt);
 				DTM dtm = xctxt.getDTM(nodeHandle);
 				int childNode = dtm.getFirstChild(nodeHandle);
+				
 				if (childNode == DTM.NULL) {
 				   return new ResultSequence();
 				}
 				else {
 				   short nodeType = dtm.getNodeType(childNode);
+				   
 				   if ((nodeType == DTM.TEXT_NODE) && (dtm.getNextSibling(childNode) == DTM.NULL)) {
 					  result = var;
 					  
@@ -2123,6 +2249,7 @@ public class ElemVariable extends ElemTemplateElement
 				DTM dtm = xctxt.getDTM(nodeHandle);
 				int childNode = dtm.getFirstChild(nodeHandle);
 				ResultSequence rSeq = new ResultSequence();
+				
 				while (childNode != DTM.NULL) {    				
 					XMLNodeCursorImpl xmlNodeCursorImpl = new XMLNodeCursorImpl(childNode, xctxt);    				
 					rSeq.add(xmlNodeCursorImpl);
@@ -2135,15 +2262,19 @@ public class ElemVariable extends ElemTemplateElement
 				if (rSeqLength == 1) {
 				   XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)(rSeq.item(0));
 				   String nodeStrValue = xmlNodeCursorImpl.str();
+				   
 				   if (nodeStrValue.contains(ElemSequence.STRING_VAL_SER_SUFFIX)) {
 					  String[] strArray = nodeStrValue.split(ElemSequence.STRING_VAL_SER_SUFFIX);
 					  int rSeqLengthTmp1 = strArray.length;
 					  rSeq.clear();
+					  
 					  for (int idx = 0; idx < rSeqLengthTmp1; idx++) {
 						  String str1 = strArray[idx];
+						  
 						  if (str1.contains(ElemSequence.STRING_VAL_SER_INTEGER_SUFFIX)) {
 							  String[] strArray1 = str1.split(ElemSequence.STRING_VAL_SER_INTEGER_SUFFIX);
 							  int arrLength1 = strArray1.length;
+							  
 							  for (int idx1 = 0; idx1 < arrLength1; idx1++) {
 								  String str2 = strArray1[idx1];
 								  rSeq.add(new XSInteger(str2));  
@@ -2152,6 +2283,7 @@ public class ElemVariable extends ElemTemplateElement
 						  else if (str1.contains(ElemSequence.STRING_VAL_SER_DECIMAL_SUFFIX)) {
 							  String[] strArray1 = str1.split(ElemSequence.STRING_VAL_SER_DECIMAL_SUFFIX);
 							  int arrLength1 = strArray1.length;
+							  
 							  for (int idx1 = 0; idx1 < arrLength1; idx1++) {
 								  String str2 = strArray1[idx1];
 								  rSeq.add(new XSDecimal(str2));  
@@ -2160,6 +2292,7 @@ public class ElemVariable extends ElemTemplateElement
 						  else if (str1.contains(ElemSequence.STRING_VAL_SER_DOUBLE_SUFFIX)) {
 							  String[] strArray1 = str1.split(ElemSequence.STRING_VAL_SER_DOUBLE_SUFFIX);
 							  int arrLength1 = strArray1.length;
+							  
 							  for (int idx1 = 0; idx1 < arrLength1; idx1++) {
 								  String str2 = strArray1[idx1];
 								  rSeq.add(new XSDouble(str2));  
@@ -2168,6 +2301,7 @@ public class ElemVariable extends ElemTemplateElement
 						  else if (str1.contains(ElemSequence.STRING_VAL_SER_FLOAT_SUFFIX)) {
 							  String[] strArray1 = str1.split(ElemSequence.STRING_VAL_SER_FLOAT_SUFFIX);
 							  int arrLength1 = strArray1.length;
+							  
 							  for (int idx1 = 0; idx1 < arrLength1; idx1++) {
 								  String str2 = strArray1[idx1];
 								  rSeq.add(new XSFloat(str2));  
@@ -2184,6 +2318,7 @@ public class ElemVariable extends ElemTemplateElement
 					   String[] strArray = nodeStrValue.split(ElemSequence.STRING_VAL_SER_INTEGER_SUFFIX);
 					   int rSeqEffectiveLength = strArray.length;
 					   rSeq.clear();
+					   
 					   for (int idx = 0; idx < rSeqEffectiveLength; idx++) {
 						   String str1 = strArray[idx];
 						   rSeq.add(new XSInteger(str1));  
@@ -2195,6 +2330,7 @@ public class ElemVariable extends ElemTemplateElement
 					   String[] strArray = nodeStrValue.split(ElemSequence.STRING_VAL_SER_DECIMAL_SUFFIX);
 					   int rSeqEffectiveLength = strArray.length;
 					   rSeq.clear();
+					   
 					   for (int idx = 0; idx < rSeqEffectiveLength; idx++) {
 						   String str1 = strArray[idx];
 						   rSeq.add(new XSDecimal(str1));  
@@ -2206,6 +2342,7 @@ public class ElemVariable extends ElemTemplateElement
 					   String[] strArray = nodeStrValue.split(ElemSequence.STRING_VAL_SER_DOUBLE_SUFFIX);
 					   int rSeqEffectiveLength = strArray.length;
 					   rSeq.clear();
+					   
 					   for (int idx = 0; idx < rSeqEffectiveLength; idx++) {
 						   String str1 = strArray[idx];
 						   rSeq.add(new XSDouble(str1));  
@@ -2217,6 +2354,7 @@ public class ElemVariable extends ElemTemplateElement
 					   String[] strArray = nodeStrValue.split(ElemSequence.STRING_VAL_SER_FLOAT_SUFFIX);
 					   int rSeqEffectiveLength = strArray.length;
 					   rSeq.clear();
+					   
 					   for (int idx = 0; idx < rSeqEffectiveLength; idx++) {
 						   String str1 = strArray[idx];
 						   rSeq.add(new XSFloat(str1));  
@@ -2227,18 +2365,22 @@ public class ElemVariable extends ElemTemplateElement
 				}
 				else if ((rSeqLength > 1) && (seqTypeKindTest.getKindVal() == XPathSequenceTypeSupport.ITEM_KIND)) {
 				   ResultSequence rSeq2 = new ResultSequence(); 
+				   
 				   for (int idx = 0; idx < rSeqLength; idx++) {
 					   XObject xObj1 = rSeq.item(idx);
 					   XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)xObj1;
 					   int nodeHandle2 = xmlNodeCursorImpl.asNode(xctxt);
 					   DTM dtm2 = xctxt.getDTM(nodeHandle2);
 					   short nodeType = dtm2.getNodeType(nodeHandle2);
+					   
 					   if (nodeType == DTM.TEXT_NODE) {
 						  String strValue1 = xmlNodeCursorImpl.str();
+						  
 						  if (strValue1.contains(ElemSequence.STRING_VAL_SER_SUFFIX)) {
 							 String str1 = strValue1.replace(ElemSequence.STRING_VAL_SER_SUFFIX, "");
 							 java.util.regex.Pattern pattern = java.util.regex.Pattern.compile("\\{.{1,}\\}.{1,}");
 							 java.util.regex.Matcher matcher = pattern.matcher(str1);
+							 
 							 if (matcher.matches()) {
 								 int idx1 = str1.indexOf('{');
 								 int idx2 = str1.indexOf('}');
@@ -2258,10 +2400,12 @@ public class ElemVariable extends ElemTemplateElement
 					   else if (nodeType == DTM.ELEMENT_NODE) {   					       					       					   
 						   XMLString xmlStr1 = dtm2.getStringValue(nodeHandle2);
 						   String strValue1 = xmlStr1.toString();
+						   
 						   if (strValue1.contains(ElemSequence.STRING_VAL_SER_SUFFIX)) {
 							   String str1 = strValue1.replace(ElemSequence.STRING_VAL_SER_SUFFIX, "");
 							   java.util.regex.Pattern pattern = java.util.regex.Pattern.compile("\\{.{1,}\\}.{1,}");
 							   java.util.regex.Matcher matcher = pattern.matcher(str1);
+							   
 							   if (matcher.matches()) {
 								   int idx1 = str1.indexOf('{');
 								   int idx2 = str1.indexOf('}');
@@ -2291,6 +2435,7 @@ public class ElemVariable extends ElemTemplateElement
 				}
 
 				boolean isSeqTypeOccrIndicatorOk = false;
+				
 				if (seqTypeOccrIndicator == OccurrenceIndicator.ZERO_OR_MANY) {
 					isSeqTypeOccrIndicatorOk = true;
 				}
@@ -2347,6 +2492,7 @@ public class ElemVariable extends ElemTemplateElement
 				String errMesg = ex.getMessage();
 				boolean bool1 = errMesg.contains("value"); 
 				boolean bool2 = errMesg.contains("cannot be cast to a type");
+				
 				if (bool1 && bool2) {
 					errMesg = errMesg + " An error occured, while evaluating an xdm map's key or value. The corresponding "
 							                                                                         + "XPath sequence type specified is " + asAttrString + ".";
@@ -2365,6 +2511,7 @@ public class ElemVariable extends ElemTemplateElement
 				String errMesg = ex.getMessage();
 				boolean bool1 = errMesg.contains("value"); 
 				boolean bool2 = errMesg.contains("cannot be cast to a type");
+				
 				if (bool1 && bool2) {
 					errMesg = errMesg + " An error occured, while evaluating an xdm array item. The corresponding "
 							                                                                        + "XPath sequence type is specified as " + asAttrString + ".";
@@ -2382,6 +2529,7 @@ public class ElemVariable extends ElemTemplateElement
 			}
 			else {
 				result = XPathSequenceTypeSupport.castXdmValueToAnotherType(var, asAttrString, null, xctxt);
+				
 				if (result == null) {
 					throw new TransformerException("XTTE0570 : An XSL variable " + m_qname.toString() + "'s evaluation "
 																	                                  + "result doesn't match the specified "
@@ -2391,10 +2539,18 @@ public class ElemVariable extends ElemTemplateElement
 		}
 		else if (var instanceof XPathNamedFunctionReference) {
 			XPathSequenceTypeFunctionTest sequenceTypeFunctionTest = seqExpectedTypeData.getSequenceTypeFunctionTest();
-			if (sequenceTypeFunctionTest != null) {
-			   if (sequenceTypeFunctionTest.isAnyFunctionTest()) {
-			      return var;
-			   }
+			
+			if (sequenceTypeFunctionTest != null) {			   				
+				XObject xObj = InstanceOf.xslInstanceOfCheckNamedFuncRef((XPathNamedFunctionReference)var, prefixTable, xctxt.getNamespaceContext(), 
+						                                                                                               seqExpectedTypeData, xctxt);
+				if (xObj.bool()) {
+				   result = var;
+				}
+				else {
+				   throw new TransformerException("XTTE0570 : An XSL variable " + m_qname.toString() + "'s evaluation "
+																		                             + "result doesn't match the specified "
+																		                             + "xdm sequence type " + asAttrString + ".", srcLocator);
+				}
 			}
 			else {
 				throw new TransformerException("XTTE0570 : An XSL variable " + m_qname.toString() + "'s evaluation "
@@ -2492,6 +2648,7 @@ public class ElemVariable extends ElemTemplateElement
              	   Hashtable hashTable = stysheetHandler.getNamespaceUriTable();
              	   Enumeration keysEnum = hashTable.keys();
              	   prefixTable = new ArrayList<XMLNSDecl>();
+             	   
              	   while (keysEnum.hasMoreElements()) {
              		   String uri = (String)(keysEnum.nextElement());
              		   String prefix = (String)(hashTable.get(uri));
@@ -2524,13 +2681,16 @@ public class ElemVariable extends ElemTemplateElement
     				try {
     					XPathSequenceType seqExpectedTypeData = XPathSequenceTypeSupport.getSequenceTypeDataFromSeqTypeStr(m_asAttr, xctxt, this);
     					XPathSequenceTypeKindTest seqTypeKindTest = seqExpectedTypeData.getSequenceTypeKindTest();
+    					
     					if (seqTypeKindTest != null) {            			            			
     						if (expr1 instanceof LocPathIterator) {
     							LocPathIterator locatioPathIter = (LocPathIterator)expr1;
     							int nodeHandle = locatioPathIter.asNode(xctxt);
     							DTM dtm1 = xctxt.getDTM(nodeHandle);
+    							
     							if (dtm1 != null) {
     								short nodeType = dtm1.getNodeType(nodeHandle);            				
+    								
     								if ((seqTypeKindTest.getKindVal() == XPathSequenceTypeSupport.DOCUMENT_KIND) && (nodeType != DTM.DOCUMENT_NODE)) {
     									throw new TransformerException("XTTE0570 : The required item type of the value of variable '" + m_qname.toString() 
 																						    									+ "' is " + m_asAttr + ", which isn't "
@@ -2544,6 +2704,7 @@ public class ElemVariable extends ElemTemplateElement
     								else if ((seqTypeKindTest.getKindVal() == XPathSequenceTypeSupport.ELEMENT_KIND) && (nodeType == DTM.ELEMENT_NODE)) {
     									XObject xObj1 = xpathSelect1.execute(xctxt, sourceNode, xctxt.getNamespaceContext());
     									xObj1 = XPathSequenceTypeSupport.castXdmValueToAnotherType(xObj1, m_asAttr, null, xctxt);
+    									
     									if (xObj1 != null) {
     										result = xObj1;
 
@@ -2563,6 +2724,7 @@ public class ElemVariable extends ElemTemplateElement
     						// an occurrence indicator.
     						XObject xObj1 = xpathSelect1.execute(xctxt, sourceNode, xctxt.getNamespaceContext());
     						xObj1 = XPathSequenceTypeSupport.castXdmValueToAnotherType(xObj1, seqExpectedTypeData, false);
+    						
     						if (xObj1 != null) {
     							result = xObj1;
 
@@ -2583,6 +2745,7 @@ public class ElemVariable extends ElemTemplateElement
     			if (expr1 instanceof XPathInlineFunction) {
     				XPathInlineFunction xpathInlineFunc = (XPathInlineFunction)expr1;
     				String xpathInlineFuncBody1 = xpathInlineFunc.getFuncBodyXPathExprStr();
+    				
     				if (prefixTable != null) {
     					xpathInlineFuncBody1 = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(xpathInlineFuncBody1, prefixTable);					
     				}
@@ -2608,12 +2771,14 @@ public class ElemVariable extends ElemTemplateElement
     					Expression a1 = xpathSelect_a.getExpression();
     					Expression a2 = xpathSelect_b.getExpression();
     					Expression a3 = xpathSelect_c.getExpression();
+    					
     					if (a1 instanceof XPathDynamicFunctionCall) {
     						XPathDynamicFunctionCall dfc1 = (XPathDynamicFunctionCall)a1;
     						String dfcName1 = dfc1.getFuncRefVarName();
     						XslTransformData.m_xsl_variable_qname_list.add(new QName(dfcName1));
     						List<String> funcArgList1 = dfc1.getArgList();
     						int funcArgListSize = funcArgList1.size();
+    						
     						for (int idx = 0; idx < funcArgListSize; idx++) {
     							String argStr1 = funcArgList1.get(idx);
     							XslTransformData.m_xsl_variable_qname_list.add(new QName(argStr1));
@@ -2626,6 +2791,7 @@ public class ElemVariable extends ElemTemplateElement
     						XslTransformData.m_xsl_variable_qname_list.add(new QName(dfcName2));
     						List<String> funcArgList2 = dfc2.getArgList();
     						int funcArgListSize = funcArgList2.size();
+    						
     						for (int idx = 0; idx < funcArgListSize; idx++) {
     							String argStr1 = funcArgList2.get(idx);
     							XslTransformData.m_xsl_variable_qname_list.add(new QName(argStr1));
@@ -2638,6 +2804,7 @@ public class ElemVariable extends ElemTemplateElement
     						XslTransformData.m_xsl_variable_qname_list.add(new QName(dfcName3));
     						List<String> funcArgList3 = dfc3.getArgList();
     						int funcArgListSize = funcArgList3.size();
+    						
     						for (int idx = 0; idx < funcArgListSize; idx++) {
     							String argStr1 = funcArgList3.get(idx);
     							XslTransformData.m_xsl_variable_qname_list.add(new QName(argStr1));
@@ -2647,6 +2814,7 @@ public class ElemVariable extends ElemTemplateElement
     					List <QName> qNameList2 = new ArrayList<QName>();
     					List<QName> list3 = XslTransformData.m_xsl_variable_qname_list;
     					int size3 = list3.size();
+    					
     					for (int idx = 0; idx < size3; idx++) {
     						qNameList2.add(list3.get(idx));
     					}
@@ -2719,10 +2887,12 @@ public class ElemVariable extends ElemTemplateElement
     		Stylesheet stylesheet = transformer.getStylesheet();              
     		Vector globalContextItemList = stylesheet.getGlobalContextItemList();
     		Expression xpathSelectExpr = m_selectPattern.getExpression();
+    		
     		if ((globalContextItemList != null) && !isXPathExpressionStatic(xpathSelectExpr)) {												
     				ElemGlobalContextItem elemGlobalContextItem = (ElemGlobalContextItem)(globalContextItemList.get(0));
     				String xslGlobalContextItemAsValue = elemGlobalContextItem.getAs();
     				String xslGlobalContextItemUseValue = elemGlobalContextItem.getUse();
+    				
     				if (Constants.ATTRVAL_ABSENT.equals(xslGlobalContextItemUseValue)) {
     					throw new TransformerException("XPDY0002 : An XSL top level variable has 'select' expression that requires "
     																								   + "a context item. But XSL 'global-context-item' "
@@ -2741,6 +2911,7 @@ public class ElemVariable extends ElemTemplateElement
     					String nodeTypeStr = xctxt.getNodeTypeStr(nodeType);
     					XPathSequenceType seqExpectedTypeData = XPathSequenceTypeSupport.getSequenceTypeDataFromSeqTypeStr(xslGlobalContextItemAsValue, xctxt, srcLocator);
     					XPathSequenceTypeKindTest seqTypeKindTest = seqExpectedTypeData.getSequenceTypeKindTest();
+    					
     					if (seqTypeKindTest != null) {
     						if ((seqTypeKindTest.getKindVal() == XPathSequenceTypeSupport.ELEMENT_KIND) || (seqTypeKindTest.getKindVal() == XPathSequenceTypeSupport.ITEM_KIND)) {
     							if (nodeType != DTM.ELEMENT_NODE) {
@@ -2764,6 +2935,7 @@ public class ElemVariable extends ElemTemplateElement
     							}
     							
     							XPathSequenceTypeKindTest seqTypeSubKindTest = seqTypeKindTest.getSeqTypeSubKindTest();
+    							
     							if (seqTypeSubKindTest != null) {
     								if (seqTypeSubKindTest.getKindVal() == XPathSequenceTypeSupport.ELEMENT_KIND) {
     									String dataTypeNodeLocalName = seqTypeSubKindTest.getNodeLocalName();
@@ -2773,6 +2945,7 @@ public class ElemVariable extends ElemTemplateElement
     									String nodeName = dtm.getNodeName(childNode);
     									String nsUri = dtm.getNamespaceURI(childNode);										
     									boolean isNsEqual = false;
+    									
     									if ((nsUri == null) && (dataTypeNodeNsUri == null)) {
     									   isNsEqual = true;
     									}

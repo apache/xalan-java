@@ -182,9 +182,9 @@ public class FuncFunctionLookup extends Function2Args {
 		if (xslFuncExists) {
 			if (m_extended_arg == null) {
 				XPathNamedFunctionReference xpathNamedFunctionRef = new XPathNamedFunctionReference();
-				xpathNamedFunctionRef.setFuncName(localName);
+				xpathNamedFunctionRef.setFuncLocalName(localName);
 				xpathNamedFunctionRef.setFuncNamespace(namespace);
-				xpathNamedFunctionRef.setArity((short)arity);
+				xpathNamedFunctionRef.setRuntimeArity((short)arity);
 
 				result = xpathNamedFunctionRef;
 			}

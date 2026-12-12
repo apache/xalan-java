@@ -886,7 +886,7 @@ public class FuncSerialize extends FunctionMultiArgs {
 					   xpathNamedFunctionReference = (XPathNamedFunctionReference)xObj1;
 					}
 					
-					String funcName = xpathNamedFunctionReference.getFuncName();
+					String funcName = xpathNamedFunctionReference.getFuncLocalName();
 					String nsUri = xpathNamedFunctionReference.getFuncNamespace();
 					String str1 = "";
 					if (nsUri != null) {
@@ -912,7 +912,7 @@ public class FuncSerialize extends FunctionMultiArgs {
 						}
 					}					
 					
-					short arity = xpathNamedFunctionReference.getArity();
+					short arity = xpathNamedFunctionReference.getRuntimeArity();
 					str1 = (str1 + funcName + "#"+ arity);
 					rSeqResult.add(new XSString(str1));
 				}

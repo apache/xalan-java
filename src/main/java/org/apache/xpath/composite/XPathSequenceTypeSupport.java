@@ -513,7 +513,7 @@ public class XPathSequenceTypeSupport {
             			return srcValue;
             		}
             		else {        		     		             			
-            			String localName = xpathNamedFuncRef.getFuncName();
+            			String localName = xpathNamedFuncRef.getFuncLocalName();
             			String fNamespace = xpathNamedFuncRef.getFuncNamespace(); 
             			
             			FunctionTable funcTable = xctxt.getFunctionTable();

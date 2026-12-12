@@ -1534,16 +1534,17 @@ public class XPathParser
   /**
    * Given a string, return the corresponding function token.
    *
-   * @param key A local name of a function.
+   * @param key      An XPath function's local name
+   * @param nsUri    An XPath function's namespace uri
    *
    * @return   The function ID, which may correspond to one of the FUNC_XXX 
-   *    values found in {@link org.apache.xpath.compiler.FunctionTable}, but may 
-   *    be a value installed by an external module.
+   *           values found in {@link org.apache.xpath.compiler.FunctionTable}, but may 
+   *           be a value installed by an external module.
    */
   public static final int getFunctionToken(String key, String nsUri)
   {
 
-	  int tok;
+	  int tok = -1;
 
 	  Object id;
 
@@ -14251,15 +14252,15 @@ public class XPathParser
 					insertOp(opPos, 2, OpCodes.XPath3OpCodes.OP_NAMED_FUNCTION_REFERENCE);
 
 					m_xpathNamedFunctionReference = new XPathNamedFunctionReference();
-					m_xpathNamedFunctionReference.setFuncName(funcName);
+					m_xpathNamedFunctionReference.setFuncLocalName(funcName);
 					m_xpathNamedFunctionReference.setFuncNamespace(funcNamespaceUri);									
 					String funcArityStr = namedFuncRef.substring(namedFuncRef.indexOf('#') + 1);				
 					
 					if ((Keywords.FUNC_CONCAT_STRING).equals(funcName)) {
-						m_xpathNamedFunctionReference.setConcatArity(Integer.valueOf(funcArityStr));
+						m_xpathNamedFunctionReference.setFnConcatRuntimeArity(Integer.valueOf(funcArityStr));
 					}
 					else {
-						m_xpathNamedFunctionReference.setArity(Short.valueOf(funcArityStr));
+						m_xpathNamedFunctionReference.setRuntimeArity(Short.valueOf(funcArityStr));
 					}
 
 					m_ops.setOp(opPos + XPathOpMap.MAPINDEX_LENGTH, 
@@ -14289,15 +14290,15 @@ public class XPathParser
 				insertOp(opPos, 2, OpCodes.XPath3OpCodes.OP_NAMED_FUNCTION_REFERENCE);
 
 				m_xpathNamedFunctionReference = new XPathNamedFunctionReference();
-				m_xpathNamedFunctionReference.setFuncName(funcName);
+				m_xpathNamedFunctionReference.setFuncLocalName(funcName);
 				m_xpathNamedFunctionReference.setFuncNamespace(funcNamespaceUri);					
 				String funcArityStr = namedFuncRef.substring(namedFuncRef.indexOf('#') + 1);
 				
 				if ((Keywords.FUNC_CONCAT_STRING).equals(funcName)) {
-					m_xpathNamedFunctionReference.setConcatArity(Integer.valueOf(funcArityStr));
+					m_xpathNamedFunctionReference.setFnConcatRuntimeArity(Integer.valueOf(funcArityStr));
 				}
 				else {
-					m_xpathNamedFunctionReference.setArity(Short.valueOf(funcArityStr));
+					m_xpathNamedFunctionReference.setRuntimeArity(Short.valueOf(funcArityStr));
 				}
 
 				m_ops.setOp(opPos + XPathOpMap.MAPINDEX_LENGTH, 
@@ -14332,15 +14333,15 @@ public class XPathParser
 					insertOp(opPos, 2, OpCodes.XPath3OpCodes.OP_NAMED_FUNCTION_REFERENCE);
 
 					m_xpathNamedFunctionReference = new XPathNamedFunctionReference();
-					m_xpathNamedFunctionReference.setFuncName(funcName);
+					m_xpathNamedFunctionReference.setFuncLocalName(funcName);
 					m_xpathNamedFunctionReference.setFuncNamespace(funcNamespaceUri);					
 					String funcArityStr = namedFuncRef.substring(namedFuncRef.indexOf('#') + 1);
 					
 					if ((Keywords.FUNC_CONCAT_STRING).equals(funcName)) {
-						m_xpathNamedFunctionReference.setConcatArity(Integer.valueOf(funcArityStr));
+						m_xpathNamedFunctionReference.setFnConcatRuntimeArity(Integer.valueOf(funcArityStr));
 					}
 					else {
-						m_xpathNamedFunctionReference.setArity(Short.valueOf(funcArityStr));
+						m_xpathNamedFunctionReference.setRuntimeArity(Short.valueOf(funcArityStr));
 					}
 
 					m_xpathNamedFunctionReference.setXslStylesheetFunction(elemFunction, stylesheetRoot);										 
@@ -14450,16 +14451,16 @@ public class XPathParser
 					appendOp(2, OpCodes.XPath3OpCodes.OP_NAMED_FUNCTION_REFERENCE);
 
 					m_xpathNamedFunctionReference = new XPathNamedFunctionReference();
-					m_xpathNamedFunctionReference.setFuncName(funcLocalName);
+					m_xpathNamedFunctionReference.setFuncLocalName(funcLocalName);
 					m_xpathNamedFunctionReference.setFuncNamespace(XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI);			
 					
 					String funcArityStr = namedFuncRef.substring(namedFuncRef.indexOf('#') + 1);
 
 					if ((Keywords.FUNC_CONCAT_STRING).equals(funcLocalName)) {
-						m_xpathNamedFunctionReference.setConcatArity(Integer.valueOf(funcArityStr));
+						m_xpathNamedFunctionReference.setFnConcatRuntimeArity(Integer.valueOf(funcArityStr));
 					}
 					else {
-						m_xpathNamedFunctionReference.setArity(Short.valueOf(funcArityStr));
+						m_xpathNamedFunctionReference.setRuntimeArity(Short.valueOf(funcArityStr));
 					}
 					
 					FunctionCall();
@@ -14482,16 +14483,16 @@ public class XPathParser
 					insertOp(opPos, 2, OpCodes.XPath3OpCodes.OP_NAMED_FUNCTION_REFERENCE);
 
 					m_xpathNamedFunctionReference = new XPathNamedFunctionReference();
-					m_xpathNamedFunctionReference.setFuncName(funcLocalName);
+					m_xpathNamedFunctionReference.setFuncLocalName(funcLocalName);
 					m_xpathNamedFunctionReference.setFuncNamespace(XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI);			
 					
 					String funcArityStr = namedFuncRef.substring(namedFuncRef.indexOf('#') + 1);
 
 					if ((Keywords.FUNC_CONCAT_STRING).equals(funcLocalName)) {
-						m_xpathNamedFunctionReference.setConcatArity(Integer.valueOf(funcArityStr));
+						m_xpathNamedFunctionReference.setFnConcatRuntimeArity(Integer.valueOf(funcArityStr));
 					}
 					else {
-						m_xpathNamedFunctionReference.setArity(Short.valueOf(funcArityStr));
+						m_xpathNamedFunctionReference.setRuntimeArity(Short.valueOf(funcArityStr));
 					}	
 				}															
 

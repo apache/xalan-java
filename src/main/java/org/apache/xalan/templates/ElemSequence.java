@@ -650,7 +650,7 @@ public class ElemSequence extends ElemTemplateElement
 							  // xsl:function xdm function item. 
 							  XPathNamedFunctionReference xpathNamedFunctionReference = new XPathNamedFunctionReference();
 							  xpathNamedFunctionReference.setXslStylesheetFunction(elemFunction, getStylesheetRoot());
-							  xpathNamedFunctionReference.setArity(elemFunction.getArity());
+							  xpathNamedFunctionReference.setRuntimeArity(elemFunction.getArity());
 
 							  (XslTransformData.m_xpathNamedFunctionRefSequence).add(xpathNamedFunctionReference);
 
@@ -692,7 +692,7 @@ public class ElemSequence extends ElemTemplateElement
 							  if (elemFunction != null) {
 								  XPathNamedFunctionReference xpathNamedFunctionReference = new XPathNamedFunctionReference();
 								  xpathNamedFunctionReference.setXslStylesheetFunction(elemFunction, getStylesheetRoot());
-								  xpathNamedFunctionReference.setArity(elemFunction.getArity());
+								  xpathNamedFunctionReference.setRuntimeArity(elemFunction.getArity());
 
 								  (XslTransformData.m_xpathNamedFunctionRefSequence).add(xpathNamedFunctionReference);							 
 							  } 

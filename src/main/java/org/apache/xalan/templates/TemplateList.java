@@ -644,7 +644,9 @@ public class TemplateList implements java.io.Serializable
   public ElemTemplate getXslFunction(QName qname, int arity)
   {
 	  XslFunctionDefinitionKey xslFunctionDefinitionKey = new XslFunctionDefinitionKey(qname, arity, true);
+	  
 	  ElemFunction elemFunc = m_functionDeclarations.get(xslFunctionDefinitionKey);
+	  
 	  if (elemFunc == null) {
 		  elemFunc = m_functionDeclarations.get(new XslFunctionDefinitionKey(qname, arity, false));  
 	  }

@@ -1,17 +1,17 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-09T16:29:42Z" fail="14" name="fn-function-arity" pass="7" run="21" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-12T11:08:20Z" fail="6" name="fn-function-arity" pass="15" run="21" statusUnknown="0">
    <testResult status="fail" testName="fn-function-arity-001"/>
-   <testResult status="fail" testName="fn-function-arity-002"/>
+   <testResult status="pass" testName="fn-function-arity-002"/>
    <testResult status="pass" testName="fn-function-arity-003"/>
-   <testResult status="fail" testName="fn-function-arity-004"/>
+   <testResult status="pass" testName="fn-function-arity-004"/>
    <testResult status="pass" testName="fn-function-arity-005"/>
-   <testResult status="fail" testName="fn-function-arity-006"/>
-   <testResult status="fail" testName="fn-function-arity-007"/>
-   <testResult status="fail" testName="fn-function-arity-008"/>
-   <testResult status="fail" testName="fn-function-arity-009"/>
+   <testResult status="pass" testName="fn-function-arity-006"/>
+   <testResult status="pass" testName="fn-function-arity-007"/>
+   <testResult status="pass" testName="fn-function-arity-008"/>
+   <testResult status="pass" testName="fn-function-arity-009"/>
    <testResult status="fail" testName="fn-function-arity-010"/>
-   <testResult status="fail" testName="fn-function-arity-011"/>
+   <testResult status="pass" testName="fn-function-arity-011"/>
    <testResult status="fail" testName="fn-function-arity-012"/>
-   <testResult status="fail" testName="fn-function-arity-013"/>
+   <testResult status="pass" testName="fn-function-arity-013"/>
    <testResult status="pass" testName="fn-function-arity-014"/>
    <testResult status="pass" testName="fn-function-arity-015"/>
    <testResult status="pass" testName="fn-function-arity-016"/>

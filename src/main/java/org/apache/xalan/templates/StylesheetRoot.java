@@ -902,6 +902,7 @@ public class StylesheetRoot extends StylesheetComposed implements java.io.Serial
 
 		if (m_templateList != null) {
 			ElemTemplate elemTemplate = m_templateList.getXslFunction(qname, arity);
+			
 			if (elemTemplate != null) {
 				result = (ElemFunction)elemTemplate;  
 			}

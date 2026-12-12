@@ -309,10 +309,10 @@ public class XSL3FunctionService {
     					if ((evalResult instanceof XPathNamedFunctionReference) && (funcExtArgStrList != null)) {
     						XPathNamedFunctionReference xpathNamedFunctionReference = (XPathNamedFunctionReference)evalResult;    					   
     						
-    						String localName = xpathNamedFunctionReference.getFuncName();
+    						String localName = xpathNamedFunctionReference.getFuncLocalName();
     						String fNamespace = xpathNamedFunctionReference.getFuncNamespace();
     						
-    						Short arity = xpathNamedFunctionReference.getArity(); 
+    						Short arity = xpathNamedFunctionReference.getRuntimeArity(); 
     						
     						int argCount2 = funcExtArgStrList.size();
     						
@@ -1354,16 +1354,16 @@ public class XSL3FunctionService {
     	int contextNode = xctxt.getCurrentNode(); 
 
     	String funcNamespace = xpathNamedFuncRef.getFuncNamespace();
-    	String funcLocalName = xpathNamedFuncRef.getFuncName();
+    	String funcLocalName = xpathNamedFuncRef.getFuncLocalName();
     	
     	int funcArity = 0;           
     	
     	if ((XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI).equals(funcNamespace) && 
     																		      (Keywords.FUNC_CONCAT_STRING).equals(funcLocalName)) {
-    		funcArity = xpathNamedFuncRef.getConcatArity();
+    		funcArity = xpathNamedFuncRef.getFnConcatRuntimeArity();
     	}
     	else {
-    		funcArity = xpathNamedFuncRef.getArity(); 
+    		funcArity = xpathNamedFuncRef.getRuntimeArity(); 
     	}    	    	
 
     	FunctionTable funcTable = xctxt.getFunctionTable();

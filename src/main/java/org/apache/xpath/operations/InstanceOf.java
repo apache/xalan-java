@@ -1734,17 +1734,21 @@ public class InstanceOf extends XPathOperator
     * @return                                         An xdm true or false result
     * @throws TransformerException
     */
-   private XObject xslInstanceOfCheckNamedFuncRef(XPathNamedFunctionReference xpathNamedFunctionReference,
-		                                          List<XMLNSDecl> nsPrefixTable, PrefixResolver xmlNsPrefixResolver, 
-		                                          XPathSequenceType seqTypedData, XPathContext xctxt) throws TransformerException {
+   public static XObject xslInstanceOfCheckNamedFuncRef(XPathNamedFunctionReference xpathNamedFunctionReference,
+		                                                List<XMLNSDecl> nsPrefixTable, PrefixResolver xmlNsPrefixResolver, 
+		                                                XPathSequenceType seqTypedData, XPathContext xctxt) throws TransformerException {
 	
 	   XObject result = XBoolean.S_FALSE;
 
-	   java.lang.String funcLocalName = xpathNamedFunctionReference.getFuncName();
+	   java.lang.String funcLocalName = xpathNamedFunctionReference.getFuncLocalName();
 	   java.lang.String funcNamespace = xpathNamedFunctionReference.getFuncNamespace();
+	   
+	   QName qNameExpected = new QName(funcNamespace, funcLocalName);
 
-	   Short arity = xpathNamedFunctionReference.getArity();
-	   int fnConcatArity = xpathNamedFunctionReference.getConcatArity();
+	   Short arity = xpathNamedFunctionReference.getRuntimeArity();
+	   int fnConcatArity = xpathNamedFunctionReference.getFnConcatRuntimeArity();
+	   
+	   final int runTimeArity = (fnConcatArity != 0) ? fnConcatArity : arity;
 
 	   XPathSequenceTypeFunctionTest seqTypeFuncTest = seqTypedData.getSequenceTypeFunctionTest();
 
@@ -1759,17 +1763,13 @@ public class InstanceOf extends XPathOperator
 
 			   int funcTok = XPathParser.getFunctionToken(funcLocalName, funcNamespace);
 
-			   int runTimeArity = 0;
-
 			   if (funcTok >= 0) {
 				   FunctionTable funcTable = new FunctionTable();
 				   Function function = funcTable.getFunction(funcTok);
 
 				   Short[] arityArr = function.getArity();							
 
-				   boolean funcRefAritySpecOk = false;
-
-				   runTimeArity = (fnConcatArity != 0) ? fnConcatArity : arity;  
+				   boolean funcRefAritySpecOk = false;				     
 
 				   if (arityArr != null) {										
 					   for (int idx2 = 0; idx2 < arityArr.length; idx2++) {
@@ -1852,6 +1852,17 @@ public class InstanceOf extends XPathOperator
 					   throw new TransformerException("XPST0017 : An XPath 3.1 function Q{" + funcNamespace + "}" 
 							                                                                + funcLocalName + "#" + runTimeArity + " is not defined."); 
 				   }
+			   }
+		   }
+		   else if (xpathNamedFunctionReference.getXslStylesheetFunction() != null) {
+			   ElemFunction elemFunction = xpathNamedFunctionReference.getXslStylesheetFunction();			   
+			   QName qName = elemFunction.getName();
+			   
+			   if (qName.equals(qNameExpected) && (elemFunction.getArity() == runTimeArity)) {
+				   result = XBoolean.S_TRUE;
+			   }
+			   else {
+				   result = XBoolean.S_FALSE;
 			   }
 		   }
 	   }

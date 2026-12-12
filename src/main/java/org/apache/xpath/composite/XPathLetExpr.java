@@ -175,19 +175,19 @@ public class XPathLetExpr extends Expression {
 
     		   if (xpathNamedFuncRef != null) {
     			   String funcNamespace = xpathNamedFuncRef.getFuncNamespace();
-    			   String funcLocalName = xpathNamedFuncRef.getFuncName();
+    			   String funcLocalName = xpathNamedFuncRef.getFuncLocalName();
     			       			   
     			   short funcArity = 0;
     			   int fnConcatArity = 0;
     			   
     			   if (!((XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI).equals(funcNamespace) && (Keywords.FUNC_CONCAT_STRING).equals(funcLocalName))) {
-    				   funcArity = xpathNamedFuncRef.getArity();
+    				   funcArity = xpathNamedFuncRef.getRuntimeArity();
     			   }
     			   else {
     				   // An XPathNamedFunctionReference object instance is referring 
     				   // to, XPath function fn:concat.
     				   
-                       fnConcatArity = xpathNamedFuncRef.getConcatArity();
+                       fnConcatArity = xpathNamedFuncRef.getFnConcatRuntimeArity();
     				   
     				   FuncConcat funcConcat = new FuncConcat();
     				   

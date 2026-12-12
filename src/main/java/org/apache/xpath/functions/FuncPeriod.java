@@ -42,8 +42,9 @@ import org.apache.xpath.objects.XPathMap;
 import org.apache.xpath.util.XPath3ExpressionUtil;
 
 /**
- * Implementation of an XPath 3.1 function call .(arg),
- * where an XPath 3.1 context item supplies, the function item.
+ * Implementation of an XPath 3.1 function call expression .(arg), 
+ * where an XPath 3.1 context item supplies, the function item value
+ * corresponding to XPath expression string ".".
  * 
  * @author : Mukul Gandhi <mukulg@apache.org>
  * 
@@ -167,10 +168,10 @@ public class FuncPeriod extends FunctionMultiArgs {
 			else if (xpath3CtxtItem instanceof XPathNamedFunctionReference) {
 				XPathNamedFunctionReference xpathNamedFunctionReference = (XPathNamedFunctionReference)xpath3CtxtItem;    					   
 				
-				String localName = xpathNamedFunctionReference.getFuncName();
+				String localName = xpathNamedFunctionReference.getFuncLocalName();
 				String fNamespace = xpathNamedFunctionReference.getFuncNamespace();
 				
-				Short arity = xpathNamedFunctionReference.getArity();
+				Short arity = xpathNamedFunctionReference.getRuntimeArity();
 				int argCount = getFunctionArgumentCount();				
 				
 				if ((int)arity == argCount) {					

@@ -23,11 +23,13 @@ import java.util.List;
 import java.util.Map;
 
 import javax.xml.transform.SourceLocator;
+import javax.xml.transform.TransformerException;
 
 import org.apache.xalan.res.XSLMessages;
 import org.apache.xalan.templates.ElemFunction;
 import org.apache.xalan.templates.XMLNSDecl;
 import org.apache.xalan.transformer.TransformerImpl;
+import org.apache.xalan.xslt.util.XslTransformData;
 import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xml.dtm.DTM;
 import org.apache.xml.dtm.DTMCursorIterator;
@@ -41,11 +43,11 @@ import org.apache.xpath.composite.XPathNamedFunctionReference;
 import org.apache.xpath.functions.Function;
 import org.apache.xpath.functions.FunctionMultiArgs;
 import org.apache.xpath.functions.WrongNumberArgsException;
-import org.apache.xpath.objects.XPathInlineFunctionParameter;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XMLNodeCursorImpl;
 import org.apache.xpath.objects.XObject;
 import org.apache.xpath.objects.XPathInlineFunction;
+import org.apache.xpath.objects.XPathInlineFunctionParameter;
 import org.apache.xpath.operations.Variable;
 import org.apache.xpath.patterns.NodeTest;
 import org.apache.xpath.res.XPATHErrorResources;
@@ -168,6 +170,76 @@ public class FuncSort extends FunctionMultiArgs
 
                 		  inpSeqItemWithSortKeyValueList.add(new InpSeqItemWithSortKeyValue(xNodeSetItem, sortKeyVal)); 
             		  }
+            		  else if (arg2obj instanceof XPathNamedFunctionReference) {
+            			  XPathNamedFunctionReference namedFuncRef = (XPathNamedFunctionReference)arg2obj;
+            			  String funcNamespace = namedFuncRef.getFuncNamespace();
+            			  String funcLocalName = namedFuncRef.getFuncLocalName();
+
+            			  int funcArity = 0;           
+
+            			  if ((XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI).equals(funcNamespace) && 
+            					                                                                    (Keywords.FUNC_CONCAT_STRING).equals(funcLocalName)) {
+            				  funcArity = namedFuncRef.getFnConcatRuntimeArity();
+            			  }
+            			  else {
+            				  funcArity = namedFuncRef.getRuntimeArity(); 
+            			  }
+
+            			  FunctionTable funcTable = xctxt.getFunctionTable();
+
+            			  Object funcIdObj = null;
+
+            			  if ((funcNamespace == null) || (XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI.equals(funcNamespace))) {
+            				  funcIdObj = funcTable.getFunctionIdForXSLBuiltinFunc(funcLocalName);
+            			  }
+            			  else if (XPathStaticContext.XPATH_BUILT_IN_MATH_FUNCS_NS_URI.equals(funcNamespace)) {
+            				  funcIdObj = funcTable.getFunctionIdForXPathBuiltinMathFunc(funcLocalName);
+            			  }
+            			  else if (XPathStaticContext.XPATH_BUILT_IN_MAP_FUNCS_NS_URI.equals(funcNamespace)) {
+            				  funcIdObj = funcTable.getFunctionIdForXPathBuiltinMapFunc(funcLocalName);
+            			  }
+            			  else if (XPathStaticContext.XPATH_BUILT_IN_ARRAY_FUNCS_NS_URI.equals(funcNamespace)) {
+            				  funcIdObj = funcTable.getFunctionIdForXPathBuiltinArrayFunc(funcLocalName);
+            			  }
+
+            			  String funcExpandedName = null;
+
+            			  if (funcNamespace != null) {
+            				  funcExpandedName = "{" + funcNamespace + ":" + funcLocalName + "}#" + funcArity;
+            			  }
+            			  else {
+            				  funcExpandedName = "{" + funcLocalName + "}#" + funcArity;
+            			  }
+
+            			  if (funcIdObj != null) {
+            				  String funcIdStr = funcIdObj.toString();
+            				  Function function = funcTable.getFunction(Integer.valueOf(funcIdStr));
+            				  
+            				  try {
+            					  function.setArg(xNodeSetItem, 0);
+            				  } 
+            				  catch (WrongNumberArgsException ex) {  
+            					  throw new TransformerException("XPTY0004 : Wrong number of arguments provided, during function call " 
+																				            							              + funcExpandedName + ".", srcLocator);
+            				  }
+
+            				  XObject sortKeyVal = function.execute(xctxt);
+
+            				  inpSeqItemWithSortKeyValueList.add(new InpSeqItemWithSortKeyValue(xNodeSetItem, sortKeyVal));               
+            			  }
+            			  else if (namedFuncRef.getXslStylesheetFunction() != null) {
+            				  elemFunction = namedFuncRef.getXslStylesheetFunction();
+            				  
+            				  transformerImpl = (XslTransformData.m_stylesheetRoot).getTransformerImpl();
+            				  
+            				  ResultSequence argSeq = new ResultSequence();
+            				  argSeq.add(xNodeSetItem);
+            				  
+            				  XObject sortKeyVal = elemFunction.evaluateXslFunction(transformerImpl, argSeq);
+            				  
+            				  inpSeqItemWithSortKeyValueList.add(new InpSeqItemWithSortKeyValue(xNodeSetItem, sortKeyVal));
+            			  }
+            		  }
             		  else if (arg2obj instanceof XMLNodeCursorImpl) {            			              			  
             			  if (elemFunction == null) {
             				 XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)arg2obj;
@@ -213,16 +285,16 @@ public class FuncSort extends FunctionMultiArgs
             	  else if (m_arg2 instanceof XPathNamedFunctionReference) {
              		  XPathNamedFunctionReference namedFuncRef = (XPathNamedFunctionReference)m_arg2;
                       String funcNamespace = namedFuncRef.getFuncNamespace();
-                      String funcLocalName = namedFuncRef.getFuncName();
+                      String funcLocalName = namedFuncRef.getFuncLocalName();
                       
                       int funcArity = 0;           
                 	  
                       if ((XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI).equals(funcNamespace) && 
                 			  															        (Keywords.FUNC_CONCAT_STRING).equals(funcLocalName)) {
-                		  funcArity = namedFuncRef.getConcatArity();
+                		  funcArity = namedFuncRef.getFnConcatRuntimeArity();
                 	  }
                 	  else {
-                		  funcArity = namedFuncRef.getArity(); 
+                		  funcArity = namedFuncRef.getRuntimeArity(); 
                 	  }
                       
                       FunctionTable funcTable = xctxt.getFunctionTable();
@@ -258,15 +330,26 @@ public class FuncSort extends FunctionMultiArgs
                     		  function.setArg(xNodeSetItem, 0);
                     	  } 
                     	  catch (WrongNumberArgsException ex) {  
-                    		  throw new javax.xml.transform.TransformerException("XPTY0004 : Wrong number of arguments provided, "
-                    				  																				+ "during function call " 
-                    				  																				+ funcExpandedName + ".", srcLocator);
+                    		  throw new TransformerException("XPTY0004 : Wrong number of arguments provided, during function call " 
+                    				  																				              + funcExpandedName + ".", srcLocator);
                     	  }
                     	  
                     	  XObject sortKeyVal = function.execute(xctxt);
                     	  
                     	  inpSeqItemWithSortKeyValueList.add(new InpSeqItemWithSortKeyValue(xNodeSetItem, sortKeyVal));               
-                      } 
+                      }
+                      else if (namedFuncRef.getXslStylesheetFunction() != null) {
+        				  elemFunction = namedFuncRef.getXslStylesheetFunction();
+        				  
+        				  transformerImpl = (XslTransformData.m_stylesheetRoot).getTransformerImpl();
+        				  
+        				  ResultSequence argSeq = new ResultSequence();
+        				  argSeq.add(xNodeSetItem);
+        				  
+        				  XObject sortKeyVal = elemFunction.evaluateXslFunction(transformerImpl, argSeq);
+        				  
+        				  inpSeqItemWithSortKeyValueList.add(new InpSeqItemWithSortKeyValue(xNodeSetItem, sortKeyVal));
+        			  }
              	   }            	  
             	   else if (m_arg2 instanceof NodeTest) {
             		   transformerImpl = getTransformerImplFromXPathExpression(m_arg2);
@@ -291,7 +374,7 @@ public class FuncSort extends FunctionMultiArgs
            inpSeqItemWithSortKeyValueList.sort(fnSortComparator);
            
            if (fnSortComparator.getErrMessage() != null) {
-              throw new javax.xml.transform.TransformerException(fnSortComparator.getErrMessage(), srcLocator); 
+              throw new TransformerException(fnSortComparator.getErrMessage(), srcLocator); 
            }
            
            int size1 = inpSeqItemWithSortKeyValueList.size();
@@ -339,9 +422,9 @@ public class FuncSort extends FunctionMultiArgs
         		 return result;
         	  }
         	  else {
-        		 throw new javax.xml.transform.TransformerException("XPTY0004 : An XPath 3.1 function sort's first argument comprises a mix of nodes "
-        		 		                                                                                          + "and other xdm types, making the "
-        		 		                                                                                          + "supplied sequence not sortable.", srcLocator);
+        		 throw new TransformerException("XPTY0004 : An XPath 3.1 function sort's first argument comprises a mix of nodes "
+        		 		                                                                                                         + "and other xdm types, making the "
+        		 		                                                                                                         + "supplied sequence not sortable.", srcLocator);
         	  }
            }
            
@@ -381,16 +464,16 @@ public class FuncSort extends FunctionMultiArgs
             	 else if (m_arg2 instanceof XPathNamedFunctionReference) {
             		 XPathNamedFunctionReference namedFuncRef = (XPathNamedFunctionReference)m_arg2;
                      String funcNamespace = namedFuncRef.getFuncNamespace();
-                     String funcLocalName = namedFuncRef.getFuncName();
+                     String funcLocalName = namedFuncRef.getFuncLocalName();
                      
                      int funcArity = 0;           
                      
                      if ((XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI).equals(funcNamespace) && 
                     		                                                                   (Keywords.FUNC_CONCAT_STRING).equals(funcLocalName)) {
-                    	 funcArity = namedFuncRef.getConcatArity();
+                    	 funcArity = namedFuncRef.getFnConcatRuntimeArity();
                      }
                      else {
-                    	 funcArity = namedFuncRef.getArity(); 
+                    	 funcArity = namedFuncRef.getRuntimeArity(); 
                      }
                      
                      FunctionTable funcTable = xctxt.getFunctionTable();
@@ -426,14 +509,25 @@ public class FuncSort extends FunctionMultiArgs
                     		 function.setArg(inputSeqItem, 0);
                     	 } 
                     	 catch (WrongNumberArgsException ex) {  
-                    		 throw new javax.xml.transform.TransformerException("XPTY0004 : Wrong number of arguments provided, "
-                    				 																				+ "during function call " 
-                    				 																				+ funcExpandedName + ".", srcLocator);
+                    		 throw new TransformerException("XPTY0004 : Wrong number of arguments provided, during function call " 
+                    				 																				             + funcExpandedName + ".", srcLocator);
                     	 }
 
                     	 XObject sortKeyVal = function.execute(xctxt);
                     	 inpSeqItemWithSortKeyValueList.add(new InpSeqItemWithSortKeyValue(inputSeqItem, sortKeyVal));               
-                     } 
+                     }
+                     else if (namedFuncRef.getXslStylesheetFunction() != null) {
+                    	 elemFunction = namedFuncRef.getXslStylesheetFunction();
+
+                    	 transformerImpl = (XslTransformData.m_stylesheetRoot).getTransformerImpl();
+
+                    	 ResultSequence argSeq = new ResultSequence();
+                    	 argSeq.add(inputSeqItem);
+
+                    	 XObject sortKeyVal = elemFunction.evaluateXslFunction(transformerImpl, argSeq);
+
+                    	 inpSeqItemWithSortKeyValueList.add(new InpSeqItemWithSortKeyValue(inputSeqItem, sortKeyVal));
+       			     }
             	 }
             	 else if (m_arg2 instanceof NodeTest) {
             		 transformerImpl = getTransformerImplFromXPathExpression(m_arg2);
@@ -458,7 +552,7 @@ public class FuncSort extends FunctionMultiArgs
            inpSeqItemWithSortKeyValueList.sort(fnSortComparator);
            
            if (fnSortComparator.getErrMessage() != null) {
-              throw new javax.xml.transform.TransformerException(fnSortComparator.getErrMessage(), srcLocator); 
+              throw new TransformerException(fnSortComparator.getErrMessage(), srcLocator); 
            }
                
            int size2 = inpSeqItemWithSortKeyValueList.size();

@@ -38,24 +38,24 @@ public class XPathNamedFunctionReference extends XObject {
 	private static final long serialVersionUID = -2448144139309343329L;
 	
 	/**
-	 * Function's name.
+	 * An XSL function local name.
 	 */
-	private String m_funcName = null;
+	private String m_funcLocalName = null;
 	
 	/**
-	 * Namespace of the function.
+	 * An XSL function namespace. May be null.
 	 */
 	private String m_funcNamespace = null;
 	
 	/**
-	 * Function's arity value.
+	 * Function's run-time arity value.
 	 */
-	private Short m_arity;
+	private Short m_run_time_arity;
 	
 	/**
-	 * XPath function fn:concat's arity value.
+	 * XPath function fn:concat's run-time arity value.
 	 */
-	private int m_concat_arity;
+	private int m_fn_concat_run_time_arity;
 	
 	/**
 	 * An XSL stylesheet function object reference.
@@ -82,28 +82,28 @@ public class XPathNamedFunctionReference extends XObject {
 		this.m_funcNamespace = funcNamespace;
 	}
 
-	public String getFuncName() {
-		return m_funcName;
+	public String getFuncLocalName() {
+		return m_funcLocalName;
 	}
 
-	public void setFuncName(String funcName) {
-		this.m_funcName = funcName;
+	public void setFuncLocalName(String funcLocalName) {
+		this.m_funcLocalName = funcLocalName;
 	}
 
-	public Short getArity() {
-		return m_arity;
+	public Short getRuntimeArity() {
+		return m_run_time_arity;
 	}
 
-	public void setArity(Short arity) {
-		this.m_arity = arity;
+	public void setRuntimeArity(Short arity) {
+		this.m_run_time_arity = arity;
 	}
 	
-	public int getConcatArity() {
-		return m_concat_arity;
+	public int getFnConcatRuntimeArity() {
+		return m_fn_concat_run_time_arity;
 	}
 
-	public void setConcatArity(int concatArity) {
-		this.m_concat_arity = concatArity;
+	public void setFnConcatRuntimeArity(int concatArity) {
+		this.m_fn_concat_run_time_arity = concatArity;
 	}
 
 	public ElemFunction getXslStylesheetFunction() {

@@ -21,11 +21,13 @@ import java.io.Serializable;
 import java.io.StringReader;
 import java.net.URI;
 import java.net.URL;
+import java.util.Arrays;
 import java.util.Enumeration;
 import java.util.Hashtable;
 import java.util.List;
 import java.util.Vector;
 
+import javax.xml.XMLConstants;
 import javax.xml.transform.ErrorListener;
 import javax.xml.transform.SourceLocator;
 import javax.xml.transform.TransformerException;
@@ -34,6 +36,7 @@ import org.apache.xalan.processor.StylesheetHandler;
 import org.apache.xalan.res.XSLMessages;
 import org.apache.xalan.templates.Constants;
 import org.apache.xalan.templates.ElemCopyOf;
+import org.apache.xalan.templates.ElemFunction;
 import org.apache.xalan.templates.StylesheetRoot;
 import org.apache.xalan.templates.XMLNSDecl;
 import org.apache.xalan.xslt.util.XslTransformData;
@@ -46,14 +49,18 @@ import org.apache.xerces.xs.XSTypeDefinition;
 import org.apache.xml.dtm.DTM;
 import org.apache.xml.dtm.DTMCursorIterator;
 import org.apache.xml.utils.PrefixResolver;
+import org.apache.xml.utils.QName;
 import org.apache.xml.utils.SAXSourceLocator;
 import org.apache.xpath.axes.LocPathIterator;
 import org.apache.xpath.axes.SelfIteratorNoPredicate;
 import org.apache.xpath.compiler.Compiler;
 import org.apache.xpath.compiler.FunctionTable;
+import org.apache.xpath.compiler.Keywords;
 import org.apache.xpath.compiler.XPathParser;
 import org.apache.xpath.composite.XPathExprFunctionSuffix;
 import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPathSequenceType;
+import org.apache.xpath.composite.XPathSequenceTypeSupport;
 import org.apache.xpath.functions.FuncBoolean;
 import org.apache.xpath.functions.Function;
 import org.apache.xpath.functions.XPathDynamicFunctionCall;
@@ -1085,7 +1092,94 @@ public class XPath implements Serializable, ExpressionOwner
 				  }
 			  }
 			  else if (m_mainExp instanceof XPathNamedFunctionReference) {
-				  result = (XPathNamedFunctionReference)m_mainExp;  
+				  XPathNamedFunctionReference xpathNamedFunctionReference = (XPathNamedFunctionReference)m_mainExp;
+				  
+				  /**
+				   * Verify whether, an XSL function declaration exists, corresponding
+				   * to the function reference available within an XPathNamedFunctionReference 
+				   * object instance.
+				   */
+				  
+				  String funcLocalName = xpathNamedFunctionReference.getFuncLocalName();
+				  String funcNamespace = xpathNamedFunctionReference.getFuncNamespace();
+				  
+				  short runTimeArity = xpathNamedFunctionReference.getRuntimeArity();
+				  int fnConcatRuntimeArity = xpathNamedFunctionReference.getFnConcatRuntimeArity();
+				  
+				  String funcExpandedQNameStr = null;				  				  
+				  
+				  int funcEffectiveRuntimeArity = (fnConcatRuntimeArity != 0) ? fnConcatRuntimeArity : runTimeArity;
+				  
+				  FunctionTable funcTable = xctxt.getFunctionTable();
+				  
+				  if (funcNamespace == null) {
+					  funcExpandedQNameStr = "Q{" + XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI + "}" + funcLocalName 
+							                                                                             + "#" + funcEffectiveRuntimeArity;  
+				  }
+				  else {
+					  funcExpandedQNameStr = "Q{" + funcNamespace + "}" + funcLocalName + "#" + funcEffectiveRuntimeArity; 
+				  }
+				  
+				  if ((funcNamespace == null) || (XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI).equals(funcNamespace)) {
+					 int funcToken = XPathParser.getFunctionToken(funcLocalName, XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI);
+					 
+					 if (funcToken != -1) {
+						verifyXPathBuiltInFnArity(funcLocalName, funcExpandedQNameStr, funcEffectiveRuntimeArity, 
+								                                                      funcTable, funcToken, srcLocator);
+					 }
+					 else {
+						throw new TransformerException("XPST0017 : An XPath function " + funcExpandedQNameStr + " referred by, an "
+								                                                                              + "XPath 3.1 named function reference "
+								                                                                              + "not found.", srcLocator);													 
+					 }
+				  }
+				  else if (funcNamespace != null) {
+					 int funcToken = XPathParser.getFunctionToken(funcLocalName, funcNamespace);
+					 
+					 if (funcToken != -1) {
+						 verifyXPathBuiltInFnArity(funcLocalName, funcExpandedQNameStr, funcEffectiveRuntimeArity, 
+								                                                       funcTable, funcToken, srcLocator); 
+					 }
+					 else if ((XMLConstants.W3C_XML_SCHEMA_NS_URI).equals(funcNamespace)) {						 						 
+						 List<XMLNSDecl> prefixTable = XslTransformEvaluationHelper.getXSLNsPrefixTable(xctxt);						 
+						 String nsPrefix = XslTransformEvaluationHelper.getPrefixFromNsUri(funcNamespace, prefixTable);
+						 
+						 String str1 = (nsPrefix + ":" + funcLocalName);						 
+						 		
+						 XPathSequenceType xpathSeqType = null;
+						 
+						 try {
+						    xpathSeqType = XPathSequenceTypeSupport.getSequenceTypeDataFromSeqTypeStr(str1, xctxt, srcLocator);
+						 }
+						 catch (TransformerException ex) {
+							// No op 
+						 }
+						 
+						 if ((xpathSeqType == null) || (xpathSeqType.getBuiltInSequenceType() == 0) 
+								                                                                 || (funcEffectiveRuntimeArity != 1)) {
+							 throw new TransformerException("XPST0017 : An XPath function " + funcExpandedQNameStr + " referred by, an "
+							                                                                                       + "XPath 3.1 named function reference "
+							                                                                                       + "not found.", srcLocator); 
+						 }
+					 }
+                     else if (XslTransformData.m_stylesheetRoot != null) {
+                    	 StylesheetRoot stylesheetRoot = XslTransformData.m_stylesheetRoot;
+                    	 
+                    	 QName qName = new QName(funcNamespace, funcLocalName);                    	 
+                    	 ElemFunction elemFunction = stylesheetRoot.getXslFunction(qName, funcEffectiveRuntimeArity);
+                    	 
+                    	 if (elemFunction == null) {
+                    		 throw new TransformerException("XPST0017 : An XPath function " + funcExpandedQNameStr + " referred by, an "
+																										           + "XPath 3.1 named function reference "
+																										           + "not found.", srcLocator); 
+                    	 }
+                     }
+				  }				 				  				  
+				  
+				  // An object to be returned by this function call,
+				  // after function arity verification has been done.
+				  
+				  result = xpathNamedFunctionReference; 
 			  }
 			  else {
 				  result = m_mainExp.execute(xctxt);
@@ -1610,6 +1704,49 @@ public class XPath implements Serializable, ExpressionOwner
     	evalResult = dfc.execute(xctxt);
 
     	return evalResult;
+    }
+    
+    /**
+     * Method definition, to verify an XPath built-in function's
+     * arity corresponding to the, arity value specified by XPath
+     * named function reference object.
+     * 
+     * @param funcLocalName                         An XPath function's local name
+     * @param funcExpandedQNameStr                  An XPath function's expanded QName 
+     *                                              string value.
+     * @param funcEffectiveRuntimeArity             An XPath function's run-time arity
+     *                                              value.
+     * @param funcTable                             Xalan-J, XPath function table
+     * @param funcToken                             XPath function's integer value id,
+     *                                              within Xalan-J function table. 
+     * @param srcLocator                            An XSL source locator object
+     * @throws TransformerException
+     */
+    private void verifyXPathBuiltInFnArity(String funcLocalName, String funcExpandedQNameStr, int funcEffectiveRuntimeArity, 
+    		                                                                                 FunctionTable funcTable, int funcToken, 
+    		                                                                                 SourceLocator srcLocator) throws TransformerException {
+    	Function function = funcTable.getFunction(funcToken);
+    	
+    	if ((Keywords.FUNC_CONCAT_STRING).equals(funcLocalName)) {
+    	   int minArity = function.getMinArity();
+    	   int maxArity = function.getMaxArity();
+    	   
+    	   if (!((funcEffectiveRuntimeArity >= minArity) && (funcEffectiveRuntimeArity <= maxArity))) {
+    		  throw new TransformerException("XPST0017 : An XPath function " + funcExpandedQNameStr + " referred by, an "
+    	                                                                                            + "XPath 3.1 named function reference "
+    	                                                                                            + "not found.", srcLocator); 
+    	   }
+    	}
+    	else {
+    	   Short[] arityArr = function.getArity();
+    	   List<Short> arityList = Arrays.asList(arityArr);
+    	   
+    	   if (!arityList.contains(Short.valueOf((short)funcEffectiveRuntimeArity))) {
+    		  throw new TransformerException("XPST0017 : An XPath function " + funcExpandedQNameStr + " referred by, an "
+    	                                                                                            + "XPath 3.1 named function reference "
+    	                                                                                            + "not found.", srcLocator); 
+    	   }
+    	}
     }
 
 }

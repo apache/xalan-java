@@ -225,9 +225,9 @@ public class FuncArrayForEach extends Function2Args {
         }
         else if (m_arg1 instanceof XPathNamedFunctionReference) {
             XPathNamedFunctionReference xpathNamedFuncRef = (XPathNamedFunctionReference)m_arg1;
-            String localName = xpathNamedFuncRef.getFuncName();
+            String localName = xpathNamedFuncRef.getFuncLocalName();
             String fNamespace = xpathNamedFuncRef.getFuncNamespace();
-            short arity = xpathNamedFuncRef.getArity();
+            short arity = xpathNamedFuncRef.getRuntimeArity();
             if (arity == 1) {
             	result = new XPathArray();
             	

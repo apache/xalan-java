@@ -266,9 +266,9 @@ public class FuncArrayFilter extends Function2Args {
         }
         else if (m_arg1 instanceof XPathNamedFunctionReference) {
         	XPathNamedFunctionReference xpathNamedFunctionRef = (XPathNamedFunctionReference)m_arg1;
-        	String funcName = xpathNamedFunctionRef.getFuncName();
+        	String funcName = xpathNamedFunctionRef.getFuncLocalName();
         	
-        	short arity = xpathNamedFunctionRef.getArity();
+        	short arity = xpathNamedFunctionRef.getRuntimeArity();
         	
         	if (arity == 1) {
         		xObj0 = getNormalizedXdmArray((XPathArray)xObj0);

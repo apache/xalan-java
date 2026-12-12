@@ -321,19 +321,19 @@ public class FuncApply extends Function2Args {
 	  }
 	  
 	  String funcNamespace = namedFuncRef.getFuncNamespace();
-	  String funcLocalName = namedFuncRef.getFuncName();
+	  String funcLocalName = namedFuncRef.getFuncLocalName();
 	  int funcArity = 0;           
 	  
 	  if ((XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI).equals(funcNamespace) && 
 			  															        (Keywords.FUNC_CONCAT_STRING).equals(funcLocalName)) {
-		  funcArity = namedFuncRef.getConcatArity();
+		  funcArity = namedFuncRef.getFnConcatRuntimeArity();
 		  
 		  if (funcArity == 0) {
-			 funcArity = namedFuncRef.getArity();  
+			 funcArity = namedFuncRef.getRuntimeArity();  
 		  }
 	  }
 	  else {
-		  funcArity = namedFuncRef.getArity(); 
+		  funcArity = namedFuncRef.getRuntimeArity(); 
 	  } 
 
 	  FunctionTable funcTable = xctxt.getFunctionTable();

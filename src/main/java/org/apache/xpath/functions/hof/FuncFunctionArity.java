@@ -43,12 +43,21 @@ import org.apache.xpath.functions.XSL3ConstructorOrExtensionFunction;
 import org.apache.xpath.functions.XSL3FunctionService;
 import org.apache.xpath.functions.XSLFunctionBuilder;
 import org.apache.xpath.functions.string.FuncConcat;
+import org.apache.xpath.objects.ResultSequence;
+import org.apache.xpath.objects.XBoolean;
+import org.apache.xpath.objects.XBooleanStatic;
+import org.apache.xpath.objects.XMLNodeCursorImpl;
+import org.apache.xpath.objects.XNumber;
 import org.apache.xpath.objects.XObject;
+import org.apache.xpath.objects.XPathArray;
 import org.apache.xpath.objects.XPathInlineFunction;
 import org.apache.xpath.objects.XPathInlineFunctionParameter;
+import org.apache.xpath.objects.XPathMap;
+import org.apache.xpath.objects.XString;
 import org.apache.xpath.operations.Variable;
 import org.apache.xpath.patterns.NodeTest;
 
+import xml.xpath31.processor.types.XSAnyAtomicType;
 import xml.xpath31.processor.types.XSInteger;
 
 /**
@@ -86,10 +95,32 @@ public class FuncFunctionArity extends FunctionDef1Arg
 		
 		SourceLocator srcLocator = xctxt.getSAXLocator();
 		
-		XObject xObjArg = getFunctionArgEffectiveValue(m_arg0, xctxt);	
+		XObject xObjArg = getFunctionArgEffectiveValue(m_arg0, xctxt);
+		
+		if (xObjArg instanceof ResultSequence) {
+		   ResultSequence rSeq = (ResultSequence)xObjArg;
+		   int size1 = rSeq.size();
+		   
+		   if (size1 == 1) {
+			  xObjArg = rSeq.item(0);  
+		   }
+		   else {
+			  throw new TransformerException("XPTY0004 : An XPath 3.1 function 'function-arity' first "
+			  		                                                                           + "argument's required cardinality is one.", srcLocator); 
+		   }
+		}
+		
+		if ((xObjArg instanceof XSAnyAtomicType) || (xObjArg instanceof XNumber) 
+				                                 || (xObjArg instanceof XString) || (xObjArg instanceof XBoolean) 
+				                                 || (xObjArg instanceof XBooleanStatic) 
+				                                 || ((xObjArg instanceof XMLNodeCursorImpl) && !(m_arg0 instanceof NodeTest))
+				                                 || (xObjArg instanceof XPathMap) || (xObjArg instanceof XPathArray)) {
+			throw new TransformerException("XPTY0004 : An XPath 3.1 function 'function-arity' requires an argument with type function item.", srcLocator);
+		}
 				
 		if (m_arg0 instanceof Variable) {
 		   Variable var1 = (Variable)m_arg0;
+		   
 		   Expression selectExpr = null;
 		   ElemVariable elemVariable = var1.getElemVariable();
 		   
@@ -99,7 +130,9 @@ public class FuncFunctionArity extends FunctionDef1Arg
 		   }
 		   else {
 			   Map<QName,XObject> xpathVarMap = xctxt.getXPathVarMap();
+			   
 			   QName varQName = var1.getQName();
+			   
 			   XObject varValue = xpathVarMap.get(varQName);
 			   
 			   if (varValue != null) {
@@ -141,8 +174,8 @@ public class FuncFunctionArity extends FunctionDef1Arg
 				   NodeTest nodeTest = (NodeTest)selectExpr;
 				   String funcNameRefStr = getFunctionNameRefStrValue(nodeTest); 
 				   
-				   throw new TransformerException("XPST0017 : An XSL function definition for function reference " + funcNameRefStr 
-						                                                                                          + " not found.", srcLocator);  
+				   throw new TransformerException("XPST0017 : An XSL function declaration for function reference " + funcNameRefStr 
+						                                                                                           + " not found.", srcLocator);  
 			   }
 		   }
 		   else if (xObj instanceof XPathInlineFunction) {
@@ -190,8 +223,8 @@ public class FuncFunctionArity extends FunctionDef1Arg
 			   NodeTest nodeTest = (NodeTest)m_arg0;
 			   String funcNameRefStr = getFunctionNameRefStrValue(nodeTest);  
 			   
-			   throw new TransformerException("XPST0017 : An XSL function definition for function reference " + funcNameRefStr 
-					                                                                                          + " not found.", srcLocator); 
+			   throw new TransformerException("XPST0017 : An XSL function declaration for function reference " + funcNameRefStr 
+					                                                                                           + " not found.", srcLocator); 
 			}
 		}
 		else if (m_arg0 instanceof XSL3ConstructorOrExtensionFunction) {
@@ -201,10 +234,10 @@ public class FuncFunctionArity extends FunctionDef1Arg
 			
 			if (xObj instanceof XPathNamedFunctionReference) {
 				XPathNamedFunctionReference xpathNamedFunctionReference = (XPathNamedFunctionReference)xObj;
-				String localName = xpathNamedFunctionReference.getFuncName();
+				String localName = xpathNamedFunctionReference.getFuncLocalName();
 				String fNamespace = xpathNamedFunctionReference.getFuncNamespace();
 				
-				Short arity = xpathNamedFunctionReference.getArity();
+				Short arity = xpathNamedFunctionReference.getRuntimeArity();
 				
 				FunctionTable funcTable = xctxt.getFunctionTable();				
 				
@@ -231,8 +264,8 @@ public class FuncFunctionArity extends FunctionDef1Arg
 						result = new XSInteger(String.valueOf(arity));
 					}
 					else {
-						throw new TransformerException("XPST0017 : An XSL function definition for function reference {" 
-					                                                                                     + fNamespace + "}" + localName + "#" + arity + " not found.", srcLocator);	
+						throw new TransformerException("XPST0017 : An XSL function declaration for function reference {" 
+					                                                                                       + fNamespace + "}" + localName + "#" + arity + " not found.", srcLocator);	
 					}
 				}
 			}
@@ -248,7 +281,13 @@ public class FuncFunctionArity extends FunctionDef1Arg
 			List<XPathInlineFunctionParameter> funcParamList = xpathInlineFunction.getFuncParamList();
 			
 			result = new XSInteger(String.valueOf(funcParamList.size()));
-		}		
+		}
+		
+		if (result == null) {
+		   throw new TransformerException("XPTY0004 : An XPath 3.1 function 'function-arity' first argument should be "
+		   		                                                                            + "a function item, that should have "
+		   		                                                                            + "declaration within an XSL stylesheet or within an XPath expression.", srcLocator);
+		}
 		
 		return result;
 	}
@@ -275,16 +314,16 @@ public class FuncFunctionArity extends FunctionDef1Arg
 		 * verified below with an XPath function's arity value defined within 
 		 * XPath 3.1 F&O spec and correspondingly configured within Xalan-J code.
 		 */
-		Short runTimeArity = xpathNamedFunctionReference.getArity();
+		Short runTimeArity = xpathNamedFunctionReference.getRuntimeArity();
 		
 		int fnConcatRunTimeArity = 0;
 		
-		String funcName = xpathNamedFunctionReference.getFuncName();
+		String funcName = xpathNamedFunctionReference.getFuncLocalName();
 		String funcNamespace = xpathNamedFunctionReference.getFuncNamespace();
 		
 		if ((XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI).equals(funcNamespace) && (Keywords.FUNC_CONCAT_STRING).equals(funcName)) {
 			if (runTimeArity == null) {
-			   fnConcatRunTimeArity = xpathNamedFunctionReference.getConcatArity(); 
+			   fnConcatRunTimeArity = xpathNamedFunctionReference.getFnConcatRuntimeArity(); 
 			}
 		}
 		
@@ -323,8 +362,8 @@ public class FuncFunctionArity extends FunctionDef1Arg
 				   result = new XSInteger(String.valueOf(fnConcatRunTimeArity));
 				}
 				else {
-				   throw new TransformerException("XPST0017 : An XSL function definition for function reference " + funcNameRefStr 
-							                                                                                      + " not found.", srcLocator);
+				   throw new TransformerException("XPST0017 : An XSL function declaration for function reference " + funcNameRefStr 
+							                                                                                       + " not found.", srcLocator);
 				}
 			}
 			else {
@@ -337,8 +376,8 @@ public class FuncFunctionArity extends FunctionDef1Arg
 					result = new XSInteger(String.valueOf(funcActualArity));
 				}
 				else {					 
-					throw new TransformerException("XPST0017 : An XSL function definition for function reference " + funcNameRefStr 
-																												   + " not found.", srcLocator); 
+					throw new TransformerException("XPST0017 : An XSL function declaration for function reference " + funcNameRefStr 
+																												    + " not found.", srcLocator); 
 				}
 			}
 			
@@ -348,8 +387,8 @@ public class FuncFunctionArity extends FunctionDef1Arg
 		}
 		
 		if (result == null) {
-			throw new TransformerException("XPST0017 : An XSL function definition for function reference " + funcNameRefStr 
-					   																					   + " not found.", srcLocator);
+			throw new TransformerException("XPST0017 : An XSL function declaration for function reference " + funcNameRefStr 
+					   																					    + " not found.", srcLocator);
 		}
 		
 		return result;
@@ -369,15 +408,20 @@ public class FuncFunctionArity extends FunctionDef1Arg
 		
 		String localName = nodeTest.getLocalName();
 		String nsUri = nodeTest.getNamespace();
+		
 		int hashCharIdx = localName.indexOf('#');
+		
 		QName qName = null;
+		
 		if (hashCharIdx != -1) {
 			qName = new QName(nsUri, localName.substring(0, hashCharIdx));
 		}
 		else {
 			qName = new QName(nsUri, localName); 
 		}
+		
 		int arity = FUNC_ARITY_NOT_KNOWN;
+		
 		if (hashCharIdx != -1) {
 			arity = Integer.valueOf(localName.substring(hashCharIdx + 1));
 		}

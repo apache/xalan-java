@@ -784,10 +784,10 @@ public class ElemFunction extends ElemTemplate
     									  int actualFuncArity = 0;           
     									  if ((XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI).equals(funcNamespace) && 
     											  																	(Keywords.FUNC_CONCAT_STRING).equals(funcLocalName)) {
-    										  actualFuncArity = xpathNamedFunctionReference.getConcatArity();
+    										  actualFuncArity = xpathNamedFunctionReference.getFnConcatRuntimeArity();
     									  }
     									  else {
-    										  actualFuncArity = xpathNamedFunctionReference.getArity(); 
+    										  actualFuncArity = xpathNamedFunctionReference.getRuntimeArity(); 
     									  }
 
     									  List<String> expectedParamList = sequenceTypeFunctionTest.getTypedFunctionTestParamSpecList();
@@ -976,7 +976,7 @@ public class ElemFunction extends ElemTemplate
     			 return result;
     		 }
     		 else {    			 
-    			 String localName = xpathNamedFunctionReference.getFuncName();
+    			 String localName = xpathNamedFunctionReference.getFuncLocalName();
     			 String fNamespace = xpathNamedFunctionReference.getFuncNamespace();
     			 
     			 FunctionTable funcTable = xctxt.getFunctionTable();
