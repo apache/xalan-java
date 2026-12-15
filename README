@@ -17,7 +17,7 @@
 
 Copyright 1999-2026 The Apache Software Foundation
 
-Document last modified : 2026-12-10
+Document last modified : 2026-12-15
 
 Authors:
         Gary Gregory <ggregory@apache.org>
@@ -224,7 +224,10 @@ Javadocs for Xalan-J code documentation for this dev repos branch are located he
       b.2) Running translet from command-line
          
            java org.apache.xalan.xsltc.cmdline.Transform file.xml abc
+           
+Notes:
+  1) The code within this repos, depends on the code within git repos https://github.com/xerces-j/xalanj_xpath31_types,
+     which provides the code as per Eclipse Public License v 1.0.            
                                                 															
-
-Notes: Xalan-J project uses JProfiler (https://www.ej-technologies.com/jprofiler) tool for software run-time analysis and optimization.       
+  2) Xalan-J project uses JProfiler (https://www.ej-technologies.com/jprofiler) tool for software run-time analysis and optimization.       
 
