@@ -18,6 +18,7 @@
 package org.apache.xalan.templates;
 
 import java.util.ArrayList;
+import java.util.Hashtable;
 import java.util.List;
 import java.util.Vector;
 
@@ -26,6 +27,7 @@ import javax.xml.transform.SourceLocator;
 import javax.xml.transform.TransformerException;
 
 import org.apache.xalan.transformer.TransformerImpl;
+import org.apache.xalan.xslt.util.XslTransformData;
 import org.apache.xml.dtm.DTM;
 import org.apache.xml.dtm.DTMCursorIterator;
 import org.apache.xml.serializer.SerializationHandler;
@@ -562,6 +564,8 @@ public class ElemTemplate extends ElemTemplateElement
 	  XPathContext xctxt = transformer.getXPathContext();
 
 	  SourceLocator srcLocator = xctxt.getSAXLocator();
+	  
+	  final int sourceNode = xctxt.getCurrentNode();
 
 	  transformer.getStackGuard().checkForInfiniteLoop();
 
@@ -572,7 +576,78 @@ public class ElemTemplate extends ElemTemplateElement
 		  transformer.executeChildTemplates(this, true);
 	  }
 	  else {         
-		  try {                      
+		  try {
+			  if (m_name != null) {
+			     ElemTemplateElement elemTemplateElem = getFirstChildElem();
+			     
+			     while (elemTemplateElem instanceof ElemParam) {
+			    	elemTemplateElem = elemTemplateElem.getNextSiblingElem(); 
+			     }
+			     
+			     if ((elemTemplateElem instanceof ElemCallTemplate) && 
+			    		                                           (elemTemplateElem.getNextSiblingElem() == null)) {
+			    	ElemCallTemplate elemCallTemplate = (ElemCallTemplate)elemTemplateElem;
+			    	QName qName2 = elemCallTemplate.getName();			    	
+			    	
+			    	StylesheetRoot stylesheetRoot = XslTransformData.m_stylesheetRoot;
+			    	TemplateList templateList1 = stylesheetRoot.getTemplateListComposed();
+			    	Hashtable xslNamedTemplatesHt = templateList1.getXslNamedTemplates();
+			    	
+			    	ElemTemplate elemTemplate = (ElemTemplate)(xslNamedTemplatesHt.get(qName2));
+			    	String xpathAsStr2 = elemTemplate.getAs();
+			    				    	
+			    	if (xpathAsStr2 != null) {
+			    	   // Check, whether xpathAsStr2 & m_asAttr are compatible
+			    	   
+			    	   XPath xpathObj1 = new XPath(m_asAttr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null, true);
+			    	   XPath xpathObj2 = new XPath(xpathAsStr2, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null, true);
+			    	   
+			    	   XPathSequenceType xObj1 = (XPathSequenceType)(xpathObj1.execute(xctxt, sourceNode, xctxt.getNamespaceContext()));
+			    	   XPathSequenceType xObj2 = (XPathSequenceType)(xpathObj2.execute(xctxt, sourceNode, xctxt.getNamespaceContext()));
+			    	   
+			    	   boolean isXdmSeqTypeCompatible = false;
+			    	   
+			    	   XPathSequenceTypeKindTest xpathSeqTypeKindTest1 = xObj1.getSequenceTypeKindTest();
+			    	   XPathSequenceTypeKindTest xpathSeqTypeKindTest2 = xObj2.getSequenceTypeKindTest();
+			    	   
+			    	   if ((xObj1.getBuiltInSequenceType() > 0) && (xObj1.getBuiltInSequenceType() 
+			    			                                                                    == xObj2.getBuiltInSequenceType())) {
+			    		  isXdmSeqTypeCompatible = true;
+			    	   }
+			    	   else if ((xpathSeqTypeKindTest1 != null) && (xpathSeqTypeKindTest2 != null)) {
+			    		   if (((xpathSeqTypeKindTest1.getKindVal() == XPathSequenceTypeSupport.ITEM_KIND) && 
+			    			    (xpathSeqTypeKindTest2.getKindVal() == XPathSequenceTypeSupport.ITEM_KIND)) || 
+			    			   ((xpathSeqTypeKindTest1.getKindVal() == XPathSequenceTypeSupport.NODE_KIND) && 
+						    	(xpathSeqTypeKindTest2.getKindVal() == XPathSequenceTypeSupport.NODE_KIND)) ||
+			    			   ((xpathSeqTypeKindTest1.getKindVal() == XPathSequenceTypeSupport.TEXT_KIND) && 
+								    	(xpathSeqTypeKindTest2.getKindVal() == XPathSequenceTypeSupport.TEXT_KIND))) {
+			    			  isXdmSeqTypeCompatible = true; 
+			    		   }
+			    	   }
+			    	   
+			    	   if (isXdmSeqTypeCompatible) {
+			    		  int occrIndicator1 = xObj1.getItemTypeOccurrenceIndicator();
+			    		  int occrIndicator2 = xObj2.getItemTypeOccurrenceIndicator();
+			    		  
+			    		  if ((occrIndicator1 == XPathSequenceTypeSupport.OccurrenceIndicator.ABSENT) && 
+			    				                    ((occrIndicator2 == XPathSequenceTypeSupport.OccurrenceIndicator.ZERO_OR_MANY) || 
+			    				                     (occrIndicator2 == XPathSequenceTypeSupport.OccurrenceIndicator.ONE_OR_MANY))) {
+			    			  throw new TransformerException("XTTE0505 : An xdm sequence with cardinality greater than one is "
+			    			  		                                                                                          + "not allowed for an "
+			    			  		                                                                                          + "XSL template named '" + m_name.getLocalPart() + "'.", srcLocator);
+			    		  }
+			    		  else if ((occrIndicator2 == XPathSequenceTypeSupport.OccurrenceIndicator.ABSENT) && 
+			    				                         ((occrIndicator1 == XPathSequenceTypeSupport.OccurrenceIndicator.ZERO_OR_MANY) || 
+			    				                          (occrIndicator1 == XPathSequenceTypeSupport.OccurrenceIndicator.ONE_OR_MANY))) {
+			    			  throw new TransformerException("XTTE0505 : An xdm sequence with cardinality one is "
+                                                                                                                 + "not allowed for an "
+                                                                                                                 + "XSL template named '" + qName2.getLocalPart() + "'.", srcLocator); 
+			    		  } 
+			    	   }
+			    	}
+			     }
+			  }
+			  
 			  XObject xslTemplateEvalResult = getXslTemplateResult(transformer, xctxt);
 			  
 			  if (ElemMap.m_xpath_map_seq != null) {

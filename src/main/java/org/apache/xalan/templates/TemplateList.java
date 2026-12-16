@@ -1325,4 +1325,12 @@ public class TemplateList implements java.io.Serializable
 	  this.m_wildCardPatterns = wildCardPatterns;
   }
 
+  public Hashtable getXslNamedTemplates() {
+	  return m_namedTemplates;
+  }
+
+  public void setXslNamedTemplates(Hashtable xslNamedTemplates) {
+	  this.m_namedTemplates = xslNamedTemplates;
+  }
+
 }

@@ -1690,7 +1690,6 @@ public class TransformerImpl extends Transformer implements Runnable, DTMWSFilte
       m_hasBeenReset = false;
       
       XPathContext xctxt = getXPathContext();
-      DTM dtm = xctxt.getDTM(node);
 
       try
       {
@@ -1740,56 +1739,48 @@ public class TransformerImpl extends Transformer implements Runnable, DTMWSFilte
           m_serializationHandler.endDocument();
         }
       }
-      catch (Exception se)
+      catch (Exception ex)
       {
-
-        // System.out.println(Thread.currentThread().getName()+" threw an exception! "
-        //                   +se.getMessage());
-        // If an exception was thrown, we need to make sure that any waiting 
-        // handlers can terminate, which I guess is best done by sending 
-        // an endDocument.
-        
-        // SAXSourceLocator
-        while (se instanceof org.apache.xml.utils.WrappedRuntimeException)
+        while (ex instanceof org.apache.xml.utils.WrappedRuntimeException)
         {
-          Exception e = ((org.apache.xml.utils.WrappedRuntimeException)se).getException();
-          if (null != e)
-            se = e;
+          Exception ex2 = ((org.apache.xml.utils.WrappedRuntimeException)ex).getException();
+          if (null != ex2)
+            ex = ex2;
         }
         
         if (null != m_serializationHandler)
         {
           try
           {
-            if (se instanceof org.xml.sax.SAXParseException)
-              m_serializationHandler.fatalError((org.xml.sax.SAXParseException)se);
-            else if (se instanceof TransformerException)
+            if (ex instanceof org.xml.sax.SAXParseException)
+              m_serializationHandler.fatalError((org.xml.sax.SAXParseException)ex);
+            else if (ex instanceof TransformerException)
             {
-              TransformerException te = ((TransformerException)se);
+              TransformerException te = ((TransformerException)ex);
               SAXSourceLocator sl = new SAXSourceLocator( te.getLocator() );
               m_serializationHandler.fatalError(new org.xml.sax.SAXParseException(te.getMessage(), sl, te)); 
             }
             else
             {
-              m_serializationHandler.fatalError(new org.xml.sax.SAXParseException(se.getMessage(), new SAXSourceLocator(), se)); 
+              m_serializationHandler.fatalError(new org.xml.sax.SAXParseException(ex.getMessage(), new SAXSourceLocator(), ex)); 
             }             
           }
-          catch (Exception e){}
+          catch (Exception ex2){}
         }        
         
-        if (se instanceof TransformerException)
+        if (ex instanceof TransformerException)
         {
-          m_errorHandler.fatalError((TransformerException)se);
+          m_errorHandler.fatalError((TransformerException)ex);
         }
-        else if (se instanceof org.xml.sax.SAXParseException)
+        else if (ex instanceof org.xml.sax.SAXParseException)
         {
-          m_errorHandler.fatalError(new TransformerException(se.getMessage(), 
-                      new SAXSourceLocator((org.xml.sax.SAXParseException)se), 
-                      se));
+          m_errorHandler.fatalError(new TransformerException(ex.getMessage(), 
+                      new SAXSourceLocator((org.xml.sax.SAXParseException)ex), 
+                      ex));
         }
         else
         {
-          m_errorHandler.fatalError(new TransformerException(se));
+          m_errorHandler.fatalError(new TransformerException(ex));
         }        
       }
     }
