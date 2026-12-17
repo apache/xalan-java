@@ -847,7 +847,7 @@ public abstract class Expression implements java.io.Serializable, ExpressionNode
   /**
    * Method definition, to normalize XPath expression string
    * by removing parenthesis '(' from beginning and ')' from 
-   * the end of the, supplied string value.
+   * the right side of the, supplied string value.
    * 
    * @param str1 					The supplied string value
    * @return                        The normalized string value

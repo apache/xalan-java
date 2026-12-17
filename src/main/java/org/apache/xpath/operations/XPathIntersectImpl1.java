@@ -34,7 +34,7 @@ import org.apache.xpath.objects.XMLNodeCursorImpl;
 import org.apache.xpath.objects.XObject;
 
 /**
- * An implementation for XPath 3.1 operator 'intersect'.
+ * Class definition, to implement XPath 3.1 operator 'intersect'.
  * 
  * An XPath 3.1 operator 'intersect', represents set intersection 
  * between two xdm node sets, by node identity.

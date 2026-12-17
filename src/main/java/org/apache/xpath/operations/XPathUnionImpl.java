@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.Vector;
 
 import javax.xml.transform.SourceLocator;
+import javax.xml.transform.TransformerException;
 
 import org.apache.xalan.templates.XMLNSDecl;
 import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
@@ -38,12 +39,16 @@ import org.apache.xpath.objects.XObject;
 
 /**
  * Class definition, to implement XPath 3.1 operators '|' 
- * & 'union', which are synonyms for each other for union
- * between two xdm node sets, by node identity.
+ * & 'union'.
+ * 
+ * The XPath operators '|' & 'union' are synonyms for each 
+ * other to perform union between two xdm node sets, by node 
+ * identity.
  * 
  * This class, augments functionality provided by class method 
- * UnionPathIterator.createUnionIterator(..), that has been
- * available since Xalan-J XSLT 1.0 implementation.
+ * UnionPathIterator.createUnionIterator(..) that also does union 
+ * between two xdm node sets, and has been available since Xalan-J 
+ * XSLT 1.0 implementation.
  * 
  * @author Mukul Gandhi <mukulg@apache.org>
  * 
@@ -134,38 +139,41 @@ public class XPathUnionImpl extends Expression
 		  java.lang.String str2 = (m_lstr.substring(idx + 1)).trim();
 
 		  java.util.regex.Matcher matcher = pattern.matcher(str2);	  
+		  
 		  if (matcher.matches()) {
 			  // The supplied XPath expression string is like,
 			  // /m/n/text() etc.			  
 			  isSuffixFuncPattern = true;  
 		  }
 
-		  XPath lxpath = null;
+		  XPath xpathObj1 = null;
 
 		  if (isSuffixFuncPattern) {
 			  str1 = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(str1, prefixTable);
 
-			  lxpath = new XPath(str1, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
+			  xpathObj1 = new XPath(str1, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
 			  
 		  }
 		  else {
 			  m_lstr = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(m_lstr, prefixTable);
 
-			  lxpath = new XPath(m_lstr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);			  
+			  xpathObj1 = new XPath(m_lstr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);			  
 		  }
 
 		  if (m_vars != null) {
-			  lxpath.fixupVariables(m_vars, m_globals_size);
+			  xpathObj1.fixupVariables(m_vars, m_globals_size);
 		  }		  
 
-		  XObject lxObj = lxpath.execute(xctxt, sourceNode, xctxt.getNamespaceContext());
+		  XObject xObj1 = xpathObj1.execute(xctxt, sourceNode, xctxt.getNamespaceContext());
 		  
-		  if (lxObj instanceof XMLNodeCursorImpl) {
-			  xmlNodeCursorImpl = (XMLNodeCursorImpl)lxObj; 
+		  if (xObj1 instanceof XMLNodeCursorImpl) {
+			  xmlNodeCursorImpl = (XMLNodeCursorImpl)xObj1; 
+			  
 			  if (isSuffixFuncPattern) {				  				  
 				  DTMCursorIterator dtmCursorIterator = xmlNodeCursorImpl.iter();
 				  
 				  int nextNode = DTM.NULL;
+				  
 				  while ((nextNode = dtmCursorIterator.nextNode()) != DTM.NULL) {
 					 str2 = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(str2, prefixTable);
 					 str2 = str2.replaceAll("\\s*", "");
@@ -182,6 +190,7 @@ public class XPathUnionImpl extends Expression
 							DTMCursorIterator dtmCursorIterator2 = xmlNodeCursorImpl2.iter();
 							
 							int nextNode2 = DTM.NULL;
+							
 							while ((nextNode2 = dtmCursorIterator2.nextNode()) != DTM.NULL) {
 							   nodeHandleResultLst.add(nextNode2);
 							}
@@ -199,6 +208,7 @@ public class XPathUnionImpl extends Expression
 				  DTMCursorIterator dtmCursorIterator = xmlNodeCursorImpl.iter();
 				  
 				  int nextNode = DTM.NULL;
+				  
 				  while ((nextNode = dtmCursorIterator.nextNode()) != DTM.NULL) {
 					  nodeHandleResultLst.add(nextNode); 
 				  }
@@ -208,13 +218,16 @@ public class XPathUnionImpl extends Expression
 		  isSuffixFuncPattern = false;
 
 		  int idx2 = m_rstr.lastIndexOf("/");
+		  
 		  java.lang.String str3 = null;
 		  java.lang.String str4 = null;
+		  
 		  if (idx2 != -1) {
 			  str3 = (m_rstr.substring(0, idx2)).trim();
 			  str4 = (m_rstr.substring(idx2 + 1)).trim();
 
 			  matcher = pattern.matcher(str4);	  
+			  
 			  if (matcher.matches()) {
 				 // The supplied XPath expression string is like,
 				 // /m/n/text() etc.
@@ -222,31 +235,33 @@ public class XPathUnionImpl extends Expression
 			  }
 		  }
 
-		  XPath rxpath = null;
+		  XPath xpathObj2 = null;
 
 		  if (isSuffixFuncPattern) {
 			  str3 = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(str3, prefixTable);
 
-			  rxpath = new XPath(str3, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);			  
+			  xpathObj2 = new XPath(str3, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);			  
 		  }
 		  else {
 			  m_rstr = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(m_rstr, prefixTable);
 			  
-			  rxpath = new XPath(m_rstr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);			   
+			  xpathObj2 = new XPath(m_rstr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);			   
 		  }
 
 		  if (m_vars != null) {
-			  rxpath.fixupVariables(m_vars, m_globals_size);
+			  xpathObj2.fixupVariables(m_vars, m_globals_size);
 		  }
 
-		  XObject rxObj = rxpath.execute(xctxt, sourceNode, xctxt.getNamespaceContext());
+		  XObject xObj2 = xpathObj2.execute(xctxt, sourceNode, xctxt.getNamespaceContext());
 		  
-		  if (rxObj instanceof XMLNodeCursorImpl) {
-			  xmlNodeCursorImpl = (XMLNodeCursorImpl)rxObj;
+		  if (xObj2 instanceof XMLNodeCursorImpl) {
+			  xmlNodeCursorImpl = (XMLNodeCursorImpl)xObj2;
+			  
 			  if (isSuffixFuncPattern) {
 				  DTMCursorIterator dtmCursorIterator = xmlNodeCursorImpl.iter();
 				  
 				  int nextNode = DTM.NULL;
+				  
 				  while ((nextNode = dtmCursorIterator.nextNode()) != DTM.NULL) {
 					 str4 = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(str4, prefixTable);
 					 str4 = str4.replaceAll("\\s*", "");
@@ -263,6 +278,7 @@ public class XPathUnionImpl extends Expression
 							DTMCursorIterator dtmCursorIterator2 = xmlNodeCursorImpl2.iter();
 							
 							int nextNode2 = DTM.NULL;
+							
 							while ((nextNode2 = dtmCursorIterator2.nextNode()) != DTM.NULL) {
 							   nodeHandleResultLst.add(nextNode2);
 							}
@@ -280,6 +296,7 @@ public class XPathUnionImpl extends Expression
 				  DTMCursorIterator dtmCursorIterator = xmlNodeCursorImpl.iter();
 				  
 				  int nextNode = DTM.NULL;
+				  
 				  while ((nextNode = dtmCursorIterator.nextNode()) != DTM.NULL) {
 					  nodeHandleResultLst.add(nextNode); 
 				  }
@@ -296,15 +313,15 @@ public class XPathUnionImpl extends Expression
 		  
 		  m_lstr = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(m_lstr, prefixTable);
 
-		  XPath lxpath = new XPath(m_lstr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);		  
+		  XPath xpathObj1 = new XPath(m_lstr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);		  
 		  
-		  XObject lXObj = lxpath.execute(xctxt, sourceNode, xctxt.getNamespaceContext());
+		  XObject xObj1 = xpathObj1.execute(xctxt, sourceNode, xctxt.getNamespaceContext());
 		  
 		  DTMCursorIterator dtmCursorIterator = null;
 		  int nextNode = DTM.NULL;
 		  
-		  if (lXObj instanceof XMLNodeCursorImpl) {
-			  xmlNodeCursorImpl = (XMLNodeCursorImpl)lXObj;
+		  if (xObj1 instanceof XMLNodeCursorImpl) {
+			  xmlNodeCursorImpl = (XMLNodeCursorImpl)xObj1;
 			  dtmCursorIterator = xmlNodeCursorImpl.iter();
 			  
 			  while ((nextNode = dtmCursorIterator.nextNode()) != DTM.NULL) {
@@ -313,42 +330,46 @@ public class XPathUnionImpl extends Expression
 	      }
 		  
 		  int idx2 = m_rstr.lastIndexOf("/");
+		  
 		  if (idx2 > 0) {
 			  java.lang.String str1 = (m_rstr.substring(0, idx)).trim();
 			  java.lang.String str2 = (m_rstr.substring(idx + 1)).trim();
 
 			  java.util.regex.Matcher matcher = pattern.matcher(str2);	  
+			  
 			  if (matcher.matches()) {
 				  // The supplied XPath expression string is like,
 				  // /m/n/text() etc.			  
 				  isSuffixFuncPattern = true;  
 			  }
 
-			  XPath rxpath = null;
+			  XPath xpathObj2 = null;
 
 			  if (isSuffixFuncPattern) {
 				  str1 = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(str1, prefixTable);
 
-				  rxpath = new XPath(str1, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);				  
+				  xpathObj2 = new XPath(str1, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);				  
 			  }
 			  else {
 				  m_rstr = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(m_rstr, prefixTable);
 
-				  rxpath = new XPath(m_rstr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);				    
+				  xpathObj2 = new XPath(m_rstr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);				    
 			  }
 
 			  if (m_vars != null) {
-				  rxpath.fixupVariables(m_vars, m_globals_size);
+				  xpathObj2.fixupVariables(m_vars, m_globals_size);
 			  }
 			  
-			  XObject rXObj = rxpath.execute(xctxt, sourceNode, xctxt.getNamespaceContext());
+			  XObject xObj2 = xpathObj2.execute(xctxt, sourceNode, xctxt.getNamespaceContext());
 			  
-			  if (rXObj instanceof XMLNodeCursorImpl) {
-				  xmlNodeCursorImpl = (XMLNodeCursorImpl)rXObj; 
+			  if (xObj2 instanceof XMLNodeCursorImpl) {
+				  xmlNodeCursorImpl = (XMLNodeCursorImpl)xObj2; 
+				  
 				  if (isSuffixFuncPattern) {
 					  dtmCursorIterator = xmlNodeCursorImpl.iter();
 					  
 					  nextNode = DTM.NULL;
+					  
 					  while ((nextNode = dtmCursorIterator.nextNode()) != DTM.NULL) {
 						 str2 = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(str2, prefixTable);
 						 str2 = str2.replaceAll("\\s*", "");
@@ -365,6 +386,7 @@ public class XPathUnionImpl extends Expression
 								DTMCursorIterator dtmCursorIterator2 = xmlNodeCursorImpl2.iter();
 								
 								int nextNode2 = DTM.NULL;
+								
 								while ((nextNode2 = dtmCursorIterator2.nextNode()) != DTM.NULL) {
 								   nodeHandleResultLst.add(nextNode2);
 								}
@@ -382,6 +404,7 @@ public class XPathUnionImpl extends Expression
 					  dtmCursorIterator = xmlNodeCursorImpl.iter();
 					  
 					  nextNode = DTM.NULL;
+					  
 					  while ((nextNode = dtmCursorIterator.nextNode()) != DTM.NULL) {
 						  nodeHandleResultLst.add(nextNode); 
 					  }
@@ -393,20 +416,89 @@ public class XPathUnionImpl extends Expression
 			  
 			  m_rstr = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(m_rstr, prefixTable);
 			  
-			  XPath rxpath = new XPath(m_rstr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);			  
+			  XPath xpathObj2 = new XPath(m_rstr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);			  
 			  
-			  XObject rXObj = rxpath.execute(xctxt, sourceNode, xctxt.getNamespaceContext());
+			  XObject xObj2 = xpathObj2.execute(xctxt, sourceNode, xctxt.getNamespaceContext());
 			  
-			  if (rXObj instanceof XMLNodeCursorImpl) {
-				  xmlNodeCursorImpl = (XMLNodeCursorImpl)rXObj;
+			  if (xObj2 instanceof XMLNodeCursorImpl) {
+				  xmlNodeCursorImpl = (XMLNodeCursorImpl)xObj2;
 				  dtmCursorIterator = xmlNodeCursorImpl.iter();
 				  
 				  nextNode = DTM.NULL;
+				  
 				  while ((nextNode = dtmCursorIterator.nextNode()) != DTM.NULL) {
 					  nodeHandleResultLst.add(nextNode); 
 				  }
 		      }
 		  }
+	  }
+	  else {
+		  XPath xpathObj1 = new XPath(m_lstr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);			  
+
+		  if (m_vars != null) {
+			  xpathObj1.fixupVariables(m_vars, m_globals_size);
+		  }		  
+
+		  XObject xObj1 = xpathObj1.execute(xctxt, sourceNode, xctxt.getNamespaceContext());
+		  
+		  DTMCursorIterator dtmCursorIterator = null;
+		  int nextNode = DTM.NULL;
+		  
+		  if (xObj1 instanceof ResultSequence) {
+			  ResultSequence rSeq1 = (ResultSequence)xObj1;
+
+			  xObj1 = XslTransformEvaluationHelper.getXNodeSetFromResultSequence(rSeq1, xctxt.getDTMManager());
+
+			  if ((rSeq1.size() > 0) && (xObj1 == null)) {
+				  throw new TransformerException("XPTY0004 : An XPath 3.1 operator '|', or 'union' first operand "
+						                                                                                         + "is not a node.", srcLocator); 
+			  }
+		  }
+		  else if (!(xObj1 instanceof XMLNodeCursorImpl)) {
+			  throw new TransformerException("XPTY0004 : An XPath 3.1 operator '|', or 'union' first operand "
+                                                                                                             + "is not a node.", srcLocator);
+		  }
+		  
+		  if (xObj1 instanceof XMLNodeCursorImpl) {
+			  xmlNodeCursorImpl = (XMLNodeCursorImpl)xObj1;
+			  dtmCursorIterator = xmlNodeCursorImpl.iter();
+			  
+			  while ((nextNode = dtmCursorIterator.nextNode()) != DTM.NULL) {
+				  nodeHandleResultLst.add(nextNode); 
+			  }
+	      }
+		  
+		  XPath xpathObj2 = new XPath(m_rstr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);			  
+
+		  if (m_vars != null) {
+			  xpathObj2.fixupVariables(m_vars, m_globals_size);
+		  }		  
+
+		  XObject xObj2 = xpathObj2.execute(xctxt, sourceNode, xctxt.getNamespaceContext());
+		  
+		  if (xObj2 instanceof ResultSequence) {
+			  ResultSequence rSeq1 = (ResultSequence)xObj2;
+
+			  xObj2 = XslTransformEvaluationHelper.getXNodeSetFromResultSequence(rSeq1, xctxt.getDTMManager());
+
+			  if ((rSeq1.size() > 0) && (xObj2 == null)) {
+				  throw new TransformerException("XPTY0004 : An XPath 3.1 operator '|', or 'union' second operand "
+						                                                                                          + "is not a node.", srcLocator); 
+			  }
+		  }
+		  else if (!(xObj2 instanceof XMLNodeCursorImpl)) {
+			  throw new TransformerException("XPTY0004 : An XPath 3.1 operator '|', or 'union' second operand "
+                                                                                                              + "is not a node.", srcLocator);
+		  }
+		  
+		  if (xObj2 instanceof XMLNodeCursorImpl) {
+			  xmlNodeCursorImpl = (XMLNodeCursorImpl)xObj2;
+			  dtmCursorIterator = xmlNodeCursorImpl.iter();
+			  
+			  while ((nextNode = dtmCursorIterator.nextNode()) != DTM.NULL) {
+				  nodeHandleResultLst.add(nextNode); 
+			  }
+	      }
 	  }
 	  
 	  /**
@@ -417,9 +509,11 @@ public class XPathUnionImpl extends Expression
 	  
 	  List<Integer> list2 = new ArrayList<Integer>();
 	  int size2 = nodeHandleResultLst.size();
+	  
 	  if (size2 > 0) {
 		  for (int a1 = 0; a1 < size2; a1++) {
 			  Integer x1 = nodeHandleResultLst.get(a1);
+			  
 			  if (list2.isEmpty()) {
 				  list2.add(x1);
 			  }

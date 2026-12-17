@@ -1185,8 +1185,10 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 												String expectedStr1 = XslTransformEvaluationHelper.getStrVal(xpathExpectedObj);
 												String resultStr1 = null;
 												
-												if ((xpathResultObj instanceof XSNormalizedString) || (xpathResultObj instanceof XSToken)) {
-												   resultStr1 = (XslTransformEvaluationHelper.getStrVal(xpathResultObj));
+												if ((xpathResultObj instanceof XSString) || (xpathResultObj instanceof XSNormalizedString) 
+														                                 || (xpathResultObj instanceof XSToken)
+														                                 || (xpathResultObj instanceof XString)) {
+												   resultStr1 = (XslTransformEvaluationHelper.getStrVal(xpathResultObj));												   
 												}
 												else {
 												   resultStr1 = (XslTransformEvaluationHelper.getStrVal(xpathResultObj)).trim();
@@ -1788,7 +1790,9 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 															String expectedStr1 = XslTransformEvaluationHelper.getStrVal(xpathExpectedObj);
 															String resultStr1 = null;
 
-															if ((xpathResultObj instanceof XSNormalizedString) || (xpathResultObj instanceof XSToken)) {
+															if ((xpathResultObj instanceof XSString) || (xpathResultObj instanceof XSNormalizedString) 
+																	                                 || (xpathResultObj instanceof XSToken)
+																	                                 || (xpathResultObj instanceof XString)) {
 																resultStr1 = (XslTransformEvaluationHelper.getStrVal(xpathResultObj));
 															}
 															else {
@@ -2452,7 +2456,9 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 															String expectedStr1 = XslTransformEvaluationHelper.getStrVal(xpathExpectedObj);
 															String resultStr1 = null;
 
-															if ((xpathResultObj instanceof XSNormalizedString) || (xpathResultObj instanceof XSToken)) {
+															if ((xpathResultObj instanceof XSString) || (xpathResultObj instanceof XSNormalizedString) 
+																	                                 || (xpathResultObj instanceof XSToken)
+																	                                 || (xpathResultObj instanceof XString)) {
 																resultStr1 = (XslTransformEvaluationHelper.getStrVal(xpathResultObj));
 															}
 															else {

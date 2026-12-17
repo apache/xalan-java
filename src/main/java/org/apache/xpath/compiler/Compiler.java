@@ -48,13 +48,12 @@ import org.apache.xpath.axes.UnionPathIterator;
 import org.apache.xpath.axes.WalkerFactory;
 import org.apache.xpath.compiler.XPathParser.XPathArrayConsFuncArgs;
 import org.apache.xpath.compiler.XPathParser.XPathSequenceConsFuncArgs;
+import org.apache.xpath.composite.XPath3IdentityExpr;
 import org.apache.xpath.composite.XPathArrayConstructor;
 import org.apache.xpath.composite.XPathForExpr;
-import org.apache.xpath.composite.XPath3IdentityExpr;
 import org.apache.xpath.composite.XPathLetExpr;
 import org.apache.xpath.composite.XPathSequenceBinaryOp;
 import org.apache.xpath.composite.XPathSequenceConstructor;
-import org.apache.xpath.composite.XPathSequenceTypeExpr;
 import org.apache.xpath.functions.FuncArgPlaceholder;
 import org.apache.xpath.functions.FuncExtFunctionAvailable;
 import org.apache.xpath.functions.Function;
@@ -73,12 +72,10 @@ import org.apache.xpath.operations.CastAs;
 import org.apache.xpath.operations.CastableAs;
 import org.apache.xpath.operations.Div;
 import org.apache.xpath.operations.Equals;
-import org.apache.xpath.operations.XPathExceptImpl1;
 import org.apache.xpath.operations.Gt;
 import org.apache.xpath.operations.Gte;
 import org.apache.xpath.operations.IDiv;
 import org.apache.xpath.operations.InstanceOf;
-import org.apache.xpath.operations.XPathIntersectImpl1;
 import org.apache.xpath.operations.Lt;
 import org.apache.xpath.operations.Lte;
 import org.apache.xpath.operations.Minus;
@@ -102,7 +99,9 @@ import org.apache.xpath.operations.VcLe;
 import org.apache.xpath.operations.VcLt;
 import org.apache.xpath.operations.VcNotEquals;
 import org.apache.xpath.operations.XPathArrowOp;
+import org.apache.xpath.operations.XPathExceptImpl1;
 import org.apache.xpath.operations.XPathExceptImpl2;
+import org.apache.xpath.operations.XPathIntersectImpl1;
 import org.apache.xpath.operations.XPathIntersectImpl2;
 import org.apache.xpath.operations.XPathOperator;
 import org.apache.xpath.operations.XPathRange;
@@ -1314,8 +1313,12 @@ public class Compiler extends XPathOpMap
 			  lStr = StringUtil.xmlNsSeparatorWhitespaceNormalization(lStr);
 			  rStr = StringUtil.xmlNsSeparatorWhitespaceNormalization(rStr);
 
-			  boolean a1 = StringUtil.isStrHasBalancedParentheses(lStr, '(', ')');
-			  boolean a2 = StringUtil.isStrHasBalancedParentheses(rStr, '(', ')');
+			  boolean a1 = (StringUtil.isStrHasBalancedParentheses(lStr, '(', ')') && 
+			                StringUtil.isStrHasBalancedParentheses(lStr, '[', ']') &&
+			                StringUtil.isStrHasBalancedParentheses(lStr, '{', '}'));
+	          boolean a2 = (StringUtil.isStrHasBalancedParentheses(rStr, '(', ')') &&
+			                StringUtil.isStrHasBalancedParentheses(rStr, '[', ']') &&
+			                StringUtil.isStrHasBalancedParentheses(rStr, '{', '}'));
 
 			  if (a1 && a2) {
 				  xpathUnionOperandTypeCheck(lStr);
@@ -1348,8 +1351,12 @@ public class Compiler extends XPathOpMap
 		   * first and second operands.
 		   */    	       
 		  if ((lStr != null) && (rStr != null)) { 
-			  boolean a1 = StringUtil.isStrHasBalancedParentheses(lStr, '(', ')');
-			  boolean a2 = StringUtil.isStrHasBalancedParentheses(rStr, '(', ')');
+			  boolean a1 = (StringUtil.isStrHasBalancedParentheses(lStr, '(', ')') && 
+				            StringUtil.isStrHasBalancedParentheses(lStr, '[', ']') &&
+				            StringUtil.isStrHasBalancedParentheses(lStr, '{', '}'));
+		      boolean a2 = (StringUtil.isStrHasBalancedParentheses(rStr, '(', ')') &&
+				            StringUtil.isStrHasBalancedParentheses(rStr, '[', ']') &&
+				            StringUtil.isStrHasBalancedParentheses(rStr, '{', '}'));
 
 			  if (a1 && a2) {
 				  XPathParser.m_xpath_union_lstr = null;
@@ -1392,8 +1399,12 @@ public class Compiler extends XPathOpMap
 			  lStr = StringUtil.xmlNsSeparatorWhitespaceNormalization(lStr);
 			  rStr = StringUtil.xmlNsSeparatorWhitespaceNormalization(rStr);
 
-			  boolean a1 = StringUtil.isStrHasBalancedParentheses(lStr, '(', ')');
-			  boolean a2 = StringUtil.isStrHasBalancedParentheses(rStr, '(', ')');
+			  boolean a1 = (StringUtil.isStrHasBalancedParentheses(lStr, '(', ')') && 
+			                StringUtil.isStrHasBalancedParentheses(lStr, '[', ']') &&
+			                StringUtil.isStrHasBalancedParentheses(lStr, '{', '}'));
+	          boolean a2 = (StringUtil.isStrHasBalancedParentheses(rStr, '(', ')') &&
+			                StringUtil.isStrHasBalancedParentheses(rStr, '[', ']') &&
+			                StringUtil.isStrHasBalancedParentheses(rStr, '{', '}'));
 
 			  if (a1 && a2) {
 				  xpathIntersectOperandTypeCheck(lStr);
@@ -1423,16 +1434,21 @@ public class Compiler extends XPathOpMap
 		   * to compile in usual way, we try a second chance to compile
 		   * by, using XPath expression string values for operator 'intersect'
 		   * first and second operands.
-		   */    	       
+		   */
+		  
 		  if ((lStr != null) && (rStr != null)) { 
-			  boolean a1 = StringUtil.isStrHasBalancedParentheses(lStr, '(', ')');
-			  boolean a2 = StringUtil.isStrHasBalancedParentheses(rStr, '(', ')');
+			  boolean a1 = (StringUtil.isStrHasBalancedParentheses(lStr, '(', ')') && 
+				            StringUtil.isStrHasBalancedParentheses(lStr, '[', ']') &&
+				            StringUtil.isStrHasBalancedParentheses(lStr, '{', '}'));
+		      boolean a2 = (StringUtil.isStrHasBalancedParentheses(rStr, '(', ')') &&
+				            StringUtil.isStrHasBalancedParentheses(rStr, '[', ']') &&
+				            StringUtil.isStrHasBalancedParentheses(rStr, '{', '}'));
 
 			  if (a1 && a2) {
 				  XPathParser.m_xpath_intersect_lstr = null;
 				  XPathParser.m_xpath_intersect_rstr = null;
 
-				  return new XPathIntersectImpl2(lStr, rStr);
+				  result = new XPathIntersectImpl2(lStr, rStr);
 			  }
 			  else {
 				  String errMesg = ex.getMessage();
@@ -1447,7 +1463,7 @@ public class Compiler extends XPathOpMap
 		  }
 	  }
 	  finally {
-		 locPathDepth--;
+		  locPathDepth--;
 	  }	
 	  
 	  return result;
@@ -1470,8 +1486,12 @@ public class Compiler extends XPathOpMap
 			  lStr = StringUtil.xmlNsSeparatorWhitespaceNormalization(lStr);
 			  rStr = StringUtil.xmlNsSeparatorWhitespaceNormalization(rStr);
 
-			  boolean a1 = StringUtil.isStrHasBalancedParentheses(lStr, '(', ')');
-			  boolean a2 = StringUtil.isStrHasBalancedParentheses(rStr, '(', ')');
+			  boolean a1 = (StringUtil.isStrHasBalancedParentheses(lStr, '(', ')') && 
+			                StringUtil.isStrHasBalancedParentheses(lStr, '[', ']') &&
+			                StringUtil.isStrHasBalancedParentheses(lStr, '{', '}'));
+	          boolean a2 = (StringUtil.isStrHasBalancedParentheses(rStr, '(', ')') &&
+			                StringUtil.isStrHasBalancedParentheses(rStr, '[', ']') &&
+			                StringUtil.isStrHasBalancedParentheses(rStr, '{', '}'));
 
 			  if (a1 && a2) {
 				  xpathExceptOperandTypeCheck(lStr);
@@ -1501,16 +1521,21 @@ public class Compiler extends XPathOpMap
 		   * to compile in usual way, we try a second chance to compile
 		   * by, using XPath expression string values for operator 'except'
 		   * first and second operands.
-		   */    	       
+		   */ 
+		  
 		  if ((lStr != null) && (rStr != null)) { 
-			  boolean a1 = StringUtil.isStrHasBalancedParentheses(lStr, '(', ')');
-			  boolean a2 = StringUtil.isStrHasBalancedParentheses(rStr, '(', ')');
+			  boolean a1 = (StringUtil.isStrHasBalancedParentheses(lStr, '(', ')') && 
+				            StringUtil.isStrHasBalancedParentheses(lStr, '[', ']') &&
+				            StringUtil.isStrHasBalancedParentheses(lStr, '{', '}'));
+		      boolean a2 = (StringUtil.isStrHasBalancedParentheses(rStr, '(', ')') &&
+				            StringUtil.isStrHasBalancedParentheses(rStr, '[', ']') &&
+				            StringUtil.isStrHasBalancedParentheses(rStr, '{', '}'));
 
 			  if (a1 && a2) {
 				  XPathParser.m_xpath_except_lstr = null;
 				  XPathParser.m_xpath_except_rstr = null;
 
-				  return new XPathExceptImpl2(lStr, rStr);
+				  result = new XPathExceptImpl2(lStr, rStr);
 			  }
 			  else {
 				  String errMesg = ex.getMessage();
@@ -1525,7 +1550,7 @@ public class Compiler extends XPathOpMap
 		  }
 	  }
 	  finally {
-		 locPathDepth--;
+		  locPathDepth--;
 	  }	
 	  
 	  return result;
@@ -2556,23 +2581,20 @@ private static final boolean DEBUG = false;
    */
   public void error(String msg, Object[] args) throws TransformerException
   {
+	  java.lang.String fmsg = XSLMessages.createXPATHMessage(msg, args);
 
-    java.lang.String fmsg = XSLMessages.createXPATHMessage(msg, args);
-    
-
-    if (null != m_errorHandler)
-    {
-      m_errorHandler.fatalError(new TransformerException(fmsg, m_locator));
-    }
-    else
-    {
-
-      // System.out.println(te.getMessage()
-      //                    +"; file "+te.getSystemId()
-      //                    +"; line "+te.getLineNumber()
-      //                    +"; column "+te.getColumnNumber());
-      throw new TransformerException(fmsg, (SAXSourceLocator)m_locator);
-    }
+	  if (null != m_errorHandler)
+	  {
+		  m_errorHandler.fatalError(new TransformerException(fmsg, m_locator));
+	  }
+	  else
+	  {
+		  // System.out.println(te.getMessage()
+		  //                    +"; file "+te.getSystemId()
+		  //                    +"; line "+te.getLineNumber()
+		  //                    +"; column "+te.getColumnNumber());
+		  throw new TransformerException(fmsg, (SAXSourceLocator)m_locator);
+	  }
   }
 
   /**
@@ -2687,8 +2709,8 @@ private static final boolean DEBUG = false;
 	  if ((xObj1 instanceof XNumber) || (xObj1 instanceof XString) || (xObj1 instanceof XBoolean) ||
 			                            (xObj1 instanceof XBooleanStatic) || (xObj1 instanceof XSAnyAtomicType)) {               
 		  String errMesgStr = "XPTY0004 : An XPath operator '|', or 'union' requires an xdm "
-																					       + "node as an operand. The supplied "
-																					       + "value, is an xdm atomic value."; 
+																					        + "node as an operand. The supplied "
+																					        + "value, is an xdm atomic value."; 
 		  if (m_locator != null) {
 			  throw new TransformerException(errMesgStr, m_locator);
 		  }
@@ -2723,7 +2745,7 @@ private static final boolean DEBUG = false;
 	  if ((xObj1 instanceof XNumber) || (xObj1 instanceof XString) || (xObj1 instanceof XBoolean) ||
 			                            (xObj1 instanceof XBooleanStatic) || (xObj1 instanceof XSAnyAtomicType)) {               
 		  String errMesgStr = "XPTY0004 : An XPath operator 'intersect' requires an xdm node as an operand. "
-		  		                                                                                  + "The supplied value, is an xdm atomic value."; 
+		  		                                                                                            + "The supplied value, is an xdm atomic value."; 
 		  if (m_locator != null) {
 			  throw new TransformerException(errMesgStr, m_locator);
 		  }
@@ -2758,7 +2780,7 @@ private static final boolean DEBUG = false;
 	  if ((xObj1 instanceof XNumber) || (xObj1 instanceof XString) || (xObj1 instanceof XBoolean) ||
 			                            (xObj1 instanceof XBooleanStatic) || (xObj1 instanceof XSAnyAtomicType)) {               
 		  String errMesgStr = "XPTY0004 : An XPath operator 'except' requires an xdm node as an operand. "
-				                                                                               + "The supplied value, is an xdm atomic value."; 
+				                                                                                         + "The supplied value, is an xdm atomic value."; 
 		  if (m_locator != null) {
 			  throw new TransformerException(errMesgStr, m_locator);
 		  }

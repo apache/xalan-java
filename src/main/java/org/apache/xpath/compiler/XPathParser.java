@@ -2576,6 +2576,68 @@ public class XPathParser
 
                  return;
         	 }
+        	 else if (isXpathExprOk && (tokenIs(Keywords.INTERSECT) || tokenIs(Keywords.EXCEPT))) {
+        		 
+        		 String xpathOpStr = null;
+        		 
+        		 if (tokenIs(Keywords.INTERSECT)) {
+        			xpathOpStr = Keywords.INTERSECT;  
+        		 }
+        		 else if (tokenIs(Keywords.EXCEPT)) {
+        			xpathOpStr = Keywords.EXCEPT; 
+        		 }
+        		 
+        		 nextToken();
+        		 
+        		 str1 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str1);
+        		 
+        		 if ((Keywords.INTERSECT).equals(xpathOpStr)) {
+        		    m_xpath_intersect_lstr = str1;
+        		 }
+        		 else if ((Keywords.EXCEPT).equals(xpathOpStr)) {
+        			m_xpath_except_lstr = str1;
+         		 }
+        		 
+        		 strBuff = new StringBuffer();
+        		 String str2 = null;
+        		 
+        		 while (m_token != null) {
+        			strBuff.append(m_token + " ");
+        			str2 = (strBuff.toString()).trim();
+        			
+        			nextToken();
+        		 }
+        		 
+        		 if (StringUtil.isStrHasBalancedParentheses(str2, '(', ')') && 
+        			                                                       StringUtil.isStrHasBalancedParentheses(str2, '[', ']') && 
+        			                                                       StringUtil.isStrHasBalancedParentheses(str2, '{', '}')) {
+        			 str2 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str2);
+            		         			 
+        			 if ((Keywords.INTERSECT).equals(xpathOpStr)) {
+             		    m_xpath_intersect_rstr = str2;
+             		 }
+             		 else if ((Keywords.EXCEPT).equals(xpathOpStr)) {
+             			m_xpath_except_rstr = str2;
+              		 }
+            		 
+        			 int opPos = m_ops.getOp(XPathOpMap.MAPINDEX_LENGTH);
+            		 
+        			 if ((Keywords.INTERSECT).equals(xpathOpStr)) {
+            		    insertOp(opPos, 2, OpCodes.XPath3OpCodes.OP_INTERSECT);
+        			 }
+        			 else if ((Keywords.EXCEPT).equals(xpathOpStr)) {
+             		    insertOp(opPos, 2, OpCodes.XPath3OpCodes.OP_EXCEPT);
+         			 }
+            		 
+            		 m_ops.setOp(opPos + XPathOpMap.MAPINDEX_LENGTH,
+                                                                 m_ops.getOp(XPathOpMap.MAPINDEX_LENGTH) - opPos);        		 
+
+                     return; 
+        		 }
+        		 else {
+        			 restoreTokenQueueXPathParsePos(prevTokenQueuePos);
+        		 }
+        	 }
         	 else if (isXpathExprOk && (m_token == null)) {
         		 str1 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str1);
         		 

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<testResult dateTime="2026-12-12T16:47:09Z" desc="W3C XPath 3.1 test suite results" fail="1748" pass="13643" run="15391" skipped="26" success="88.64%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
+<testResult dateTime="2026-12-17T14:04:19Z" desc="W3C XPath 3.1 test suite results" fail="1744" pass="13647" run="15391" skipped="26" success="88.67%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
   <array>
     <array-append fail="0" pass="8" run="8" success="100.0%"/>
     <array-filter fail="0" pass="12" run="12" success="100.0%"/>
@@ -44,7 +44,7 @@
     <fn-exists fail="0" pass="56" run="56" success="100.0%"/>
     <fn-false fail="0" pass="25" run="25" success="100.0%"/>
     <fn-floor fail="0" pass="88" run="88" success="100.0%"/>
-    <fn-format-integer fail="35" pass="42" run="77" success="54.55%"/>
+    <fn-format-integer fail="36" pass="41" run="77" success="53.25%"/>
     <fn-function-arity fail="6" pass="15" run="21" success="71.43%"/>
     <fn-function-lookup fail="151" pass="459" run="610" success="75.25%"/>
     <fn-function-name fail="5" pass="18" run="23" success="78.26%"/>
@@ -93,7 +93,7 @@
     <fn-subsequence fail="9" pass="96" run="105" success="91.43%"/>
     <fn-substring-after fail="0" pass="38" run="38" success="100.0%"/>
     <fn-substring-before fail="0" pass="37" run="37" success="100.0%"/>
-    <fn-substring fail="6" pass="42" run="48" success="87.5%"/>
+    <fn-substring fail="5" pass="43" run="48" success="89.58%"/>
     <fn-sum fail="3" pass="219" run="222" success="98.65%"/>
     <fn-tail fail="0" pass="5" run="5" success="100.0%"/>
     <fn-tokenize fail="10" pass="55" run="65" success="84.62%"/>
@@ -156,13 +156,13 @@
     <op-divide-yearMonthDuration-by-yearMonthDuration fail="1" pass="22" run="23" success="95.65%"/>
     <op-divide-yearMonthDuration fail="1" pass="27" run="28" success="96.43%"/>
     <op-duration-equal fail="0" pass="144" run="144" success="100.0%"/>
-    <op-except fail="4" pass="21" run="25" success="84.0%"/>
+    <op-except fail="2" pass="23" run="25" success="92.0%"/>
     <op-gDay-equal fail="0" pass="45" run="45" success="100.0%"/>
     <op-gMonth-equal fail="0" pass="39" run="39" success="100.0%"/>
     <op-gMonthDay-equal fail="0" pass="45" run="45" success="100.0%"/>
     <op-gYear-equal fail="0" pass="40" run="40" success="100.0%"/>
     <op-gYearMonth-equal fail="0" pass="40" run="40" success="100.0%"/>
-    <op-intersect fail="4" pass="28" run="32" success="87.5%"/>
+    <op-intersect fail="2" pass="30" run="32" success="93.75%"/>
     <op-is-same-node fail="3" pass="19" run="22" success="86.36%"/>
     <op-multiply-dayTimeDuration fail="4" pass="29" run="33" success="87.88%"/>
     <op-multiply-yearMonthDuration fail="7" pass="33" run="40" success="82.5%"/>

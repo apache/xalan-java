@@ -31,7 +31,7 @@ import org.apache.xpath.objects.XMLNodeCursorImpl;
 import org.apache.xpath.objects.XObject;
 
 /**
- * An implementation for XPath 3.1 operator 'except'.
+ * Class definition, to implement XPath 3.1 operator 'except'.
  * 
  * An XPath 3.1 operator 'except', represents set difference 
  * between two xdm node sets, by node identity.

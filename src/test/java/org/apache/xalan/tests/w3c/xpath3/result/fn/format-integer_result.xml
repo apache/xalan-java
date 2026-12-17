@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-09T16:29:41Z" fail="35" name="fn-format-integer" pass="42" run="77" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-17T14:01:36Z" fail="36" name="fn-format-integer" pass="41" run="77" statusUnknown="0">
    <testResult status="pass" testName="format-integer-001"/>
    <testResult status="pass" testName="format-integer-002"/>
    <testResult status="pass" testName="format-integer-003"/>
@@ -39,7 +39,7 @@
    <testResult status="pass" testName="format-integer-036"/>
    <testResult status="pass" testName="format-integer-037"/>
    <testResult status="fail" testName="format-integer-038"/>
-   <testResult status="pass" testName="format-integer-039"/>
+   <testResult status="fail" testName="format-integer-039"/>
    <testResult status="fail" testName="format-integer-040"/>
    <testResult status="fail" testName="format-integer-041"/>
    <testResult status="fail" testName="format-integer-042"/>

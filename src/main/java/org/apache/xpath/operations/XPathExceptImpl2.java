@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.Vector;
 
 import javax.xml.transform.SourceLocator;
+import javax.xml.transform.TransformerException;
 
 import org.apache.xalan.templates.XMLNSDecl;
 import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
@@ -37,7 +38,7 @@ import org.apache.xpath.objects.XMLNodeCursorImpl;
 import org.apache.xpath.objects.XObject;
 
 /**
- * An implementation for XPath 3.1 operator 'except'.
+ * Class definition, to implement XPath 3.1 operator 'except'.
  * 
  * An XPath 3.1 operator 'except', represents set difference 
  * between two xdm node sets, by node identity.
@@ -124,13 +125,25 @@ public class XPathExceptImpl2 extends Expression
 
 	  XObject xObj1 = xpath1.execute(xctxt, sourceNode, xctxt.getNamespaceContext());
 	  
-	  List<Integer> nodeHandleLstFirst = new ArrayList<Integer>(); 
+	  List<Integer> nodeHandleLstFirst = new ArrayList<Integer>();
+	  
+	  if (xObj1 instanceof ResultSequence) {
+		  ResultSequence rSeq1 = (ResultSequence)xObj1;
+
+		  xObj1 = XslTransformEvaluationHelper.getXNodeSetFromResultSequence(rSeq1, xctxt.getDTMManager());
+
+		  if ((rSeq1.size() > 0) && (xObj1 == null)) {
+			  throw new TransformerException("XPTY0004 : An XPath 3.1 operator 'except' first operand "
+					                                                                                  + "is not a node.", srcLocator); 
+		  }
+	  }
 	  
 	  if (xObj1 instanceof XMLNodeCursorImpl) {
 		 XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)xObj1;
 		 DTMCursorIterator dtmCursorIterator = xmlNodeCursorImpl.iter();
 		 
 		 int nextNode = DTM.NULL;
+		 
 		 while ((nextNode = dtmCursorIterator.nextNode()) != DTM.NULL) {
 			nodeHandleLstFirst.add(nextNode); 
 		 }		 
@@ -146,11 +159,23 @@ public class XPathExceptImpl2 extends Expression
 	  
 	  List<Integer> nodeHandleLstSecond = new ArrayList<Integer>();
 	  
+	  if (xObj2 instanceof ResultSequence) {		  
+		  ResultSequence rSeq1 = (ResultSequence)xObj2;
+
+		  xObj2 = XslTransformEvaluationHelper.getXNodeSetFromResultSequence(rSeq1, xctxt.getDTMManager());
+
+		  if ((rSeq1.size() > 0) && (xObj2 == null)) {
+			  throw new TransformerException("XPTY0004 : An XPath 3.1 operator 'except' second operand "
+					                                                                                   + "is not a node.", srcLocator); 
+		  } 
+	  }
+	  
 	  if (xObj2 instanceof XMLNodeCursorImpl) {
 		 XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)xObj2;
 		 DTMCursorIterator dtmCursorIterator = xmlNodeCursorImpl.iter();
 		 
 		 int nextNode = DTM.NULL;
+		 
 		 while ((nextNode = dtmCursorIterator.nextNode()) != DTM.NULL) {
 			 nodeHandleLstSecond.add(nextNode); 
 		 }
@@ -169,8 +194,10 @@ public class XPathExceptImpl2 extends Expression
 	  List<Integer> nodeHandleResultLst = new ArrayList<Integer>();
 	  
 	  int size1 = nodeHandleLstFirst.size();
+	  
 	  for (int idx = 0; idx < size1; idx++) {
 		  int nodeHandle1 = nodeHandleLstFirst.get(idx);
+		  
 		  if (!nodeHandleLstSecond.contains(nodeHandle1)) {
 			  nodeHandleResultLst.add(nodeHandle1);
 		  }

@@ -51,6 +51,7 @@ import org.apache.xalan.tests.xpath3.XPathInlineFunctionExprTests;
 import org.apache.xalan.tests.xpath3.XPathMapOtherTests;
 import org.apache.xalan.tests.xpath3.XPathMapTests;
 import org.apache.xalan.tests.xpath3.XPathNamedFunctionReferenceTests;
+import org.apache.xalan.tests.xpath3.XPathNodeCombinationTests;
 import org.apache.xalan.tests.xpath3.XPathNumericArithmeticTests;
 import org.apache.xalan.tests.xpath3.XPathStringTests;
 import org.apache.xalan.tests.xpath3.XPathValueComparisonTests;
@@ -112,7 +113,7 @@ import org.junit.runners.Suite.SuiteClasses;
                 XslCopyofValidationTests.class, XslCopyValidationTests.class, FnPositionTests.class,
                 XslForEachGroupWithCollationTests.class, XslMiscellaneousTests.class, FnSortMiscTests.class,
                 XslTemplateMiscTests.class, XPathGeneralComparisonOpMiscTests.class, XslSortSeqConstructorTests.class,
-                XslApplyTemplatesTests.class })
+                XslApplyTemplatesTests.class, XPathNodeCombinationTests.class })
 public class XalanXsl3TestSuite1 {
 
 }
