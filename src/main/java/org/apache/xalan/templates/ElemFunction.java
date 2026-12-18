@@ -31,6 +31,7 @@ import javax.xml.transform.TransformerException;
 
 import org.apache.xalan.serialize.SerializerUtils;
 import org.apache.xalan.transformer.TransformerImpl;
+import org.apache.xalan.xslt.util.FunctionUtil;
 import org.apache.xalan.xslt.util.XslTransformData;
 import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xerces.xs.XSTypeDefinition;
@@ -57,11 +58,11 @@ import org.apache.xpath.composite.XPathSequenceTypeSupport;
 import org.apache.xpath.composite.XPathSequenceTypeSupport.OccurrenceIndicator;
 import org.apache.xpath.functions.Function;
 import org.apache.xpath.functions.XslFunctionMemoization;
-import org.apache.xpath.objects.XPath3FunctionItem;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XMLNodeCursorImpl;
 import org.apache.xpath.objects.XNodeSetForDOM;
 import org.apache.xpath.objects.XObject;
+import org.apache.xpath.objects.XPath3FunctionItem;
 import org.apache.xpath.objects.XPathArray;
 import org.apache.xpath.objects.XPathInlineFunction;
 import org.apache.xpath.objects.XPathMap;
@@ -1781,10 +1782,11 @@ public class ElemFunction extends ElemTemplate
 			  }                    	  
 			  else if (seqExpectedTypeData.getSequenceTypeFunctionTest() != null) {                    		  
 				  DTMCursorIterator dtmIter = nodeSet.getContainedIter();                    		  
+				  
 				  if (dtmIter instanceof NodeTest) {
 					  try {
-						  ElemFunction elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression(
-								                                                                                        (NodeTest)dtmIter, srcLocator);
+						  ElemFunction elemFunction = FunctionUtil.getElemFunctionFromNodeTestExpression((NodeTest)dtmIter, srcLocator);
+						  
 						  if (elemFunction != null) { 
 							  argConvertedVal = new XPath3FunctionItem(elemFunction);
 						  }
@@ -1802,6 +1804,7 @@ public class ElemFunction extends ElemTemplate
 				  XMLString xmlStr1 = dtm.getStringValue(nodeHandle);
 				  String str1 = xmlStr1.toString();
 				  XObject xObj = XPathSequenceTypeSupport.castXdmValueToAnotherType(new XSString(str1), seqExpectedTypeData, false);
+				  
 				  if (xObj != null) {
 					  argConvertedVal = xObj;  
 				  }

@@ -25,6 +25,7 @@ import javax.xml.transform.TransformerException;
 import org.apache.xalan.templates.ElemFunction;
 import org.apache.xalan.templates.XMLNSDecl;
 import org.apache.xalan.transformer.TransformerImpl;
+import org.apache.xalan.xslt.util.FunctionUtil;
 import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xml.dtm.DTM;
 import org.apache.xml.dtm.DTMCursorIterator;
@@ -131,7 +132,7 @@ public class FuncFoldLeft extends XPathHigherOrderBuiltinFunction {
         else if (m_arg2 instanceof NodeTest) {
            transformerImpl = getTransformerImplFromXPathExpression(m_arg2);
            
-           elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression((NodeTest)m_arg2, srcLocator);          
+           elemFunction = FunctionUtil.getElemFunctionFromNodeTestExpression((NodeTest)m_arg2, srcLocator);          
         }
         else {
            throw new TransformerException("FORG0006 : An XPath 3.1 function 'fold-left' third argument is not a function.", srcLocator);

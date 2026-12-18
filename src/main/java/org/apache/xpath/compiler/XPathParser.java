@@ -206,11 +206,11 @@ public class XPathParser
    * XPath language key words and symbols that need this support.
    */
   private static final String[] XPATH_KEYWORD_ARR = new String[] 
-                                                     { Keywords.DIV, "or", "and", Keywords.MOD, Keywords.TO, 
+                                                     { Keywords.DIV, Keywords.OR, Keywords.AND, Keywords.MOD, Keywords.TO, 
                                                       Keywords.VC_EQ, Keywords.VC_NE, Keywords.VC_LT, Keywords.VC_GT, Keywords.VC_LE, Keywords.VC_GE, 
                                                       Keywords.FOR, "in", Keywords.RETURN, Keywords.IF, Keywords.THEN, 
                                                       Keywords.ELSE, Keywords.SOME, Keywords.EVERY, Keywords.SATISFIES, 
-                                                      Keywords.LET, ":=", Keywords.MINUS, "||", "=>", Keywords.INSTANCE, 
+                                                      Keywords.LET, ":=", Keywords.MINUS, Keywords.STR_CONCAT, "=>", Keywords.INSTANCE, 
                                                       Keywords.OF, Keywords.AS, Keywords.IDIV, Keywords.UNION, Keywords.INTERSECT, Keywords.EXCEPT, Keywords.TREAT };
   
   /**
@@ -1677,22 +1677,19 @@ public class XPathParser
         	  else if ((lookahead(Keywords.PLUS, 1) || lookahead(Keywords.MINUS, 1) || lookahead(Keywords.MULT, 1) || lookahead(Keywords.DIV, 1) || lookahead(Keywords.MOD, 1) 
 										        				                                           || lookahead(Keywords.IDIV, 1) || lookahead(Keywords.TO, 1) || lookahead(Keywords.VC_EQ, 1) 
 										        				                                           || lookahead(Keywords.VC_NE, 1) || lookahead(Keywords.VC_GT, 1) || lookahead(Keywords.VC_LT, 1)
-										        				                                           || lookahead(Keywords.VC_LE, 1) || lookahead(Keywords.VC_GE, 1))) {	      	
-        		  parseXPathEmptyLiteralSequence();
+										        				                                           || lookahead(Keywords.VC_LE, 1) || lookahead(Keywords.VC_GE, 1) || lookahead(Keywords.STR_CONCAT, 1))) {	      	        		          		  
+        		  TokenQueuePosition prevTokenQueuePos2 = new TokenQueuePosition(m_queueMark, m_tokenChar, m_token);
         		  
-        		  String str1 = m_token;
-
+        		  consumeExpected(')');
+        		  
+        		  String xpathOpStr = m_token;
+        		  
         		  nextToken();
 
         		  StringBuffer strBuff = new StringBuffer();
         		  String str2 = null;
 
-        		  boolean isXPathExprOk = false;
-
-        		  /**
-        		   * Check for the well-formedness of XPath 3.1 operator's 
-        		   * second operand, and omit the second argument.
-        		   */
+        		  boolean isXPathExprOk = false;        		 
 
         		  if (tokenIs('(')) {
         			  // An XPath 3.1 operator's second operand is a literal
@@ -1712,9 +1709,52 @@ public class XPathParser
 
         				  nextToken();
         			  }
+        			  
+        			  if (isXPathExprOk && (Keywords.STR_CONCAT).equals(xpathOpStr)) {
+        				  int opPos = m_ops.getOp(XPathOpMap.MAPINDEX_LENGTH);
 
-        			  if (!isXPathExprOk) {
-        				  error(XPATHErrorResources.ER_UNEXPECTED_TOKEN_1, new Object[]{ str1 + " ..." }); 
+        				  insertOp(opPos, 2, OpCodes.XPath3OpCodes.OP_STR_CONCAT);
+
+        				  appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
+
+        				  XPath3IdentityExpr xpathIdentityExpr1 = new XPath3IdentityExpr();        					         					         					 
+        				  xpathIdentityExpr1.setXpathExprStr("()");
+
+        				  m_xpathIdentityExprList.add(xpathIdentityExpr1);
+
+        				  appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
+
+        				  str2 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str2); 
+
+        				  XPath3IdentityExpr xpathIdentityExpr2 = new XPath3IdentityExpr();        					         					         					 
+        				  xpathIdentityExpr2.setXpathExprStr(str2);
+
+        				  m_xpathIdentityExprList.add(xpathIdentityExpr2);
+
+        				  if (m_token != null) {
+        				     ExprSingle();
+        				  }
+        			  }
+        			  else if (isXPathExprOk) {
+        				  /**
+        				   * For an XPath operator omit the second argument,
+        				   * and return an XPath 3.1 empty sequence as result.
+        				   */
+        				  
+        				  restoreTokenQueueXPathParsePos(prevTokenQueuePos2);
+        				  
+        				  parseXPathEmptyLiteralSequence();
+        				  
+        				  // Skip further tokens
+        				  
+        				  while (m_token != null) {
+        					 nextToken(); 
+        				  }
+        				  
+        				  return;
+        			  }
+        			  else {
+        				  error(XPATHErrorResources.ER_UNEXPECTED_TOKEN_1, new Object[]{ xpathOpStr + " ..." }); 
         			  }
         		  }
         		  else if (lookahead('(', 1) || (lookahead(':', 1) && lookahead('(', 3))) {
@@ -1745,9 +1785,20 @@ public class XPathParser
         			  }    				      				  
 
         			  if (!isXPathExprOk) {
-        				  error(XPATHErrorResources.ER_UNEXPECTED_TOKEN_1, new Object[]{ str1 + " ..." }); 
+        				  error(XPATHErrorResources.ER_UNEXPECTED_TOKEN_1, new Object[]{ xpathOpStr + " ..." }); 
         			  }
-        		  }        		  
+        		  }
+        		  else {
+        			  restoreTokenQueueXPathParsePos(prevTokenQueuePos2);
+        		  
+        			  parseXPathEmptyLiteralSequence();
+        			  
+        			  // Skip further tokens
+        			  
+        			  while (m_token != null) {
+        				 nextToken(); 
+        			  }
+        		  }
 
         		  return;
         	  }	        		  
@@ -2104,7 +2155,7 @@ public class XPathParser
         						 insertOp(opPos, 2, OpCodes.OP_MOD);
         					 }        					 
 
-        					 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+        					 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
         					 
         					 str2 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str2); 
 
@@ -2247,7 +2298,7 @@ public class XPathParser
 
         					 insertOp(opPos, 2, OpCodes.XPath3OpCodes.OP_ARROW);
 
-        					 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+        					 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 
         					 str2 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str2); 
 
@@ -2328,7 +2379,7 @@ public class XPathParser
         			}
         			
         			if (isXpathExprOk2) {        				        				
-        				appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+        				appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 
         				str2 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str2); 
 
@@ -2418,7 +2469,7 @@ public class XPathParser
     				 
     				 str2 = (strBuff.toString()).trim();
     				 
-    				 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+    				 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 					 
 					 str2 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str2);     					 
 
@@ -2463,7 +2514,7 @@ public class XPathParser
     					 if (str1_a.startsWith("(") && str1_a.endsWith("))")) {
     						 str1 = (str1.substring(1, str1.length() - 1)).trim();
 
-    						 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);   					 
+    						 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);   					 
 
     						 XPath3IdentityExpr xpathIdentityExpr = new XPath3IdentityExpr();        					         					         					 
     						 xpathIdentityExpr.setXpathExprStr(str1);
@@ -2528,7 +2579,7 @@ public class XPathParser
              				 insertOp(opPos, 2, OpCodes.XPath3OpCodes.OP_NC_PRECEDE);
              			 }
 
-    					 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+    					 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
     					 
     					 str2 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str2);     					 
 
@@ -2703,7 +2754,7 @@ public class XPathParser
 
         				 m_xpathIdentityExprList.add(xpathIdentityExpr);
         				 
-        				 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+        				 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 
             			 m_ops.setOp(opPos + XPathOpMap.MAPINDEX_LENGTH,
             					                                     m_ops.getOp(XPathOpMap.MAPINDEX_LENGTH) - opPos);        		 
@@ -2873,7 +2924,7 @@ public class XPathParser
         				  consumeExpected(Keywords.AS);        			
         				  
         				  while (m_token != null) {
-        					  if (tokenIs("or") || tokenIs("and")) {
+        					  if (tokenIs(Keywords.OR) || tokenIs(Keywords.AND)) {
         						  logicalOpStr = m_token;
         						  
         						  break;
@@ -2892,7 +2943,7 @@ public class XPathParser
         				  consumeExpected(Keywords.OF);         			
         				  
         				  while (m_token != null) {
-        					  if (tokenIs("or") || tokenIs("and")) {
+        					  if (tokenIs(Keywords.OR) || tokenIs(Keywords.AND)) {
         						  logicalOpStr = m_token;
         						  
         						  break;
@@ -2935,12 +2986,12 @@ public class XPathParser
 
         				  appendOp(2, OpCodes.XPath3OpCodes.OP_SEQ_INDEX_BINARY_EXPR);
 
-        				  if ("or".equals(logicalOpStr)) {
+        				  if ((Keywords.OR).equals(logicalOpStr)) {
         					  insertOp(opPos, 2, OpCodes.OP_OR);
         					  
         					  nextToken();
         				  }
-        				  else if ("and".equals(logicalOpStr)) {
+        				  else if ((Keywords.AND).equals(logicalOpStr)) {
         					  insertOp(opPos, 2, OpCodes.OP_AND);
         					  
         					  nextToken();
@@ -2958,7 +3009,7 @@ public class XPathParser
         				  str1 = (strBuff.toString()).trim();
         				  str1 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str1);
 
-        				  appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+        				  appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 
         				  XPath3IdentityExpr xpathIdentityExpr = new XPath3IdentityExpr();        					         					         					 
         				  xpathIdentityExpr.setXpathExprStr(str1);
@@ -3588,7 +3639,7 @@ public class XPathParser
 	     int opPos = m_ops.getOp(XPathOpMap.MAPINDEX_LENGTH);
 	     
 	     if (lookahead(Keywords.INSTANCE, 1)) {	     	    	 	    	 	    	 	    	 
-	    	 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+	    	 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 
      		 XPath3IdentityExpr xpathIdentityExpr1 = new XPath3IdentityExpr();        					         					         					 
      		 xpathIdentityExpr1.setXpathExprStr(m_token);
@@ -3614,7 +3665,7 @@ public class XPathParser
 	    	 str1 = (strBuff.toString()).trim();
 	    	 str1 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str1);
 	    	 
-	    	 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+	    	 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 
      		 XPath3IdentityExpr xpathIdentityExpr2 = new XPath3IdentityExpr();        					         					         					 
      		 xpathIdentityExpr2.setXpathExprStr(str1);
@@ -5580,7 +5631,7 @@ public class XPathParser
       boolean isExtraCheck2 = false;
       
       while (m_token != null) {
-    	 if (tokenIs("and") || tokenIs("or")) {
+    	 if (tokenIs(Keywords.AND) || tokenIs(Keywords.OR)) {
     		strBuff.append(" " + m_token + " "); 
     	 }
     	 else if (m_isFunctionArgumentParse && !m_isXPathPredicateParsingActive && tokenIs(Keywords.ELSE)) {
@@ -6115,7 +6166,7 @@ public class XPathParser
 					                                      m_ops.getOp(XPathOpMap.MAPINDEX_LENGTH) - opPos);
 		  }
 	  }
-	  else if ((m_token != null) && tokenIs("and"))
+	  else if ((m_token != null) && tokenIs(Keywords.AND))
 	  {
 		  nextToken();
 		  
@@ -6136,7 +6187,7 @@ public class XPathParser
 	  else if (m_token != null) {
 		  AndExpr();
 
-		  if ((m_token != null) && tokenIs("or"))
+		  if ((m_token != null) && tokenIs(Keywords.OR))
 		  {
 			  nextToken();
 			  
@@ -6171,7 +6222,7 @@ public class XPathParser
 		  EqualityExpr(-1);
 	  }
 
-	  if ((m_token != null) && tokenIs("and"))
+	  if ((m_token != null) && tokenIs(Keywords.AND))
 	  {
 		  nextToken();
 		  
@@ -6387,7 +6438,7 @@ public class XPathParser
          	 
          	 insertOp(opPos, 2, OpCodes.OP_EQUALS);
          	 
-         	 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+         	 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 
          	 str1 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str1);
 
@@ -6396,7 +6447,7 @@ public class XPathParser
 
      		 m_xpathIdentityExprList.add(xpathIdentityExpr1);
      		 
-     		 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+     		 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 
          	 str2 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str2);
 
@@ -6735,7 +6786,7 @@ public class XPathParser
         	 
         	 insertOp(opPos, 2, OpCodes.OP_EQUALS);
         	 
-        	 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+        	 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 
         	 str1 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str1);
 
@@ -6744,7 +6795,7 @@ public class XPathParser
 
     		 m_xpathIdentityExprList.add(xpathIdentityExpr1);
     		 
-    		 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+    		 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 
         	 str2 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str2);
 
@@ -6801,16 +6852,16 @@ public class XPathParser
         	  addPos += 2;
          }
       }
-      else if (tokenIs("||"))
+      else if (tokenIs(Keywords.STR_CONCAT))
       {
           // XPath parse for string concatenation operator "||"    	                      
     	  
     	  ObjectVector tokenQueue = m_ops.getTokenQueue();
           
           if (m_queueMark == 2) {        	 
-        	 consumeExpected("||");
+        	 consumeExpected(Keywords.STR_CONCAT);
         	 
-        	 if (lookahead(Keywords.TO, 1) && lookahead("||", 3)) {
+        	 if (lookahead(Keywords.TO, 1) && lookahead(Keywords.STR_CONCAT, 3)) {
         		 Lexer.resetXPathOpMap(m_expression, m_ops);
         		 
         		 insertOp(addPos, 2, OpCodes.XPath3OpCodes.OP_STR_CONCAT);
@@ -6818,7 +6869,7 @@ public class XPathParser
         		 Object obj1 = tokenQueue.elementAt(0);        		 
         		 String str2 = getStrValueFromTokenObj(obj1);
         		 
-        		 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+        		 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 
         		 str2 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str2);
 
@@ -6838,7 +6889,7 @@ public class XPathParser
         		 nextToken();
         		 str1 = str1.trim();
 
-        		 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+        		 appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 
         		 str1 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str1); 
 
@@ -6851,7 +6902,7 @@ public class XPathParser
                                                               m_ops.getOp(addPos + op1 + 1) + op1);
                  addPos += 2;
                  
-                 consumeExpected("||");
+                 consumeExpected(Keywords.STR_CONCAT);
         		 
         		 insertOp(addPos, 2, OpCodes.XPath3OpCodes.OP_STR_CONCAT);
         		 
@@ -6874,7 +6925,7 @@ public class XPathParser
         	 }
           }
           else {
-        	  consumeExpected("||");
+        	  consumeExpected(Keywords.STR_CONCAT);
         	  
         	  insertOp(addPos, 2, OpCodes.XPath3OpCodes.OP_STR_CONCAT);
         	  
@@ -7165,7 +7216,7 @@ public class XPathParser
         	  
         	  str2 = (strBuff.toString()).trim();
         	  
-        	  appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+        	  appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 
           	  str1 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str1); 
 
@@ -7174,7 +7225,7 @@ public class XPathParser
 				 
 			  m_xpathIdentityExprList.add(xpathIdentityExpr1);
 			  
-			  appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+			  appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 
           	  str2 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str2); 
 
@@ -7559,7 +7610,7 @@ public class XPathParser
             }
             
             if (isXpathExprOk) {
-            	appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+            	appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 
             	str1 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str1); 
 
@@ -7616,7 +7667,7 @@ public class XPathParser
     		}
 
     		if (isXpathExprOk) {
-    			appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+    			appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 
     			str1 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str1); 
 
@@ -7847,7 +7898,7 @@ public class XPathParser
     	
     	PathExpr();
 
-    	if ((tokenIs('|') && !tokenIs("||")) || tokenIs(Keywords.UNION)) {    		
+    	if ((tokenIs('|') && !tokenIs(Keywords.STR_CONCAT)) || tokenIs(Keywords.UNION)) {    		
     		if (lookahead('(', 1) && lookahead(')', 2)) {
     		   /**
     		    * An XPath expression is like, .... | (), therefore
@@ -8721,14 +8772,14 @@ public class XPathParser
         		    
         		    insertOp(opPos, 2, OpCodes.XPath3OpCodes.OP_SIMPLE_MAP);
         		    
-        		    appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR); 
+        		    appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR); 
 
  				    XPath3IdentityExpr xpathIdentityExpr = new XPath3IdentityExpr();        					         					         					 
  				    xpathIdentityExpr.setXpathExprStr(str1);
 
  				    m_xpathIdentityExprList.add(xpathIdentityExpr);
  				    
- 				    appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR); 
+ 				    appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR); 
 
 				    XPath3IdentityExpr xpathIdentityExpr2 = new XPath3IdentityExpr();        					         					         					 
 				    xpathIdentityExpr2.setXpathExprStr(str2);
@@ -9086,12 +9137,12 @@ public class XPathParser
     		str2 = (strBuff2.toString()).trim(); 
 
     		if (tokenIs(')') && StringUtil.isStrHasBalancedParentheses(str2, '(', ')') && 
-    				                                                                  !(lookahead("or", 1) || lookahead("and", 1)
-    				                                                                		               || lookahead("union", 1)
+    				                                                                  !(lookahead(Keywords.OR, 1) || lookahead(Keywords.AND, 1)
+    				                                                                		               || lookahead(Keywords.UNION, 1)
     				                                                                		               || lookahead('|', 1)
-    				                                                                		               || lookahead("||", 1)
-    				                                                                		               || lookahead("intersect", 1)
-    				                                                                		               || lookahead("except", 1))) {    			
+    				                                                                		               || lookahead(Keywords.STR_CONCAT, 1)
+    				                                                                		               || lookahead(Keywords.INTERSECT, 1)
+    				                                                                		               || lookahead(Keywords.EXCEPT, 1))) {    			
     			consumeExpected(')');
     			
     			boolean isXPathPredicateSuffix = false;
@@ -9166,7 +9217,7 @@ public class XPathParser
     			   }
     			   
     			   if (isXPathPredicateSuffix) {    				     				  
-    				   appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+    				   appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 
     				   str2 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str2);  
 
@@ -9379,7 +9430,7 @@ public class XPathParser
     				insertOp(opPos, 2, OpCodes.XPath3OpCodes.OP_NC_FOLLOWS);
     			}
 
-    			appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+    			appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 
     			str3 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str3); 
 
@@ -9453,7 +9504,7 @@ public class XPathParser
     		return;
     	}
     	else if (isFnArgResolved && (xpathOpStr == null) && (str3 == null) && (str4 == null)) {    		
-    		appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+    		appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 
     		str2 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str2); 
 
@@ -10313,7 +10364,7 @@ public class XPathParser
           return;
        }
        else if (isXPathExprOk2) {    	  
-    	  appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+    	  appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 
     	  str1 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str1); 
 
@@ -14176,9 +14227,9 @@ public class XPathParser
  	  boolean result = false;	  
  	  
  	  if (tokenStr != null) {
- 		  if (((tokenStr.equals("|") && !tokenStr.equals("||")) || tokenStr.equals(Keywords.UNION))
- 				  										|| tokenStr.equals(Keywords.INTERSECT)
- 				  										|| tokenStr.equals(Keywords.EXCEPT)) {
+ 		  if (((tokenStr.equals("|") && !tokenStr.equals(Keywords.STR_CONCAT)) || tokenStr.equals(Keywords.UNION))
+ 				  										                       || tokenStr.equals(Keywords.INTERSECT)
+ 				  										                       || tokenStr.equals(Keywords.EXCEPT)) {
  			  result = true; 
  		  }
  	  }
@@ -16391,7 +16442,7 @@ public class XPathParser
 
     	  str1 = (strBuff.toString()).trim();
 
-    	  appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+    	  appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 
     	  str1 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str1); 
 
@@ -16490,7 +16541,7 @@ public class XPathParser
     	  }
 
     	  if (isXPathExprOk) {
-    		  appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR);
+    		  appendOp(2, OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR);
 
     		  str1 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str1);  
 

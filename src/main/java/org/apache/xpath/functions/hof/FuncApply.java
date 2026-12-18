@@ -28,6 +28,7 @@ import org.apache.xalan.res.XSLMessages;
 import org.apache.xalan.templates.ElemFunction;
 import org.apache.xalan.templates.XMLNSDecl;
 import org.apache.xalan.transformer.TransformerImpl;
+import org.apache.xalan.xslt.util.FunctionUtil;
 import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xml.utils.QName;
 import org.apache.xpath.Expression;
@@ -46,12 +47,12 @@ import org.apache.xpath.functions.Function3Args;
 import org.apache.xpath.functions.FunctionOneArg;
 import org.apache.xpath.functions.WrongNumberArgsException;
 import org.apache.xpath.functions.XPathDynamicFunctionCall;
-import org.apache.xpath.objects.XPathInlineFunctionParameter;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XMLNodeCursorImpl;
 import org.apache.xpath.objects.XObject;
 import org.apache.xpath.objects.XPathArray;
 import org.apache.xpath.objects.XPathInlineFunction;
+import org.apache.xpath.objects.XPathInlineFunctionParameter;
 import org.apache.xpath.operations.InstanceOf;
 import org.apache.xpath.patterns.NodeTest;
 import org.apache.xpath.res.XPATHErrorResources;
@@ -241,7 +242,7 @@ public class FuncApply extends Function2Args {
 		   else if ((arg0Obj instanceof XMLNodeCursorImpl) && (m_arg0 instanceof NodeTest)) {
 			   transformerImpl = getTransformerImplFromXPathExpression(m_arg0);
 
-			   elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression((NodeTest)m_arg0, srcLocator);
+			   elemFunction = FunctionUtil.getElemFunctionFromNodeTestExpression((NodeTest)m_arg0, srcLocator);
 
 			   result = getFnApplyResult(elemFunction, m_arg1, xctxt, transformerImpl);
 		   }
@@ -262,7 +263,7 @@ public class FuncApply extends Function2Args {
 	   else if (m_arg0 instanceof NodeTest) {
 		   transformerImpl = getTransformerImplFromXPathExpression(m_arg0);
 
-		   elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression((NodeTest)m_arg0, srcLocator);
+		   elemFunction = FunctionUtil.getElemFunctionFromNodeTestExpression((NodeTest)m_arg0, srcLocator);
 
 		   result = getFnApplyResult(elemFunction, m_arg1, xctxt, transformerImpl);
 	   }

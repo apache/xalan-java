@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-09T16:30:27Z" fail="5" name="op-concat" pass="87" run="92" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-18T11:22:36Z" fail="2" name="op-concat" pass="90" run="92" statusUnknown="0">
    <testResult status="pass" testName="op-concatint2args-1"/>
    <testResult status="pass" testName="op-concatint2args-2"/>
    <testResult status="pass" testName="op-concatint2args-3"/>
@@ -81,13 +81,13 @@
    <testResult status="pass" testName="op-concat-15"/>
    <testResult status="pass" testName="op-concat-16"/>
    <testResult status="pass" testName="op-concat-17"/>
-   <testResult status="fail" testName="op-concat-18"/>
+   <testResult status="pass" testName="op-concat-18"/>
    <testResult status="pass" testName="op-concat-19"/>
    <testResult status="pass" testName="op-concat-20"/>
    <testResult status="pass" testName="K-ConcatOp-3"/>
    <testResult status="pass" testName="K-ConcatOp-4"/>
-   <testResult status="fail" testName="K-ConcatOp-5"/>
-   <testResult status="fail" testName="K-ConcatOp-6"/>
+   <testResult status="pass" testName="K-ConcatOp-5"/>
+   <testResult status="pass" testName="K-ConcatOp-6"/>
    <testResult status="fail" testName="K-ConcatOp-7"/>
    <testResult status="pass" testName="K-ConcatOp-8"/>
    <testResult status="pass" testName="K-ConcatOp-9"/>

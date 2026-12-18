@@ -28,6 +28,7 @@ import org.apache.xalan.res.XSLMessages;
 import org.apache.xalan.templates.ElemFunction;
 import org.apache.xalan.templates.XMLNSDecl;
 import org.apache.xalan.transformer.TransformerImpl;
+import org.apache.xalan.xslt.util.FunctionUtil;
 import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xml.dtm.DTM;
 import org.apache.xml.dtm.DTMCursorIterator;
@@ -125,7 +126,7 @@ public class FuncFilter extends Function2Args {
 	   else if (m_arg1 instanceof NodeTest) {
 		   TransformerImpl transformerImpl = getTransformerImplFromXPathExpression(m_arg1);
 
-		   ElemFunction elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression((NodeTest)m_arg1, srcLocator);
+		   ElemFunction elemFunction = FunctionUtil.getElemFunctionFromNodeTestExpression((NodeTest)m_arg1, srcLocator);
 
 		   if (xObjectArg != null && !(xObjectArg instanceof ResultSequence)) {
 			   xObjectArg = getXdmSequenceFromXdmItem(xObjectArg, xctxt); 

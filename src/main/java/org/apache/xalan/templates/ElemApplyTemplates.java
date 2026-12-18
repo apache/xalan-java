@@ -33,6 +33,7 @@ import javax.xml.transform.TransformerException;
 
 import org.apache.xalan.transformer.StackGuard;
 import org.apache.xalan.transformer.TransformerImpl;
+import org.apache.xalan.xslt.util.FunctionUtil;
 import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xerces.xs.XSTypeDefinition;
 import org.apache.xml.dtm.DTM;
@@ -49,7 +50,6 @@ import org.apache.xpath.axes.SelfIteratorNoPredicate;
 import org.apache.xpath.composite.XPathSequenceConstructor;
 import org.apache.xpath.composite.XPathSequenceType;
 import org.apache.xpath.composite.XPathSequenceTypeSupport;
-import org.apache.xpath.objects.XPath3FunctionItem;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XBoolean;
 import org.apache.xpath.objects.XBooleanStatic;
@@ -57,6 +57,7 @@ import org.apache.xpath.objects.XMLNodeCursorImpl;
 import org.apache.xpath.objects.XNodeSetForDOM;
 import org.apache.xpath.objects.XNumber;
 import org.apache.xpath.objects.XObject;
+import org.apache.xpath.objects.XPath3FunctionItem;
 import org.apache.xpath.objects.XPathInlineFunction;
 import org.apache.xpath.objects.XRTreeFrag;
 import org.apache.xpath.objects.XString;
@@ -1463,10 +1464,11 @@ public class ElemApplyTemplates extends ElemCallTemplate
 			  }                    	  
 			  else if (seqExpectedTypeData.getSequenceTypeFunctionTest() != null) {                    		  
 				  DTMCursorIterator dtmIter = nodeSet.getContainedIter();                    		  
+				  
 				  if (dtmIter instanceof NodeTest) {
 					  try {
-						  ElemFunction elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression((NodeTest)dtmIter, 
-								   																											srcLocator);
+						  ElemFunction elemFunction = FunctionUtil.getElemFunctionFromNodeTestExpression((NodeTest)dtmIter, srcLocator);
+						  
 						  if (elemFunction != null) {
 							  // REVISIT : To check for elemFunction object's conformance with details in 
 							  // the object seqExpectedTypeData.getSequenceTypeFunctionTest()  

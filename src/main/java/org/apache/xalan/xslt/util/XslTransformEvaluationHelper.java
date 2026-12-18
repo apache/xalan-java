@@ -410,8 +410,8 @@ public class XslTransformEvaluationHelper {
      * XPath context object, find the sum of values of xdm items represented 
      * by the provided compiled XPath expression object. 
      */
-    public static XNumber getSumOfValues(Expression expr, XPathContext xctxt) throws 
-                                                                  javax.xml.transform.TransformerException {        
+    public static XNumber getExprSum(Expression expr, XPathContext xctxt) throws 
+                                                                                javax.xml.transform.TransformerException {        
         double sum = 0.0;    
         
         if (expr instanceof Variable) {
@@ -777,81 +777,6 @@ public class XslTransformEvaluationHelper {
     	}
 
     	return result;
-    }
-    
-    /**
-     * Method definition, to get xsl:function's compiled ElemFunction object, 
-     * given a NodeTest expression.  
-     * 
-     * @param nodeTest							   A NodeTest object instance constructed from XPath 
-     *                                             named function reference like fn0:abc#1.
-     * @param srcLocator						   SourceLocator object in XPath context
-     * @return									   An ElemFunction object if available, otherwise null
-     * 
-     * @throws javax.xml.transform.TransformerException
-     */
-    public static ElemFunction getElemFunctionFromNodeTestExpression(NodeTest nodeTest, SourceLocator srcLocator) 
-    																							               throws javax.xml.transform.TransformerException {
-
-    	ElemFunction result = null;
-
-    	String funcNameRef = nodeTest.getLocalName();
-    	String funcNamespace = nodeTest.getNamespace();
-    	
-    	String funcExpandedNameStr = null;
-		
-		if (funcNamespace != null) {
-		   funcExpandedNameStr = "Q{" + funcNamespace + "}" + funcNameRef;  
-		}
-		else {
-		   funcExpandedNameStr = funcNameRef; 
-		}
-
-    	ExpressionNode expressionNode = nodeTest.getExpressionOwner();
-    	ExpressionNode stylesheetRootNode = null;
-    	
-    	while (expressionNode != null) {
-    		stylesheetRootNode = expressionNode;
-    		expressionNode = expressionNode.exprGetParent();                     
-    	}
-
-    	StylesheetRoot stylesheetRoot = (StylesheetRoot)stylesheetRootNode;  	    	  
-
-    	if (stylesheetRoot != null) {
-    		TemplateList templateList = stylesheetRoot.getTemplateListComposed();  		  
-    		XSL3FunctionService xslFunctionService = XSLFunctionBuilder.getXSLFunctionService();  		  
-    		
-    		if (xslFunctionService.isFuncArityWellFormed(funcNameRef)) {        	   
-    			int hashCharIdx = funcNameRef.indexOf('#');
-    			String funcNameRef2 = funcNameRef.substring(0, hashCharIdx);
-    			int funcArity = Integer.valueOf(funcNameRef.substring(hashCharIdx + 1));        		   
-    			
-    			ElemTemplate elemTemplate = templateList.getXslFunction(new QName(funcNamespace, funcNameRef2), funcArity);        		   
-    			
-    			if (elemTemplate != null) {
-    				result = (ElemFunction)elemTemplate;
-    				
-    				int xslFuncDefnParamCount = result.getArity();                      
-    				String str = funcNameRef.substring(hashCharIdx + 1);
-    				int funcRefParamCount = (Integer.valueOf(str)).intValue();
-    				
-    				if (funcRefParamCount != xslFuncDefnParamCount) {    					    					
-    					throw new TransformerException("XPST0017 : An XPath 3.1 named function reference " + funcExpandedNameStr + " cannot resolve to a function "
-    																													                                          + "definition.", srcLocator); 
-    				}
-    			}
-    			else {
-    				throw new TransformerException("XPST0017 : An XPath 3.1 named function reference " + funcExpandedNameStr + " cannot resolve to a function "
-			                                                                                                                                                  + "definition.", srcLocator);
-    			}
-    		}
-    		else {
-    			throw new TransformerException("XPST0017 : An XPath 3.1 named function reference " + funcExpandedNameStr + " cannot resolve to a function "
-    																															                          + "definition.", srcLocator);
-    		}
-    	}
-
-    	return result;  	  
     }
     
     /**

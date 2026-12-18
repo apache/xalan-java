@@ -17,15 +17,26 @@
  */
 package org.apache.xpath.operations;
 
+import java.util.Arrays;
+import java.util.List;
+
 import javax.xml.transform.SourceLocator;
 import javax.xml.transform.TransformerException;
 
+import org.apache.xalan.templates.ElemFunction;
+import org.apache.xalan.xslt.util.FunctionUtil;
 import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xpath.XPathContext;
+import org.apache.xpath.XPathStaticContext;
 import org.apache.xpath.axes.SelfIteratorNoPredicate;
+import org.apache.xpath.compiler.FunctionTable;
+import org.apache.xpath.compiler.Keywords;
+import org.apache.xpath.functions.Function;
+import org.apache.xpath.functions.string.FuncConcat;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XObject;
 import org.apache.xpath.objects.XString;
+import org.apache.xpath.patterns.NodeTest;
 
 /**
  * Class definition, to implement an XPath 3.1 operator "||".
@@ -60,7 +71,25 @@ public class StrConcat extends XPathOperator
 
     	XObject xpath3CtxtItem = xctxt.getXPath3ContextItem();
     	
-    	XObject xObj0 = null;    	
+    	XObject xObj0 = null;
+    	
+    	if (m_left instanceof NodeTest) {    	   
+    	   try {
+    		   boolean isStrConcatArgFuncItem = isNodeTestExprXdmFuncItem((NodeTest)m_left, xctxt);
+
+    		   if (isStrConcatArgFuncItem) {
+    			   throw new TransformerException("FOTY0013 : An XPath 3.1 string concatenation operator '||', cannot have "
+    					                                                                                      + "function item as argument.", srcLocator);
+    		   }
+    	   }
+    	   catch (TransformerException ex) {
+    		   java.lang.String errMesg = ex.getMessage();
+   			
+   			   if (errMesg.contains("FOTY0013")) {
+   			      throw ex;
+   			   } 
+    	   }
+     	}
     	
     	if ((m_left instanceof SelfIteratorNoPredicate) && (xpath3CtxtItem != null)) {
     	   xObj0 = xpath3CtxtItem; 
@@ -78,8 +107,26 @@ public class StrConcat extends XPathOperator
     		  		                                                                                    + "than 1. Required cardinality is 0, or 1.", srcLocator);   
     	   }
     	}
-
+    	
     	XObject xObj1 = null;
+    	
+    	if (m_right instanceof NodeTest) {    	   
+    		try {
+    			boolean isStrConcatArgFuncItem = isNodeTestExprXdmFuncItem((NodeTest)m_right, xctxt);
+
+    			if (isStrConcatArgFuncItem) {
+    				throw new TransformerException("FOTY0013 : An XPath 3.1 string concatenation operator '||', cannot have "
+    						                                                                                   + "function item as argument.", srcLocator);
+    			}
+    		}
+    		catch (TransformerException ex) {
+    			java.lang.String errMesg = ex.getMessage();
+    			
+    			if (errMesg.contains("FOTY0013")) {
+    			   throw ex;
+    			}
+    		}
+    	}    	    	
     	
     	if ((m_right instanceof SelfIteratorNoPredicate) && (xpath3CtxtItem != null)) {
     	   xObj1 = xpath3CtxtItem; 
@@ -121,6 +168,81 @@ public class StrConcat extends XPathOperator
     	XObject result = null;
     	
     	result = new XString(XslTransformEvaluationHelper.getStrVal(left) + XslTransformEvaluationHelper.getStrVal(right));
+    	
+    	return result;
+    }
+    
+    /**
+     * Method definition, to check whether the supplied node test
+     * expression is an xdm function item.
+     * 
+     * @param nodeTest                      The supplied node test expression
+     * @param xctxt                         An XPath context object
+     * @return                              Boolean value true, or false
+     * @throws TransformerException
+     */
+    private boolean isNodeTestExprXdmFuncItem(NodeTest nodeTest, XPathContext xctxt) throws TransformerException {
+    	
+    	boolean result = false;
+    	
+    	SourceLocator srcLocator = xctxt.getSAXLocator();
+
+    	java.lang.String fNamespace = nodeTest.getNamespace();
+    	java.lang.String localName = nodeTest.getLocalName();    	    	
+
+    	if ((fNamespace == null) || (XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI).equals(fNamespace) || (XPathStaticContext.XPATH_BUILT_IN_MAP_FUNCS_NS_URI).equals(fNamespace)
+    			                                                                                        || (XPathStaticContext.XPATH_BUILT_IN_ARRAY_FUNCS_NS_URI).equals(fNamespace)
+    			                                                                                        || (XPathStaticContext.XPATH_BUILT_IN_MATH_FUNCS_NS_URI).equals(fNamespace)) {
+    		if ((localName.indexOf('#') != -1) && (localName.indexOf('#') == localName.lastIndexOf('#'))) {
+    			int idx = localName.indexOf('#');
+
+    			java.lang.String str1 = localName.substring(idx + 1);
+    			int arity = Integer.valueOf(str1);
+
+    			localName = localName.substring(0, idx);    			  
+
+    			FunctionTable funcTable = xctxt.getFunctionTable();
+
+    			Object funcId = null;
+
+    			if ((fNamespace == null) || ((XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI).equals(fNamespace))) { 
+    				funcId = funcTable.getFunctionIdForXSLBuiltinFunc(localName);
+    			}
+    			else if ((XPathStaticContext.XPATH_BUILT_IN_MATH_FUNCS_NS_URI).equals(fNamespace)) {    	       	   
+    				funcId = funcTable.getFunctionIdForXPathBuiltinMathFunc(localName);
+    			}
+    			else if ((XPathStaticContext.XPATH_BUILT_IN_MAP_FUNCS_NS_URI).equals(fNamespace)) {    	       	   
+    				funcId = funcTable.getFunctionIdForXPathBuiltinMapFunc(localName);
+    			}
+    			else if ((XPathStaticContext.XPATH_BUILT_IN_ARRAY_FUNCS_NS_URI).equals(fNamespace)) {     	   
+    				funcId = funcTable.getFunctionIdForXPathBuiltinArrayFunc(localName);
+    			}
+
+    			if (funcId != null) {
+    				Function function = funcTable.getFunction(Integer.valueOf(funcId.toString()));
+
+    				if ((Keywords.FUNC_CONCAT_STRING).equals(localName) && (function instanceof FuncConcat)) {
+    					if ((arity >= function.getMinArity()) && (arity <= function.getMaxArity())) {
+    						result = true;
+    					}
+    				}
+    				else {
+    					List<Short> funcDefinedArity = Arrays.asList(function.getArity());
+
+    					if (funcDefinedArity.contains((short)arity)) {
+    						result = true;
+    					}
+    				}
+    			}
+    		}
+    	}
+    	else if (fNamespace != null) {
+    		ElemFunction elemFunction = FunctionUtil.getElemFunctionFromNodeTestExpression(nodeTest, srcLocator);
+    		
+    		if (elemFunction != null) {
+    		   result = true;
+    		}
+    	}
     	
     	return result;
     }

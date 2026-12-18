@@ -27,8 +27,8 @@ import javax.xml.transform.TransformerException;
 import org.apache.xalan.res.XSLMessages;
 import org.apache.xalan.templates.ElemFunction;
 import org.apache.xalan.transformer.TransformerImpl;
+import org.apache.xalan.xslt.util.FunctionUtil;
 import org.apache.xalan.xslt.util.XslTransformData;
-import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xml.dtm.DTM;
 import org.apache.xml.dtm.DTMCursorIterator;
 import org.apache.xml.utils.QName;
@@ -140,8 +140,7 @@ public class FuncForEach extends Function2Args {
 	   else if (m_arg1 instanceof NodeTest) {
 		   TransformerImpl transformerImpl = getTransformerImplFromXPathExpression(m_arg1);
 
-		   ElemFunction elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression(
-				                                                                                        (NodeTest)m_arg1, srcLocator);
+		   ElemFunction elemFunction = FunctionUtil.getElemFunctionFromNodeTestExpression((NodeTest)m_arg1, srcLocator);
 
 		   if (xObj0 != null && !(xObj0 instanceof ResultSequence)) {
 			   xObj0 = getXdmSequenceFromXdmItem(xObj0, xctxt); 
@@ -181,8 +180,7 @@ public class FuncForEach extends Function2Args {
 			   DTMCursorIterator dtmIter = xmlNodeCursorImpl.getContainedIter();
 			   TransformerImpl transformerImpl = getTransformerImplFromXPathExpression((NodeTest)dtmIter);
 
-			   ElemFunction elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression(
-					   																						(NodeTest)dtmIter, srcLocator);
+			   ElemFunction elemFunction = FunctionUtil.getElemFunctionFromNodeTestExpression((NodeTest)dtmIter, srcLocator);
 
 			   if (xObj0 != null && !(xObj0 instanceof ResultSequence)) {
 				   xObj0 = getXdmSequenceFromXdmItem(xObj0, xctxt); 

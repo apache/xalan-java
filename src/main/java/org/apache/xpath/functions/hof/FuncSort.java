@@ -31,6 +31,7 @@ import org.apache.xalan.res.XSLMessages;
 import org.apache.xalan.templates.ElemFunction;
 import org.apache.xalan.templates.XMLNSDecl;
 import org.apache.xalan.transformer.TransformerImpl;
+import org.apache.xalan.xslt.util.FunctionUtil;
 import org.apache.xalan.xslt.util.XslTransformData;
 import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xml.dtm.DTM;
@@ -262,8 +263,7 @@ public class FuncSort extends FunctionMultiArgs
                 			 DTMCursorIterator dtmIter = xmlNodeCursorImpl.getContainedIter();
                 			 
             			     transformerImpl = getTransformerImplFromXPathExpression((NodeTest)dtmIter);
-            			     elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression(
-            			    		                                                                    (NodeTest)dtmIter, srcLocator);
+            			     elemFunction = FunctionUtil.getElemFunctionFromNodeTestExpression((NodeTest)dtmIter, srcLocator);
             			  }                      	  
                       	  
                       	  ResultSequence argSeq = new ResultSequence(); 
@@ -370,8 +370,7 @@ public class FuncSort extends FunctionMultiArgs
             	   else if (m_arg2 instanceof NodeTest) {
             		   transformerImpl = getTransformerImplFromXPathExpression(m_arg2);
                        
-                   	   elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression(
-                   			                                                                      (NodeTest)m_arg2, srcLocator);
+                   	   elemFunction = FunctionUtil.getElemFunctionFromNodeTestExpression((NodeTest)m_arg2, srcLocator);
                    	   
                    	   ResultSequence argSeq = new ResultSequence(); 
                    	   argSeq.add(xNodeSetItem);
@@ -548,8 +547,7 @@ public class FuncSort extends FunctionMultiArgs
             	 else if (m_arg2 instanceof NodeTest) {
             		 transformerImpl = getTransformerImplFromXPathExpression(m_arg2);
 
-            		 elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression(
-            				                                                                    (NodeTest)m_arg2, srcLocator);
+            		 elemFunction = FunctionUtil.getElemFunctionFromNodeTestExpression((NodeTest)m_arg2, srcLocator);
 
             		 ResultSequence argSeq = new ResultSequence(); 
             		 argSeq.add(inputSeqItem);

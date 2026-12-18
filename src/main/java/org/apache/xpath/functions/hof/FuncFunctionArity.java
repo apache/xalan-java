@@ -27,7 +27,7 @@ import javax.xml.transform.TransformerException;
 
 import org.apache.xalan.templates.ElemFunction;
 import org.apache.xalan.templates.ElemVariable;
-import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
+import org.apache.xalan.xslt.util.FunctionUtil;
 import org.apache.xml.utils.QName;
 import org.apache.xpath.Expression;
 import org.apache.xpath.XPathContext;
@@ -163,8 +163,7 @@ public class FuncFunctionArity extends FunctionDef1Arg
 			   result = getFunctionArityXPathNamedFuncReference(xpathNamedFunctionReference, xctxt);
 		   }
 		   else if ((selectExpr != null) && (selectExpr instanceof NodeTest)) {			   
-			   ElemFunction elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression((NodeTest)selectExpr, 
-					                                                                                                              srcLocator);
+			   ElemFunction elemFunction = FunctionUtil.getElemFunctionFromNodeTestExpression((NodeTest)selectExpr, srcLocator);
 			   if (elemFunction != null) {
 				   short funcArity = elemFunction.getArity();
 				   
@@ -212,8 +211,8 @@ public class FuncFunctionArity extends FunctionDef1Arg
 		}
 		
 		if (m_arg0 instanceof NodeTest) {		
-			ElemFunction elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression((NodeTest)m_arg0, 
-					                                                                                                       srcLocator);			
+			ElemFunction elemFunction = FunctionUtil.getElemFunctionFromNodeTestExpression((NodeTest)m_arg0, srcLocator);			
+			
 			if (elemFunction != null) {
 			   short funcArity = elemFunction.getArity();
 			   

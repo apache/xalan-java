@@ -38,6 +38,7 @@ import org.apache.xalan.templates.OutputProperties;
 import org.apache.xalan.templates.StylesheetRoot;
 import org.apache.xalan.templates.XMLNSDecl;
 import org.apache.xalan.transformer.TransformerImpl;
+import org.apache.xalan.xslt.util.FunctionUtil;
 import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xml.dtm.DTM;
 import org.apache.xml.serializer.Method;
@@ -47,7 +48,6 @@ import org.apache.xpath.Expression;
 import org.apache.xpath.XPathContext;
 import org.apache.xpath.XPathStaticContext;
 import org.apache.xpath.composite.XPathNamedFunctionReference;
-import org.apache.xpath.objects.XPathInlineFunctionParameter;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XBoolean;
 import org.apache.xpath.objects.XBooleanStatic;
@@ -56,6 +56,7 @@ import org.apache.xpath.objects.XNumber;
 import org.apache.xpath.objects.XObject;
 import org.apache.xpath.objects.XPathArray;
 import org.apache.xpath.objects.XPathInlineFunction;
+import org.apache.xpath.objects.XPathInlineFunctionParameter;
 import org.apache.xpath.objects.XPathMap;
 import org.apache.xpath.objects.XString;
 import org.apache.xpath.patterns.NodeTest;
@@ -919,8 +920,9 @@ public class FuncSerialize extends FunctionMultiArgs {
 			}
 			
 			if ((size1 == 0) && (arg0Expr instanceof NodeTest)) {
-				ElemFunction elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression((NodeTest)arg0Expr, srcLocator);
-                if (elemFunction != null) {				
+				ElemFunction elemFunction = FunctionUtil.getElemFunctionFromNodeTestExpression((NodeTest)arg0Expr, srcLocator);
+                
+				if (elemFunction != null) {				
                 	QName fQName = elemFunction.getName();
                 	String localPart = fQName.getLocalPart();
                 	String nsUri = fQName.getNamespace();
@@ -936,10 +938,13 @@ public class FuncSerialize extends FunctionMultiArgs {
 			}
 			
 			int size2 = rSeqResult.size();
+			
 			if (size2 > 1) {
 				ResultSequence rSeq2 = new ResultSequence();
+				
 				for (int idx = 0; idx < size2; idx++) {
 					XSString xObj = (XSString)(rSeqResult.item(idx)); 
+					
 					if (idx < (size2 - 1)) {
 					   rSeq2.add(xObj);
 					   rSeq2.add(new XSString(itemSeparatorStr));

@@ -26,6 +26,7 @@ import javax.xml.transform.TransformerException;
 
 import org.apache.xalan.serialize.SerializerUtils;
 import org.apache.xalan.transformer.TransformerImpl;
+import org.apache.xalan.xslt.util.FunctionUtil;
 import org.apache.xalan.xslt.util.XslTransformData;
 import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xml.dtm.DTM;
@@ -644,7 +645,7 @@ public class ElemSequence extends ElemTemplateElement
 				  DTMCursorIterator iter = xmlNodeCursorImpl.iterRaw();
 				  if (iter.nextNode() == DTM.NULL) {					  
 					  if (!"".equals(nodeTest.getLocalName())) {
-						  ElemFunction elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression(nodeTest, srcLocator);
+						  ElemFunction elemFunction = FunctionUtil.getElemFunctionFromNodeTestExpression(nodeTest, srcLocator);
 						  if (elemFunction != null) {
 							  // Evaluation of xsl:sequence instruction resulted in a single 
 							  // xsl:function xdm function item. 
@@ -687,8 +688,7 @@ public class ElemSequence extends ElemTemplateElement
 						  XPath xpathObj = new XPath(xpathStr, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
 						  Expression xpathExpr = xpathObj.getExpression();
 						  if (xpathExpr instanceof NodeTest) {
-							  ElemFunction elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression(
-									                                                                                    (NodeTest)xpathExpr, srcLocator);
+							  ElemFunction elemFunction = FunctionUtil.getElemFunctionFromNodeTestExpression((NodeTest)xpathExpr, srcLocator);
 							  if (elemFunction != null) {
 								  XPathNamedFunctionReference xpathNamedFunctionReference = new XPathNamedFunctionReference();
 								  xpathNamedFunctionReference.setXslStylesheetFunction(elemFunction, getStylesheetRoot());

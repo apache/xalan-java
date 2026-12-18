@@ -809,7 +809,7 @@ public class OpCodes
 	  
 	  public static final int OP_LITERAL_WITH_PREDICATE = 143;
 	  
-	  public static final int OP_XPATH_IDENTITY_EXPR = 144;
+	  public static final int OP_XPATH3_IDENTITY_EXPR = 144;
 	  
 	  public static final int OP_XPATH3_STEP_EXPR1 = 145;
 	  

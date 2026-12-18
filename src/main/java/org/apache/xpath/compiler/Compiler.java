@@ -362,7 +362,7 @@ public class Compiler extends XPathOpMap
     case OpCodes.XPath3OpCodes.OP_LITERAL_WITH_PREDICATE:
       expr = XPathParser.m_xpathLiteralWithPredicate;
       break;
-    case OpCodes.XPath3OpCodes.OP_XPATH_IDENTITY_EXPR:
+    case OpCodes.XPath3OpCodes.OP_XPATH3_IDENTITY_EXPR:
     	XPath3IdentityExpr xpathIdentityExpr = (XPathParser.m_xpathIdentityExprList).get(0);
     	(XPathParser.m_xpathIdentityExprList).remove(0);
         

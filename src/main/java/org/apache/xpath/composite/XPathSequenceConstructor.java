@@ -177,9 +177,9 @@ public class XPathSequenceConstructor extends Expression {
         		   String[] str2 = str1.split("=>");
 
         		   if ((str2.length == 2) && StringUtil.isStrHasBalancedParentheses(str2[0], '(', ')') 
-        				   && StringUtil.isStrHasBalancedParentheses(str2[1], '(', ')')) {
+        				                  && StringUtil.isStrHasBalancedParentheses(str2[1], '(', ')')) {
         			   xpathExprStr = str1; 
-        		   }
+        		   }        		  
         	   }
 
         	   String str1_a = xpathExprStr.replaceAll("\\s*", "");

@@ -26,6 +26,7 @@ import org.apache.xalan.templates.ElemFunction;
 import org.apache.xalan.templates.StylesheetRoot;
 import org.apache.xalan.templates.XMLNSDecl;
 import org.apache.xalan.transformer.TransformerImpl;
+import org.apache.xalan.xslt.util.FunctionUtil;
 import org.apache.xalan.xslt.util.XslTransformData;
 import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xml.dtm.DTMCursorIterator;
@@ -99,7 +100,7 @@ public class FuncForEachPair extends XPathHigherOrderBuiltinFunction {
         	   DTMCursorIterator dtmIter = xmlNodeCursorImpl.getContainedIter();
         	   transformerImpl = getTransformerImplFromXPathExpression((NodeTest)dtmIter);
 
-        	   elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression((NodeTest)dtmIter, srcLocator);
+        	   elemFunction = FunctionUtil.getElemFunctionFromNodeTestExpression((NodeTest)dtmIter, srcLocator);
            }
            else {
         	   throw new TransformerException("FORG0006 : An XPath 3.1 function 'for-each-pair' third argument is not a function.", srcLocator);  
@@ -114,7 +115,7 @@ public class FuncForEachPair extends XPathHigherOrderBuiltinFunction {
         else if (m_arg2 instanceof NodeTest) {
            transformerImpl = getTransformerImplFromXPathExpression(m_arg2);
             
-           elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression((NodeTest)m_arg2, srcLocator);           
+           elemFunction = FunctionUtil.getElemFunctionFromNodeTestExpression((NodeTest)m_arg2, srcLocator);           
         }
         else {
            throw new TransformerException("FORG0006 : An XPath 3.1 function 'for-each-pair' third argument is not a function.", srcLocator);

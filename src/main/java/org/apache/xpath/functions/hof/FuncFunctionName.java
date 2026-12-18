@@ -27,8 +27,8 @@ import javax.xml.transform.TransformerException;
 
 import org.apache.xalan.templates.ElemFunction;
 import org.apache.xalan.templates.ElemVariable;
-import org.apache.xalan.templates.StylesheetRoot;
 import org.apache.xalan.templates.XMLNSDecl;
+import org.apache.xalan.xslt.util.FunctionUtil;
 import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xml.utils.QName;
 import org.apache.xpath.Expression;
@@ -430,12 +430,15 @@ public class FuncFunctionName extends FunctionDef1Arg
 			expressionNode = expressionNode.exprGetParent();                     
 		}
 
-		StylesheetRoot stylesheetRoot = (StylesheetRoot)stylesheetRootNode; 
-		ElemFunction elemFunction = XslTransformEvaluationHelper.getElemFunctionFromNodeTestExpression(nodeTest, srcLocator);
+		ElemFunction elemFunction = FunctionUtil.getElemFunctionFromNodeTestExpression(nodeTest, srcLocator);
+		
 		String funcNameRef = nodeTest.getLocalName();
 		String namespace = nodeTest.getNamespace();
+		
 		int hashCharIdx = funcNameRef.indexOf('#');
+		
 		String localName = funcNameRef.substring(0, hashCharIdx);
+		
 		int arity = Integer.valueOf(funcNameRef.substring(hashCharIdx + 1));
 
 		if (elemFunction != null) {

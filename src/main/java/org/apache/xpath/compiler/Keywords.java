@@ -862,6 +862,8 @@ public class Keywords
    * such information.
    */
   
+  public static final String OR = "or", AND = "and";
+  
   public static final String MAP = "map", ARRAY = "array";
   
   public static final String LET = "let", SOME = "some", EVERY = "every", SATISFIES = "satisfies", FOR = "for", RETURN = "return";
@@ -896,7 +898,9 @@ public class Keywords
   
   public static final String EMPTY_SEQUENCE = "empty-sequence";
   
-  public static final String XPATH_ARROW_OP = "=>", XPATH_SIMPLE_MAP_OP = "!", Q_MARK = "?";    
+  public static final String XPATH_ARROW_OP = "=>", XPATH_SIMPLE_MAP_OP = "!", Q_MARK = "?";
+  
+  public static final String STR_CONCAT = "||";    
 
   
   static {	  
