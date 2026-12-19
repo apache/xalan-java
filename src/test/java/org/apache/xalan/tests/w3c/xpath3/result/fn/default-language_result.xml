@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-19T14:04:42Z" fail="2" name="fn-default-language" pass="3" run="5" statusUnknown="0">
+   <testResult status="pass" testName="default-language-001"/>
+   <testResult status="pass" testName="default-language-002"/>
+   <testResult status="pass" testName="default-language-003"/>
+   <testResult status="fail" testName="default-language-004"/>
+   <testResult status="fail" testName="default-language-006"/>
+</testrun>

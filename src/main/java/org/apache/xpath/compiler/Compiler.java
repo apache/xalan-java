@@ -52,7 +52,7 @@ import org.apache.xpath.composite.XPath3IdentityExpr;
 import org.apache.xpath.composite.XPathArrayConstructor;
 import org.apache.xpath.composite.XPathForExpr;
 import org.apache.xpath.composite.XPathLetExpr;
-import org.apache.xpath.composite.XPathSequenceBinaryOp;
+import org.apache.xpath.composite.XPathSequenceBinaryOpExpr;
 import org.apache.xpath.composite.XPathSequenceConstructor;
 import org.apache.xpath.functions.FuncArgPlaceholder;
 import org.apache.xpath.functions.FuncExtFunctionAvailable;
@@ -545,8 +545,8 @@ public class Compiler extends XPathOpMap
 			  
 			  Expression expr2 = xpathObj1.getExpression();
 			  
-			  if (expr2 instanceof XPathSequenceBinaryOp) {
-				  XPathSequenceBinaryOp xpathSeqBinaryOp = (XPathSequenceBinaryOp)expr2;
+			  if (expr2 instanceof XPathSequenceBinaryOpExpr) {
+				  XPathSequenceBinaryOpExpr xpathSeqBinaryOp = (XPathSequenceBinaryOpExpr)expr2;
 
 				  String xpathStr1 = xpathSeqBinaryOp.getLeftStr();
 				  String xpathStr2 = xpathSeqBinaryOp.getRightStr();
@@ -2433,7 +2433,7 @@ private static final boolean DEBUG = false;
    *   2 + (if ...)
    */
   Expression seqBinaryExpr(int opPos) throws TransformerException {
-	  return XPathParser.m_sequenceBinaryOp;
+	  return XPathParser.m_sequenceBinaryOpExpr;
   }
   
   /**
@@ -2442,7 +2442,7 @@ private static final boolean DEBUG = false;
    *   (1, 2, 3)[1] treat as xs:integer
    */
   Expression seqIndexBinaryExpr(int opPos) throws TransformerException {
-	  return XPathParser.m_sequenceIndexBinaryOp;
+	  return XPathParser.m_sequenceIndexExpr;
   }
 
   // The current id for extension functions.

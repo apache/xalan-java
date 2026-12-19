@@ -383,6 +383,9 @@ public class Keywords
   /** contains-token function string. */
   public static final String FUNC_CONTAINS_TOKEN = "contains-token";
   
+  /** default-language function string. */
+  public static final String FUNC_DEFAULT_LANGUAGE = "default-language";
+  
   /**
    * XML Schema built-in data type name keywords.
    */

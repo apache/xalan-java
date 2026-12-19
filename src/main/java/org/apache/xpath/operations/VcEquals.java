@@ -46,6 +46,7 @@ import org.apache.xpath.objects.XNumber;
 import org.apache.xpath.objects.XObject;
 import org.apache.xpath.objects.XPathMap;
 import org.apache.xpath.objects.XString;
+import org.apache.xpath.types.XSLanguage;
 import org.w3c.dom.Node;
 
 import xml.xpath31.processor.types.XSAnyAtomicType;
@@ -351,6 +352,17 @@ public class VcEquals extends XPathRelationalOp
 		  }
 		  else {
 			  return XBoolean.S_FALSE;
+		  }
+	  }
+	  
+	  if ((left instanceof XSLanguage) && (right instanceof XSLanguage)) {
+		  boolean isEqual = ((XSLanguage)left).eq((XSLanguage)right); 
+		  
+		  if (isEqual) {
+			 return XBoolean.S_TRUE; 
+		  }
+		  else {
+			 return XBoolean.S_FALSE;
 		  }
 	  }
 	  

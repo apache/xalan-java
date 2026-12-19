@@ -25,6 +25,8 @@ import java.util.Map;
 import java.util.TimeZone;
 import java.util.Vector;
 
+import javax.xml.transform.TransformerException;
+
 import org.apache.xml.dtm.Axis;
 import org.apache.xml.dtm.DTM;
 import org.apache.xml.dtm.DTMCursorIterator;
@@ -35,6 +37,7 @@ import org.apache.xml.utils.PrefixResolver;
 import org.apache.xml.utils.QName;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XObject;
+import org.apache.xpath.types.XSLanguage;
 
 import xml.xpath31.processor.types.XSDateTime;
 import xml.xpath31.processor.types.XSDayTimeDuration;
@@ -140,6 +143,12 @@ public class XPathDynamicContext extends DTMManager {
 	 * equal to an xdm empty sequence. 
 	 */
 	private ResultSequence m_default_collection = new ResultSequence();
+	
+	/**
+	 * This data value, represents XPath context's default 
+	 * language property.
+	 */
+	private XSLanguage m_default_language = null;
 	  
 	/**
 	 * Stack of cached "reusable" DTMs for Result Tree Fragments.
@@ -424,6 +433,17 @@ public class XPathDynamicContext extends DTMManager {
 
 	public void setImplicitTimezoneStr(String implicitTimezoneStr) {
 		this.m_implicit_timezone_str = implicitTimezoneStr;
+	}
+	
+	
+	public XSLanguage getDefaultLanguage() throws TransformerException {
+		m_default_language = new XSLanguage("en");
+		
+		return m_default_language;
+	}
+	
+	public void setDefaultLanguage(XSLanguage defaultLang) {
+		this.m_default_language = defaultLang;
 	}
 	
 	/**

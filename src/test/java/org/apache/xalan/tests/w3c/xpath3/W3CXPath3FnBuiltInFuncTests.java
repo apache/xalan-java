@@ -42,6 +42,7 @@ import org.apache.xalan.tests.w3c.xpath3.fn.XPath3FnDayFromDateTests;
 import org.apache.xalan.tests.w3c.xpath3.fn.XPath3FnDayFromDateTimeTests;
 import org.apache.xalan.tests.w3c.xpath3.fn.XPath3FnDaysFromDurationTests;
 import org.apache.xalan.tests.w3c.xpath3.fn.XPath3FnDefaultCollationTests;
+import org.apache.xalan.tests.w3c.xpath3.fn.XPath3FnDefaultLanguageTests;
 import org.apache.xalan.tests.w3c.xpath3.fn.XPath3FnDistinctValuesTests;
 import org.apache.xalan.tests.w3c.xpath3.fn.XPath3FnEmptyTests;
 import org.apache.xalan.tests.w3c.xpath3.fn.XPath3FnEndsWithTests;
@@ -134,7 +135,7 @@ import org.junit.runners.Suite.SuiteClasses;
 	            XPath3FnNumberTests.class, XPath3FnRandomNumberGeneratorTests.class, XPath3FnTailTests.class, XPath3FnTrueTests.class,
 	            XPath3FnFunction4Tests.class, XPath3FnReplaceTests.class, XPath3FnUpperCaseTests.class, XPath3FnStringJoinTests.class,
 	            XPath3FnFunction1Tests.class, XPath3StringFunctionTests.class, XPath3FnStaticBaseUriTests.class, XPath3FnSumTests.class, 
-	            XPath3FnTokenizeTests.class, XPath3FnSubsequenceTests.class })
+	            XPath3FnTokenizeTests.class, XPath3FnSubsequenceTests.class, XPath3FnDefaultLanguageTests.class })
 public class W3CXPath3FnBuiltInFuncTests {
 	
 }

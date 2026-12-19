@@ -53,9 +53,9 @@ public class FuncDefaultCollation extends Function {
 	 */
 	public XObject execute(XPathContext xctxt) throws javax.xml.transform.TransformerException {
 
-		XSString defaultCollation = new XSString(xctxt.getDefaultCollation());
+		XSString result = new XSString(xctxt.getDefaultCollation());
 
-		return defaultCollation;
+		return result;
 	}
 
 	@Override

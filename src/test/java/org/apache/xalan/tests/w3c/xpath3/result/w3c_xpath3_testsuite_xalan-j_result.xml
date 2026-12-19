@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<testResult dateTime="2026-12-18T11:23:17Z" desc="W3C XPath 3.1 test suite results" fail="1741" pass="13650" run="15391" skipped="26" success="88.69%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
+<testResult dateTime="2026-12-19T14:06:30Z" desc="W3C XPath 3.1 test suite results" fail="1740" pass="13656" run="15396" skipped="26" success="88.7%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
   <array>
     <array-append fail="0" pass="8" run="8" success="100.0%"/>
     <array-filter fail="0" pass="12" run="12" success="100.0%"/>
@@ -36,6 +36,7 @@
     <fn-day-from-date fail="3" pass="24" run="27" success="88.89%"/>
     <fn-days-from-duration fail="3" pass="28" run="31" success="90.32%"/>
     <fn-default-collation fail="0" pass="7" run="7" success="100.0%"/>
+    <fn-default-language fail="2" pass="3" run="5" success="60.0%"/>
     <fn-distinct-values fail="0" pass="91" run="91" success="100.0%"/>
     <fn-empty fail="1" pass="51" run="52" success="98.08%"/>
     <fn-ends-with fail="0" pass="38" run="38" success="100.0%"/>
@@ -46,7 +47,7 @@
     <fn-floor fail="0" pass="88" run="88" success="100.0%"/>
     <fn-format-integer fail="36" pass="41" run="77" success="53.25%"/>
     <fn-function-arity fail="6" pass="15" run="21" success="71.43%"/>
-    <fn-function-lookup fail="151" pass="459" run="610" success="75.25%"/>
+    <fn-function-lookup fail="149" pass="461" run="610" success="75.57%"/>
     <fn-function-name fail="5" pass="18" run="23" success="78.26%"/>
     <fn-generate-id fail="6" pass="14" run="20" skipped="1" success="70.0%"/>
     <fn-head fail="0" pass="8" run="8" success="100.0%"/>
@@ -210,7 +211,7 @@
     <prod-AxisStep.preceding-sibling fail="1" pass="17" run="18" success="94.44%"/>
     <prod-AxisStep.preceding fail="1" pass="16" run="17" success="94.12%"/>
     <prod-AxisStep fail="28" pass="208" run="236" success="88.14%"/>
-    <prod-CastableExpr fail="93" pass="755" run="848" success="89.03%"/>
+    <prod-CastableExpr fail="92" pass="756" run="848" success="89.15%"/>
     <prod-CastExpr fail="757" pass="1982" run="2739" success="72.36%"/>
     <prod-ForClause fail="4" pass="71" run="75" success="94.67%"/>
     <prod-GeneralComp.eq fail="2" pass="117" run="119" success="98.32%"/>

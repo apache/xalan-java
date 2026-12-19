@@ -29,6 +29,7 @@ import org.apache.xpath.objects.XNumber;
 import org.apache.xpath.objects.XObject;
 import org.apache.xpath.types.XSBase64Binary;
 import org.apache.xpath.types.XSHexBinary;
+import org.apache.xpath.types.XSLanguage;
 
 import xml.xpath31.processor.types.XSAnyAtomicType;
 import xml.xpath31.processor.types.XSBoolean;
@@ -104,6 +105,11 @@ public class CastableAs extends XPathOperator
     	 }
     	 else if ((left instanceof XSNormalizedString) && ((seqTypedData.getBuiltInSequenceType() == XPathSequenceTypeSupport.STRING) || 
                                                            (seqTypedData.getBuiltInSequenceType() == XPathSequenceTypeSupport.XS_NORMALIZED_STRING))) {
+    		 result = new XSBoolean(true);
+
+    		 return result; 
+    	 }
+    	 else if ((left instanceof XSLanguage) && (seqTypedData.getBuiltInSequenceType() == XPathSequenceTypeSupport.XS_LANGUAGE)) {
     		 result = new XSBoolean(true);
 
     		 return result; 

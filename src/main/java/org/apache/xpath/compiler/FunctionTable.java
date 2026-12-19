@@ -632,6 +632,9 @@ public class FunctionTable
   
   /** The 'static-base-uri()' id. */
   public static final int FUNC_STATIC_BASE_URI = 203;
+  
+  /** The 'default-language()' id. */
+  public static final int FUNC_DEFAULT_LANGUAGE = 204;
 
   // Proprietary
 
@@ -660,7 +663,7 @@ public class FunctionTable
    * Number of built in functions. Please update this, as
    * built-in functions are added.
    */
-  private static final int NUM_BUILT_IN_FUNCS = 204;
+  private static final int NUM_BUILT_IN_FUNCS = 205;
 
   /**
    * Number of built-in functions that may be added.
@@ -925,7 +928,8 @@ public class FunctionTable
 	   
 	   m_functions[FUNC_TYPE_AVAILABLE] = org.apache.xpath.functions.FuncTypeAvailable.class;
 	   
-	   m_functions[FUNC_STATIC_BASE_URI] = org.apache.xpath.functions.FuncStaticBaseUri.class;
+	   m_functions[FUNC_STATIC_BASE_URI] = org.apache.xpath.functions.context.FuncStaticBaseUri.class;
+	   m_functions[FUNC_DEFAULT_LANGUAGE] = org.apache.xpath.functions.context.FuncDefaultLanguage.class;
   }
 
   static {
@@ -1177,6 +1181,7 @@ public class FunctionTable
 	  m_functionId.put(Integer.valueOf(FUNC_TYPE_AVAILABLE), Keywords.FUNC_TYPE_AVAILABLE);
 	  
 	  m_functionId.put(Integer.valueOf(FUNC_STATIC_BASE_URI), Keywords.FUNC_STATIC_BASE_URI);
+	  m_functionId.put(Integer.valueOf(FUNC_DEFAULT_LANGUAGE), Keywords.FUNC_DEFAULT_LANGUAGE);
   }
   
   /**
@@ -1370,7 +1375,7 @@ public class FunctionTable
 		    	  id = FUNC_DEFAULT_COLLATION;
 		    	  break;
 		      case "default-language":
-		    	  // Not implemented
+		    	  id = FUNC_DEFAULT_LANGUAGE;
 		    	  break;
 		      case "distinct-values":
 		    	  id = FUNC_DISTINCT_VALUES;

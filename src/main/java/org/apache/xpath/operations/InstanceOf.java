@@ -166,7 +166,10 @@ public class InstanceOf extends XPathOperator
             
       XObject result = null;
       
-      XPathContext xctxt = getXPathContext();            
+      XPathContext xctxt = getXPathContext(); 
+      
+      //ResultSequence rSeq2 = ((XMLNodeCursorImpl)left).getFuncItemSeq();
+      // to do
       
       List<XMLNSDecl> nsPrefixTable = null;	  		       
       

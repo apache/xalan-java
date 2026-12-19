@@ -60,7 +60,7 @@ import org.apache.xpath.operations.VcNotEquals;
  * 
  * @xsl.usage advanced
  */
-public class XPathSequenceBinaryOp extends Expression {
+public class XPathSequenceBinaryOpExpr extends Expression {
 
 	private static final long serialVersionUID = -4920578903670425812L;
 	

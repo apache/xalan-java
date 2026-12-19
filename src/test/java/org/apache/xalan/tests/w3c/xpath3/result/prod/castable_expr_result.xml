@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-09T16:30:49Z" fail="93" name="prod-CastableExpr" pass="755" run="848" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-19T14:06:05Z" fail="92" name="prod-CastableExpr" pass="756" run="848" statusUnknown="0">
    <testResult status="pass" testName="CastableAs001"/>
    <testResult status="pass" testName="CastableAs002"/>
    <testResult status="pass" testName="CastableAs003"/>
@@ -726,7 +726,7 @@
    <testResult status="pass" testName="cbcl-castable-integer-002"/>
    <testResult status="pass" testName="cbcl-castable-integer-003"/>
    <testResult status="pass" testName="cbcl-castable-integer-004"/>
-   <testResult status="fail" testName="cbcl-castable-language-001"/>
+   <testResult status="pass" testName="cbcl-castable-language-001"/>
    <testResult status="pass" testName="cbcl-castable-language-002"/>
    <testResult status="pass" testName="cbcl-castable-language-003"/>
    <testResult status="pass" testName="cbcl-castable-language-004"/>

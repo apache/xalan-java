@@ -4,9 +4,7 @@
                 
     <!-- Author: mukulg@apache.org -->
     
-    <!-- Test for the XPath 3.1 fn:default-collation() 
-         function.
-    -->                             
+    <!-- Test for the XPath 3.1 function fn:default-collation -->                           
 
     <xsl:output method="xml" indent="yes"/>
 

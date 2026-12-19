@@ -50,7 +50,7 @@ import xml.xpath31.processor.types.XSNumericType;
  * 
  * @xsl.usage advanced
  */
-public class XPathSequenceIndexBinaryOp extends Expression {
+public class XPathSequenceIndexExpr extends Expression {
 
 	private static final long serialVersionUID = 2875746406047406844L;
 

@@ -25,6 +25,7 @@ import org.apache.xalan.tests.xpath3.FnDataTests;
 import org.apache.xalan.tests.xpath3.FnDateTimeTests;
 import org.apache.xalan.tests.xpath3.FnDeepEqualTests;
 import org.apache.xalan.tests.xpath3.FnDefaultCollation;
+import org.apache.xalan.tests.xpath3.FnDefaultLanguage;
 import org.apache.xalan.tests.xpath3.FnDocTests;
 import org.apache.xalan.tests.xpath3.FnDocumentUriTests;
 import org.apache.xalan.tests.xpath3.FnForEachTests;
@@ -113,7 +114,7 @@ import org.junit.runners.Suite.SuiteClasses;
                 XslCopyofValidationTests.class, XslCopyValidationTests.class, FnPositionTests.class,
                 XslForEachGroupWithCollationTests.class, XslMiscellaneousTests.class, FnSortMiscTests.class,
                 XslTemplateMiscTests.class, XPathGeneralComparisonOpMiscTests.class, XslSortSeqConstructorTests.class,
-                XslApplyTemplatesTests.class, XPathNodeCombinationTests.class })
+                XslApplyTemplatesTests.class, XPathNodeCombinationTests.class, FnDefaultLanguage.class })
 public class XalanXsl3TestSuite1 {
 
 }

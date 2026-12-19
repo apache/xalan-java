@@ -113,9 +113,9 @@ import org.apache.xpath.composite.XPathLiteralWithPredicate;
 import org.apache.xpath.composite.XPathMapConstructor;
 import org.apache.xpath.composite.XPathNamedFunctionReference;
 import org.apache.xpath.composite.XPathQuantifiedExpr;
-import org.apache.xpath.composite.XPathSequenceBinaryOp;
+import org.apache.xpath.composite.XPathSequenceBinaryOpExpr;
 import org.apache.xpath.composite.XPathSequenceConstructor;
-import org.apache.xpath.composite.XPathSequenceIndexBinaryOp;
+import org.apache.xpath.composite.XPathSequenceIndexExpr;
 import org.apache.xpath.composite.XPathSequenceType;
 import org.apache.xpath.composite.XPathSequenceTypeArrayTest;
 import org.apache.xpath.composite.XPathSequenceTypeExpr;
@@ -330,9 +330,9 @@ public class XPathParser
   
   static XPathFunctionCall2 m_xpathFunctionCall2 = null;
   
-  static XPathSequenceBinaryOp m_sequenceBinaryOp = null;
+  static XPathSequenceBinaryOpExpr m_sequenceBinaryOpExpr = null;
   
-  static XPathSequenceIndexBinaryOp m_sequenceIndexBinaryOp = null;
+  static XPathSequenceIndexExpr m_sequenceIndexExpr = null;
   
   static String m_xpath_or_expr_lstr = null;
   static String m_xpath_or_expr_rstr = null;
@@ -2848,13 +2848,13 @@ public class XPathParser
         	  if (isXPathExprOk) {
         		  int opPos = m_ops.getOp(XPathOpMap.MAPINDEX_LENGTH);
         		  
-        		  m_sequenceBinaryOp = new XPathSequenceBinaryOp();
+        		  m_sequenceBinaryOpExpr = new XPathSequenceBinaryOpExpr();
         		  
         		  lStr = StringUtil.xmlNsSeparatorWhitespaceNormalization(lStr);
         		  
-        		  m_sequenceBinaryOp.setLeftStr(lStr);
-        		  m_sequenceBinaryOp.setRightStr(rStr);
-        		  m_sequenceBinaryOp.setXPathOpStr(xpathOpStr);
+        		  m_sequenceBinaryOpExpr.setLeftStr(lStr);
+        		  m_sequenceBinaryOpExpr.setRightStr(rStr);
+        		  m_sequenceBinaryOpExpr.setXPathOpStr(xpathOpStr);
         		  
         		  insertOp(opPos, 2, OpCodes.XPath3OpCodes.OP_SEQ_BINARY_EXPR);
         		  
@@ -2960,12 +2960,12 @@ public class XPathParser
         			  if ((m_token == null) && (xpathOpName != null)) {
         				  int opPos = m_ops.getOp(XPathOpMap.MAPINDEX_LENGTH);
                 		  
-                		  m_sequenceIndexBinaryOp = new XPathSequenceIndexBinaryOp();
+                		  m_sequenceIndexExpr = new XPathSequenceIndexExpr();
                 		  
-                		  m_sequenceIndexBinaryOp.setLeft(xpathLStr);
-                		  m_sequenceIndexBinaryOp.setRight(xpathRStr);        		  
-                		  m_sequenceIndexBinaryOp.setOpStr(xpathOpName);
-                		  m_sequenceIndexBinaryOp.setPredicateExprStr(xpathPredicateExpr);
+                		  m_sequenceIndexExpr.setLeft(xpathLStr);
+                		  m_sequenceIndexExpr.setRight(xpathRStr);        		  
+                		  m_sequenceIndexExpr.setOpStr(xpathOpName);
+                		  m_sequenceIndexExpr.setPredicateExprStr(xpathPredicateExpr);
                 		  
                           insertOp(opPos, 2, OpCodes.XPath3OpCodes.OP_SEQ_INDEX_BINARY_EXPR);
                 		  
@@ -2977,12 +2977,12 @@ public class XPathParser
         			  else if ((logicalOpStr != null) && (xpathOpName != null)) {
         				  int opPos = m_ops.getOp(XPathOpMap.MAPINDEX_LENGTH);
 
-        				  m_sequenceIndexBinaryOp = new XPathSequenceIndexBinaryOp();
+        				  m_sequenceIndexExpr = new XPathSequenceIndexExpr();
 
-        				  m_sequenceIndexBinaryOp.setLeft(xpathLStr);
-        				  m_sequenceIndexBinaryOp.setRight(xpathRStr);        		  
-        				  m_sequenceIndexBinaryOp.setOpStr(xpathOpName);
-        				  m_sequenceIndexBinaryOp.setPredicateExprStr(xpathPredicateExpr);
+        				  m_sequenceIndexExpr.setLeft(xpathLStr);
+        				  m_sequenceIndexExpr.setRight(xpathRStr);        		  
+        				  m_sequenceIndexExpr.setOpStr(xpathOpName);
+        				  m_sequenceIndexExpr.setPredicateExprStr(xpathPredicateExpr);
 
         				  appendOp(2, OpCodes.XPath3OpCodes.OP_SEQ_INDEX_BINARY_EXPR);
 
@@ -3803,11 +3803,11 @@ public class XPathParser
     		
     		rStr = rStr.substring(0, rStr.length() - 1);    		    		
 
-    		m_sequenceBinaryOp = new XPathSequenceBinaryOp();        		  
+    		m_sequenceBinaryOpExpr = new XPathSequenceBinaryOpExpr();        		  
 
-    		m_sequenceBinaryOp.setLeftStr(lStr);
-    		m_sequenceBinaryOp.setRightStr(rStr);
-    		m_sequenceBinaryOp.setXPathOpStr(xpathOpStr);
+    		m_sequenceBinaryOpExpr.setLeftStr(lStr);
+    		m_sequenceBinaryOpExpr.setRightStr(rStr);
+    		m_sequenceBinaryOpExpr.setXPathOpStr(xpathOpStr);
 
     		insertOp(opPos, 2, OpCodes.XPath3OpCodes.OP_SEQ_BINARY_EXPR);
 
@@ -8439,7 +8439,7 @@ public class XPathParser
     		QName();
 
     		m_ops.setOp(opPos + XPathOpMap.MAPINDEX_LENGTH,
-    				m_ops.getOp(XPathOpMap.MAPINDEX_LENGTH) - opPos);
+    				                                    m_ops.getOp(XPathOpMap.MAPINDEX_LENGTH) - opPos);
 
     		matchFound = true;
     	}
@@ -8460,7 +8460,7 @@ public class XPathParser
     		m_op_group_parse = false;
 
     		m_ops.setOp(opPos + XPathOpMap.MAPINDEX_LENGTH,
-    				m_ops.getOp(XPathOpMap.MAPINDEX_LENGTH) - opPos);
+    				                                    m_ops.getOp(XPathOpMap.MAPINDEX_LENGTH) - opPos);
 
     		matchFound = true;
     	}
@@ -8518,7 +8518,7 @@ public class XPathParser
     		}
 
     		m_ops.setOp(opPos + XPathOpMap.MAPINDEX_LENGTH,
-    				m_ops.getOp(XPathOpMap.MAPINDEX_LENGTH) - opPos);
+    				                                    m_ops.getOp(XPathOpMap.MAPINDEX_LENGTH) - opPos);
 
     		matchFound = true;
     	}
@@ -8532,7 +8532,7 @@ public class XPathParser
     		m_xpath_inlineFuncStack.push(xpathInlineFunc);
 
     		m_ops.setOp(opPos + XPathOpMap.MAPINDEX_LENGTH,
-    				m_ops.getOp(XPathOpMap.MAPINDEX_LENGTH) - opPos);
+    				                                    m_ops.getOp(XPathOpMap.MAPINDEX_LENGTH) - opPos);
 
     		matchFound = true;
 
@@ -8607,7 +8607,7 @@ public class XPathParser
     		}
 
     		m_ops.setOp(opPos + XPathOpMap.MAPINDEX_LENGTH,
-    				m_ops.getOp(XPathOpMap.MAPINDEX_LENGTH) - opPos);
+    				                                    m_ops.getOp(XPathOpMap.MAPINDEX_LENGTH) - opPos);
 
     		matchFound = true;
     	}
@@ -9795,8 +9795,8 @@ public class XPathParser
 	    	  String[] strArr2 = str1.split("cast | castable | instance | treat");
 	    	  
 	    	  if ((strArr1.length == 2) && (strArr2.length == 2)) {	    	  
-	    		  m_sequenceIndexBinaryOp = new XPathSequenceIndexBinaryOp();
-	    		  m_sequenceIndexBinaryOp.setXPathCompleteStr(str1);	    	  	    	  
+	    		  m_sequenceIndexExpr = new XPathSequenceIndexExpr();
+	    		  m_sequenceIndexExpr.setXPathCompleteStr(str1);	    	  	    	  
 
 	    		  insertOp(opPos, 2, OpCodes.XPath3OpCodes.OP_SEQ_INDEX_BINARY_EXPR);
 	    	  }
@@ -15832,15 +15832,15 @@ public class XPathParser
     		if (rStr.length() > 0) {
     			int opPos = m_ops.getOp(XPathOpMap.MAPINDEX_LENGTH);
 
-    			m_sequenceBinaryOp = new XPathSequenceBinaryOp();
+    			m_sequenceBinaryOpExpr = new XPathSequenceBinaryOpExpr();
 
     			lStr = StringUtil.xmlNsSeparatorWhitespaceNormalization(lStr);
     			
     			rStr = StringUtil.xmlNsSeparatorWhitespaceNormalization(rStr);
 
-    			m_sequenceBinaryOp.setLeftStr(lStr);
-    			m_sequenceBinaryOp.setRightStr(rStr);
-    			m_sequenceBinaryOp.setXPathOpStr(xpathOp);
+    			m_sequenceBinaryOpExpr.setLeftStr(lStr);
+    			m_sequenceBinaryOpExpr.setRightStr(rStr);
+    			m_sequenceBinaryOpExpr.setXPathOpStr(xpathOp);
 
     			insertOp(opPos, 2, OpCodes.XPath3OpCodes.OP_SEQ_BINARY_EXPR);
 

@@ -88,7 +88,7 @@ public class XPathStaticContext extends XPathDynamicContext {
 	 * The default collation uri (the default collation for Xalan-J's XSL 3 support 
 	 * is, "Unicode Codepoint Collation").
 	 */
-	protected String m_default_collation = XPathCollationSupport.UNICODE_CODEPOINT_COLLATION_URI;
+	private String m_default_collation = XPathCollationSupport.UNICODE_CODEPOINT_COLLATION_URI;		
 
 	/**
 	 * An XPathCollationSupport object instance to support, collations within XPath implementation.

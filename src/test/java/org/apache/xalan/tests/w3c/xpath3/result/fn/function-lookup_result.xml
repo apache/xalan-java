@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-12T16:44:54Z" fail="151" name="fn-function-lookup" pass="459" run="610" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-19T14:04:32Z" fail="149" name="fn-function-lookup" pass="461" run="610" statusUnknown="0">
    <testResult status="pass" testName="fn-function-lookup-001"/>
    <testResult status="pass" testName="fn-function-lookup-003"/>
    <testResult status="fail" testName="fn-function-lookup-005"/>
@@ -513,8 +513,8 @@
    <testResult status="fail" testName="fn-function-lookup-731"/>
    <testResult status="pass" testName="fn-function-lookup-732"/>
    <testResult status="pass" testName="fn-function-lookup-733"/>
-   <testResult status="fail" testName="fn-function-lookup-734"/>
-   <testResult status="fail" testName="fn-function-lookup-735"/>
+   <testResult status="pass" testName="fn-function-lookup-734"/>
+   <testResult status="pass" testName="fn-function-lookup-735"/>
    <testResult status="pass" testName="fn-function-lookup-736"/>
    <testResult status="fail" testName="fn-function-lookup-737"/>
    <testResult status="pass" testName="fn-function-lookup-738"/>
