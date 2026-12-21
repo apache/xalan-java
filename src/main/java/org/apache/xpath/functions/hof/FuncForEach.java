@@ -38,7 +38,7 @@ import org.apache.xpath.XPathStaticContext;
 import org.apache.xpath.axes.LocPathIterator;
 import org.apache.xpath.compiler.FunctionTable;
 import org.apache.xpath.compiler.Keywords;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.functions.Function;
 import org.apache.xpath.functions.Function2Args;
 import org.apache.xpath.functions.WrongNumberArgsException;
@@ -128,8 +128,8 @@ public class FuncForEach extends Function2Args {
 
 		   result = evaluateFnForEach(xctxt, xObj0, dtmIterArg, inlineFuncArg); 
 	   }
-	   else if (m_arg1 instanceof XPathNamedFunctionReference) {
-		   XPathNamedFunctionReference namedFuncRef = (XPathNamedFunctionReference)m_arg1;
+	   else if (m_arg1 instanceof XPath3NamedFunctionReference) {
+		   XPath3NamedFunctionReference namedFuncRef = (XPath3NamedFunctionReference)m_arg1;
 
 		   if (xObj0 != null && !(xObj0 instanceof ResultSequence)) {
 			   xObj0 = getXdmSequenceFromXdmItem(xObj0, xctxt); 
@@ -166,8 +166,8 @@ public class FuncForEach extends Function2Args {
 
 			   result = evaluateFnForEach(xctxt, xObj0, dtmIterArg, inlineFuncArg);   
 		   }
-		   else if (arg1VarValue instanceof XPathNamedFunctionReference) {
-			   XPathNamedFunctionReference namedFuncRef = (XPathNamedFunctionReference)arg1VarValue;
+		   else if (arg1VarValue instanceof XPath3NamedFunctionReference) {
+			   XPath3NamedFunctionReference namedFuncRef = (XPath3NamedFunctionReference)arg1VarValue;
 
 			   if (xObj0 != null && !(xObj0 instanceof ResultSequence)) {
 				   xObj0 = getXdmSequenceFromXdmItem(xObj0, xctxt); 
@@ -348,7 +348,7 @@ public class FuncForEach extends Function2Args {
    * Method definition, to evaluate an XPath 3.1 named function reference.
    */
   private ResultSequence evaluateNamedFunctionReference(XObject xObjectArg, DTMCursorIterator dtmIterArg, 
-		                                                XPathNamedFunctionReference namedFuncRef, XPathContext xctxt) 
+		                                                XPath3NamedFunctionReference namedFuncRef, XPathContext xctxt) 
 		                                                		                           throws TransformerException {	
 	  ResultSequence resultSeq = null;
 	  

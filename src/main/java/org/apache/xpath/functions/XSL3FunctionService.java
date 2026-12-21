@@ -79,7 +79,7 @@ import org.apache.xpath.axes.SelfIteratorNoPredicate;
 import org.apache.xpath.compiler.FunctionTable;
 import org.apache.xpath.compiler.Keywords;
 import org.apache.xpath.composite.XPathExprFuncCallExtendedArg;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.composite.XPathSequenceConstructor;
 import org.apache.xpath.composite.XPathSequenceType;
 import org.apache.xpath.composite.XPathSequenceTypeSupport;
@@ -252,8 +252,8 @@ public class XSL3FunctionService {
     					else {    						    						
     						XObject xslFuncArgVal = null;
     						
-    						if (argExpr instanceof XPathNamedFunctionReference) {     							
-    							xslFuncArgVal = (XPathNamedFunctionReference)argExpr;
+    						if (argExpr instanceof XPath3NamedFunctionReference) {     							
+    							xslFuncArgVal = (XPath3NamedFunctionReference)argExpr;
     						}
     						else if ((argExpr instanceof SelfIteratorNoPredicate) && (xctxt.getXPath3ContextItem() != null)) {
     							xslFuncArgVal = xctxt.getXPath3ContextItem(); 
@@ -306,8 +306,8 @@ public class XSL3FunctionService {
     					    evalResult = elemFunction.evaluateXslFunction(transformerImpl, xslFuncArgSequence);
                         }
 
-    					if ((evalResult instanceof XPathNamedFunctionReference) && (funcExtArgStrList != null)) {
-    						XPathNamedFunctionReference xpathNamedFunctionReference = (XPathNamedFunctionReference)evalResult;    					   
+    					if ((evalResult instanceof XPath3NamedFunctionReference) && (funcExtArgStrList != null)) {
+    						XPath3NamedFunctionReference xpathNamedFunctionReference = (XPath3NamedFunctionReference)evalResult;    					   
     						
     						String localName = xpathNamedFunctionReference.getFuncLocalName();
     						String fNamespace = xpathNamedFunctionReference.getFuncNamespace();
@@ -1342,7 +1342,7 @@ public class XSL3FunctionService {
      *                                          reference.
      * @throws TransformerException
      */
-    public XObject evaluateXPathNamedFunctionReference(XPathNamedFunctionReference xpathNamedFuncRef, 
+    public XObject evaluateXPathNamedFunctionReference(XPath3NamedFunctionReference xpathNamedFuncRef, 
     		                                           List<String> xpathArgStrList, ResultSequence argSeq, List<XMLNSDecl> prefixTable, 
     		                                           Vector varVecor, int varGlobalsSize, ExpressionNode expressionNode, 
     		                                           XPathContext xctxt) throws TransformerException {

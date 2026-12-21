@@ -24,7 +24,7 @@ import org.apache.xml.dtm.DTM;
 import org.apache.xml.utils.XMLString;
 import org.apache.xpath.XPathContext;
 import org.apache.xpath.axes.SelfIteratorNoPredicate;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XNumber;
 import org.apache.xpath.objects.XObject;
@@ -95,7 +95,7 @@ public class FuncString extends FunctionDef1Arg
 																												 + "function item, whose string value "
 																												 + "is not defined.", srcLocator);
 		   }
-		   else if (m_arg0 instanceof XPathNamedFunctionReference) {
+		   else if (m_arg0 instanceof XPath3NamedFunctionReference) {
 				throw new javax.xml.transform.TransformerException("FOTY0014 : An XPath 3.1 function 'string' has argument as "
 																												 + "function item, whose string value "
 																												 + "is not defined.", srcLocator);

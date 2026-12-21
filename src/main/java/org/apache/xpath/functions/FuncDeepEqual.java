@@ -34,7 +34,7 @@ import org.apache.xml.utils.Constants;
 import org.apache.xpath.Expression;
 import org.apache.xpath.XPathCollationSupport;
 import org.apache.xpath.XPathContext;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.functions.hof.FuncSort;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XMLNodeCursorImpl;
@@ -243,7 +243,7 @@ public class FuncDeepEqual extends FunctionMultiArgs {
 		  int size1 = resultSeq0.size();
 		  for (int idx = 0; idx < size1; idx++) {
 			 XObject xObj1 = resultSeq0.item(idx);
-			 if ((xObj1 instanceof XPathInlineFunction) || (xObj1 instanceof XPathNamedFunctionReference)) {
+			 if ((xObj1 instanceof XPathInlineFunction) || (xObj1 instanceof XPath3NamedFunctionReference)) {
 				 throw new javax.xml.transform.TransformerException("FOTY0015 : An XPath 3.1 function call 'deep-equal' has an argument containing a function item.", srcLocator);   
 			 }
 		  }
@@ -253,7 +253,7 @@ public class FuncDeepEqual extends FunctionMultiArgs {
 		  int size2 = resultSeq1.size();
 		  for (int idx = 0; idx < size2; idx++) {
 			 XObject xObj1 = resultSeq1.item(idx);
-			 if ((xObj1 instanceof XPathInlineFunction) || (xObj1 instanceof XPathNamedFunctionReference)) {
+			 if ((xObj1 instanceof XPathInlineFunction) || (xObj1 instanceof XPath3NamedFunctionReference)) {
 				 throw new javax.xml.transform.TransformerException("FOTY0015 : An XPath 3.1 function call 'deep-equal' has an argument containing a function item.", srcLocator);   
 			 }
 		  }

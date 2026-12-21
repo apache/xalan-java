@@ -278,8 +278,8 @@ public class XPathIfExpr extends Expression {
     				   result = xpath3CtxtItem;  
     			   }        	    
     		   }
-    		   else if (expr instanceof XPathNamedFunctionReference) {
-    			   result = (XPathNamedFunctionReference)expr;   
+    		   else if (expr instanceof XPath3NamedFunctionReference) {
+    			   result = (XPath3NamedFunctionReference)expr;   
     		   }
     		   else {
     			   result = thenExprXPath.execute(xctxt, currentNode, xctxt.getNamespaceContext());
@@ -309,16 +309,16 @@ public class XPathIfExpr extends Expression {
     		   if ((xpath3CtxtItem != null) && (expr instanceof SelfIteratorNoPredicate)) {
     			   result = xpath3CtxtItem;  
     		   }
-    		   else if (expr instanceof XPathNamedFunctionReference) {
-    			   result = (XPathNamedFunctionReference)expr;   
+    		   else if (expr instanceof XPath3NamedFunctionReference) {
+    			   result = (XPath3NamedFunctionReference)expr;   
     		   }
     		   else {
     			   result = elseExprXPath.execute(xctxt, currentNode, xctxt.getNamespaceContext());
     		   }
     	   }
 
-    	   if ((result instanceof XPathNamedFunctionReference) && (m_xpathSuffixStr != null)) {
-    		   XPathNamedFunctionReference xPathNamedFunctionReference = (XPathNamedFunctionReference)result;
+    	   if ((result instanceof XPath3NamedFunctionReference) && (m_xpathSuffixStr != null)) {
+    		   XPath3NamedFunctionReference xPathNamedFunctionReference = (XPath3NamedFunctionReference)result;
     		   String funcNamespace = xPathNamedFunctionReference.getFuncNamespace();
     		   if ((XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI).equals(funcNamespace) || 
 														    				   (XPathStaticContext.XPATH_BUILT_IN_MATH_FUNCS_NS_URI).equals(funcNamespace) ||
@@ -343,7 +343,7 @@ public class XPathIfExpr extends Expression {
     				   }
     			   }
 
-    			   result = xsl3FunctionService.evaluateXPathNamedFunctionReference((XPathNamedFunctionReference)result, null, argSeq, 
+    			   result = xsl3FunctionService.evaluateXPathNamedFunctionReference((XPath3NamedFunctionReference)result, null, argSeq, 
 																							    					    prefixTable, m_vars, m_globals_size, 
 																							    					    getExpressionOwner(), xctxt); 
 

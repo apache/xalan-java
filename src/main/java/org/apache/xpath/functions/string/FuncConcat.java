@@ -24,7 +24,7 @@ import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xpath.Expression;
 import org.apache.xpath.XPathContext;
 import org.apache.xpath.axes.SelfIteratorNoPredicate;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.functions.Function;
 import org.apache.xpath.functions.FunctionMultiArgs;
 import org.apache.xpath.functions.WrongNumberArgsException;
@@ -118,7 +118,7 @@ public class FuncConcat extends FunctionMultiArgs
 																					throws TransformerException {
 		String result = null;
 
-		if (expr instanceof XPathNamedFunctionReference) {
+		if (expr instanceof XPath3NamedFunctionReference) {
 		   throw new TransformerException("FOTY0013 : XPath function 'concat' requires xdm atomic values as "
 		   		                                                                       + "its argument. The supplied "
 		   		                                                                       + "argument value is an xdm function item.");

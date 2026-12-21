@@ -25,7 +25,7 @@ import javax.xml.transform.TransformerException;
 import org.apache.xml.dtm.DTM;
 import org.apache.xpath.XPathCollationSupport;
 import org.apache.xpath.XPathContext;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.functions.FunctionDef1Arg;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XNumber;
@@ -88,7 +88,7 @@ public class FuncStringToCodepoints extends FunctionDef1Arg
 		   if ((xObj0 instanceof XNumber) || (xObj0 instanceof XSNumericType) || (xObj0 instanceof XPathMap)
 				                                                              || (xObj0 instanceof XPathArray)
 				                                                              || (m_arg0 instanceof XPathInlineFunction)
-				                                                              || (m_arg0 instanceof XPathNamedFunctionReference)) {
+				                                                              || (m_arg0 instanceof XPath3NamedFunctionReference)) {
 			   throw new TransformerException("XPTY0004 : An XPath 3.1 function 'string-to-codepoints' requires an "
 			   		                                                                               + "argument of type string.", srcLocator);   
 		   }

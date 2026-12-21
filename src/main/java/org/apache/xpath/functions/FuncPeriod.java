@@ -32,7 +32,7 @@ import org.apache.xpath.XPath;
 import org.apache.xpath.XPathContext;
 import org.apache.xpath.XPathStaticContext;
 import org.apache.xpath.compiler.FunctionTable;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.composite.XPathSequenceType;
 import org.apache.xpath.composite.XPathSequenceTypeSupport;
 import org.apache.xpath.objects.XPathInlineFunctionParameter;
@@ -165,8 +165,8 @@ public class FuncPeriod extends FunctionMultiArgs {
 			    	}
 			    }
 			}
-			else if (xpath3CtxtItem instanceof XPathNamedFunctionReference) {
-				XPathNamedFunctionReference xpathNamedFunctionReference = (XPathNamedFunctionReference)xpath3CtxtItem;    					   
+			else if (xpath3CtxtItem instanceof XPath3NamedFunctionReference) {
+				XPath3NamedFunctionReference xpathNamedFunctionReference = (XPath3NamedFunctionReference)xpath3CtxtItem;    					   
 				
 				String localName = xpathNamedFunctionReference.getFuncLocalName();
 				String fNamespace = xpathNamedFunctionReference.getFuncNamespace();

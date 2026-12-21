@@ -34,7 +34,7 @@ import org.apache.xpath.XPath;
 import org.apache.xpath.XPathContext;
 import org.apache.xpath.composite.XPathArrayConstructor;
 import org.apache.xpath.composite.XPathMapConstructor;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.functions.FuncArgPlaceholder;
 import org.apache.xpath.functions.Function;
 import org.apache.xpath.functions.Function2Args;
@@ -264,8 +264,8 @@ public class FuncArrayFilter extends Function2Args {
         		// No op
         	}
         }
-        else if (m_arg1 instanceof XPathNamedFunctionReference) {
-        	XPathNamedFunctionReference xpathNamedFunctionRef = (XPathNamedFunctionReference)m_arg1;
+        else if (m_arg1 instanceof XPath3NamedFunctionReference) {
+        	XPath3NamedFunctionReference xpathNamedFunctionRef = (XPath3NamedFunctionReference)m_arg1;
         	String funcName = xpathNamedFunctionRef.getFuncLocalName();
         	
         	short arity = xpathNamedFunctionRef.getRuntimeArity();

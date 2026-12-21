@@ -171,6 +171,10 @@ public class W3CXslTransformTestsUtil extends XslTransformTestsUtil {
     
     private static final String FEATURE = "feature";
     
+    private static final String VALUE = "value";
+    
+    private static final String XML_1_1 = "XML_1.1";
+    
     private static final String COLLATION = "collation";
     
     private static final String BACKWARD_COMPAT = "backwards_compatibility";
@@ -211,7 +215,9 @@ public class W3CXslTransformTestsUtil extends XslTransformTestsUtil {
     
     protected static List<String> m_skipped_tests_list = new ArrayList<String>();
     
-    protected static String m_collationUri = null;        
+    protected static String m_collationUri = null;
+    
+    protected static boolean m_xml_1_1 = false;
 	
 	/**
 	 * Method definition, to run all XSL transformation tests from 
@@ -312,7 +318,23 @@ public class W3CXslTransformTestsUtil extends XslTransformTestsUtil {
     			   elemTestRun.appendChild(elemTestResult);
 
     			   continue;  
-    		   }    		   
+    		   }
+    		   
+    		   Element elem = ((Element)xslTestCaseNode);
+    		   NodeList nodeList_a = elem.getElementsByTagName(FEATURE);
+    		   
+    		   int size1 = nodeList_a.getLength();
+    		   
+    		   for (int idx2 = 0; idx2 < size1; idx2++) {
+    			  Element elNode1 = (Element)(nodeList_a.item(idx2));
+    			  String valueStr = elNode1.getAttribute(VALUE);
+    			  
+    			  if (XML_1_1.equals(valueStr)) {
+    				  m_xml_1_1 = true;
+    				  
+    				  break;
+    			  }
+    		   }
     		       		   
     		   Object xslTestCaseEnvObj = getTestCaseEnvironment(xslTestCaseNode);
     		   
@@ -710,7 +732,7 @@ public class W3CXslTransformTestsUtil extends XslTransformTestsUtil {
 		
 		String expErrCodeName = null;
 		
-		elemTestResult.setAttribute(TEST_NAME, xslTestCaseName);				
+		elemTestResult.setAttribute(TEST_NAME, xslTestCaseName);
     	
     	try {
     		m_xslTransformerFactory.setErrorListener(xslTransformErrHandler);
@@ -777,25 +799,29 @@ public class W3CXslTransformTestsUtil extends XslTransformTestsUtil {
     		
     		if (transformer != null) {    			    			
     			transformerImpl = (TransformerImpl)transformer;
-        		transformerImpl.setUriStrOfXslStylesheet(xslSource.getSystemId());
-        		
-        		transformerImpl.setProperty(TransformerImpl.XSL_EVALUATE_PROPERTY, Boolean.TRUE);
-        		
-        		if (xmlSource != null) {
-        		   transformerImpl.setInitContextItemAvailable(true);
-        		}
-        		
-        		if (xslParamMap.size() > 0) {
-        			Set<String> keySet = xslParamMap.keySet();
-        			Iterator<String> keyIter = keySet.iterator();
-        			
-        			while (keyIter.hasNext()) {
-        			   String key = keyIter.next();
-        			   
-        			   XObject value = xslParamMap.get(key);
-        			   transformerImpl.setParameter(key, value);
-        			}
-        		}
+    			transformerImpl.setUriStrOfXslStylesheet(xslSource.getSystemId());
+
+    			transformerImpl.setProperty(TransformerImpl.XSL_EVALUATE_PROPERTY, Boolean.TRUE);
+
+    			if (xmlSource != null) {
+    				transformerImpl.setInitContextItemAvailable(true);
+    			}
+
+    			if (xslParamMap.size() > 0) {
+    				Set<String> keySet = xslParamMap.keySet();
+    				Iterator<String> keyIter = keySet.iterator();
+
+    				while (keyIter.hasNext()) {
+    					String key = keyIter.next();
+
+    					XObject value = xslParamMap.get(key);
+    					transformerImpl.setParameter(key, value);
+    				}
+    			}
+
+    			if (m_xml_1_1) {
+    				transformerImpl.setXml11(true);	
+    			}
     		}
     		else if (ERROR.equals(expectedNodeKindName)) {
     			expErrCodeName = ((Element)nodeExpected).getAttribute(CODE);
@@ -891,7 +917,12 @@ public class W3CXslTransformTestsUtil extends XslTransformTestsUtil {
     			xmlInpSrc = xmlSource; 
     		}    		    		
     		
-    		transformer.transform(xmlInpSrc, new StreamResult(resultStrWriter));    		    		    
+    		try {
+    		   transformer.transform(xmlInpSrc, new StreamResult(resultStrWriter));
+    		}
+    		finally {
+    		   transformerImpl.setXml11(false);
+    		}
     		
     		if (m_xslTransformTestSetFilePath.contains("type/maps/")) {
      		   boolean result1 = handleXslMapsTestExclusion(xslTestCaseName, resultStrWriter, elemTestResult);

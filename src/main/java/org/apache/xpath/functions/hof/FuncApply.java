@@ -38,7 +38,7 @@ import org.apache.xpath.XPathStaticContext;
 import org.apache.xpath.compiler.FunctionTable;
 import org.apache.xpath.compiler.Keywords;
 import org.apache.xpath.composite.XPathArrayConstructor;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.composite.XPathSequenceType;
 import org.apache.xpath.functions.FuncArgPlaceholder;
 import org.apache.xpath.functions.Function;
@@ -229,8 +229,8 @@ public class FuncApply extends Function2Args {
 	   }
 
 	   if (arg0Obj != null) {
-		   if (arg0Obj instanceof XPathNamedFunctionReference) {
-			   XPathNamedFunctionReference xpathNamedFuncRef = (XPathNamedFunctionReference)arg0Obj;
+		   if (arg0Obj instanceof XPath3NamedFunctionReference) {
+			   XPath3NamedFunctionReference xpathNamedFuncRef = (XPath3NamedFunctionReference)arg0Obj;
 
 			   result = getFnApplyResult(xpathNamedFuncRef, m_arg1, xctxt);
 		   }
@@ -250,8 +250,8 @@ public class FuncApply extends Function2Args {
 			   throw new javax.xml.transform.TransformerException("FORG0006 : An XPath 3.1 function 'apply' first argument is not a function reference.", srcLocator);               
 		   }
 	   }
-	   else if (m_arg0 instanceof XPathNamedFunctionReference) {
-		   XPathNamedFunctionReference xpathNamedFuncRef = (XPathNamedFunctionReference)m_arg0;		   
+	   else if (m_arg0 instanceof XPath3NamedFunctionReference) {
+		   XPath3NamedFunctionReference xpathNamedFuncRef = (XPath3NamedFunctionReference)m_arg0;		   
 
 		   result = getFnApplyResult(xpathNamedFuncRef, m_arg1, xctxt);
 	   }
@@ -309,7 +309,7 @@ public class FuncApply extends Function2Args {
    *                                             fn:apply.
    * @throws TransformerException
    */
-  private XObject getFnApplyResult(XPathNamedFunctionReference namedFuncRef, 
+  private XObject getFnApplyResult(XPath3NamedFunctionReference namedFuncRef, 
 		                           											Expression arg1XpathExpr, XPathContext xctxt) throws TransformerException {
 	  XObject result = null;
 	  

@@ -35,7 +35,7 @@ import org.apache.xpath.XPathStaticContext;
 import org.apache.xpath.axes.SelfIteratorNoPredicate;
 import org.apache.xpath.compiler.FunctionTable;
 import org.apache.xpath.compiler.Keywords;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.functions.FuncPeriod;
 import org.apache.xpath.functions.Function;
 import org.apache.xpath.functions.FunctionDef1Arg;
@@ -157,8 +157,8 @@ public class FuncFunctionArity extends FunctionDef1Arg
 		   
 		   XObject xObj = var1.execute(xctxt);
 		   
-		   if (xObj instanceof XPathNamedFunctionReference) {
-			   XPathNamedFunctionReference xpathNamedFunctionReference = (XPathNamedFunctionReference)xObj;
+		   if (xObj instanceof XPath3NamedFunctionReference) {
+			   XPath3NamedFunctionReference xpathNamedFunctionReference = (XPath3NamedFunctionReference)xObj;
 			   
 			   result = getFunctionArityXPathNamedFuncReference(xpathNamedFunctionReference, xctxt);
 		   }
@@ -184,13 +184,13 @@ public class FuncFunctionArity extends FunctionDef1Arg
 			   result = new XSInteger(String.valueOf(funcParamList.size()));
 		   }
 		}
-		else if (m_arg0 instanceof XPathNamedFunctionReference) {
-		   XPathNamedFunctionReference xpathNamedFunctionReference = (XPathNamedFunctionReference)m_arg0;
+		else if (m_arg0 instanceof XPath3NamedFunctionReference) {
+		   XPath3NamedFunctionReference xpathNamedFunctionReference = (XPath3NamedFunctionReference)m_arg0;
 		   
 		   result = getFunctionArityXPathNamedFuncReference(xpathNamedFunctionReference, xctxt);
 		}
-		else if (xObjArg instanceof XPathNamedFunctionReference) {
-		   XPathNamedFunctionReference xpathNamedFunctionReference = (XPathNamedFunctionReference)xObjArg;
+		else if (xObjArg instanceof XPath3NamedFunctionReference) {
+		   XPath3NamedFunctionReference xpathNamedFunctionReference = (XPath3NamedFunctionReference)xObjArg;
 			   
 		   result = getFunctionArityXPathNamedFuncReference(xpathNamedFunctionReference, xctxt);
 		}
@@ -231,8 +231,8 @@ public class FuncFunctionArity extends FunctionDef1Arg
 			
 			XObject xObj = xsl3ConstructorOrExtensionFunction.execute(xctxt);
 			
-			if (xObj instanceof XPathNamedFunctionReference) {
-				XPathNamedFunctionReference xpathNamedFunctionReference = (XPathNamedFunctionReference)xObj;
+			if (xObj instanceof XPath3NamedFunctionReference) {
+				XPath3NamedFunctionReference xpathNamedFunctionReference = (XPath3NamedFunctionReference)xObj;
 				String localName = xpathNamedFunctionReference.getFuncLocalName();
 				String fNamespace = xpathNamedFunctionReference.getFuncNamespace();
 				
@@ -300,7 +300,7 @@ public class FuncFunctionArity extends FunctionDef1Arg
 	 * @return													An XPath function's arity value
 	 * @throws TransformerException
 	 */
-	private XObject getFunctionArityXPathNamedFuncReference(XPathNamedFunctionReference xpathNamedFunctionReference, 
+	private XObject getFunctionArityXPathNamedFuncReference(XPath3NamedFunctionReference xpathNamedFunctionReference, 
 			                                                                                               XPathContext xctxt) throws TransformerException {
 		XObject result = null;
 		

@@ -38,7 +38,7 @@ import org.apache.xpath.axes.LocPathIterator;
 import org.apache.xpath.compiler.Keywords;
 import org.apache.xpath.composite.XPathIfExpr;
 import org.apache.xpath.composite.XPathLetExpr;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.functions.FuncRound;
 import org.apache.xpath.functions.Function;
 import org.apache.xpath.functions.WrongNumberArgsException;
@@ -1010,8 +1010,8 @@ public class ElemValueOf extends ElemTemplateElement {
                         	   }
 
                         	   XObject prefixEvalResult = xpathObj.execute(xctxt, xctxt.getCurrentNode(), xctxt.getNamespaceContext());
-                        	   if (prefixEvalResult instanceof XPathNamedFunctionReference) {
-                        		   XPathNamedFunctionReference xpathNamedFunctionReference = (XPathNamedFunctionReference)prefixEvalResult;                        		   
+                        	   if (prefixEvalResult instanceof XPath3NamedFunctionReference) {
+                        		   XPath3NamedFunctionReference xpathNamedFunctionReference = (XPath3NamedFunctionReference)prefixEvalResult;                        		   
                         		   ResultSequence rSeq = new ResultSequence();
                         		   rSeq.add(xpathNamedFunctionReference);                        		   
                         		   prefixEvalResult = rSeq; 
@@ -1050,8 +1050,8 @@ public class ElemValueOf extends ElemTemplateElement {
         							   Integer aInt = Integer.valueOf(XslTransformEvaluationHelper.getStrVal(aXObj));
                         			   XObject xObj = rSeq.item(aInt - 1);
                         			   
-                        			   if ((xObj != null) && (xObj instanceof XPathNamedFunctionReference)) {
-                        				   XPathNamedFunctionReference xpathNamedFunctionReference = (XPathNamedFunctionReference)xObj;
+                        			   if ((xObj != null) && (xObj instanceof XPath3NamedFunctionReference)) {
+                        				   XPath3NamedFunctionReference xpathNamedFunctionReference = (XPath3NamedFunctionReference)xObj;
                         				   ElemFunction elemFunction = xpathNamedFunctionReference.getXslStylesheetFunction();
                         				   if (elemFunction != null) {
                         					   int argCount = b1.length; 

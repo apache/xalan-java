@@ -298,8 +298,8 @@ public class XPathSequenceConstructor extends Expression {
 
         					   Expression xpathExpr2 = xpathObj2.getExpression();        				      					   
 
-        					   if (xpathExpr2 instanceof XPathNamedFunctionReference) {
-        						   resultSeq.add((XPathNamedFunctionReference)xpathExpr2); 
+        					   if (xpathExpr2 instanceof XPath3NamedFunctionReference) {
+        						   resultSeq.add((XPath3NamedFunctionReference)xpathExpr2); 
         					   }
         				   }
         			   }
@@ -374,8 +374,8 @@ public class XPathSequenceConstructor extends Expression {
 
         			   resultSeq.add(funcEvalResult);
         		   }
-        		   else if (xpathExpr instanceof XPathNamedFunctionReference) {
-        			   resultSeq.add((XPathNamedFunctionReference)xpathExpr);
+        		   else if (xpathExpr instanceof XPath3NamedFunctionReference) {
+        			   resultSeq.add((XPath3NamedFunctionReference)xpathExpr);
         		   }
         		   else {        		   
         			   if (xpathExpr instanceof XPathForExpr) {
@@ -511,8 +511,8 @@ public class XPathSequenceConstructor extends Expression {
             	for (int idx = 0; idx < size1; idx++) {
             	    XObject xObj1 = rSeq1.item(idx);
             	    
-            	    if (xObj1 instanceof XPathNamedFunctionReference) {
-            	    	XObject evalResult = m_xsl3FunctionService.evaluateXPathNamedFunctionReference((XPathNamedFunctionReference)xObj1, null, suffixRseq, 
+            	    if (xObj1 instanceof XPath3NamedFunctionReference) {
+            	    	XObject evalResult = m_xsl3FunctionService.evaluateXPathNamedFunctionReference((XPath3NamedFunctionReference)xObj1, null, suffixRseq, 
                                                                                                                                                            prefixTable, m_vars, m_globals_size, 
                                                                                                                                                            getExpressionOwner(), xctxt);
             	    	rSeqNew.add(evalResult);            	    	
@@ -640,7 +640,7 @@ public class XPathSequenceConstructor extends Expression {
         	   if (!((xObj instanceof XNumber) || (xObj instanceof XSNumericType))) {
         		  isXdmSeqNumeric = false;
         		  
-        		  if (xObj instanceof XPathNamedFunctionReference) {
+        		  if (xObj instanceof XPath3NamedFunctionReference) {
         			 isXdmSeqContainsFuncItem = true;  
         		  }
         	   }
@@ -676,7 +676,7 @@ public class XPathSequenceConstructor extends Expression {
         		for (int idx = 0; idx < size1; idx++) {
         			XObject xObj = resultSeq.item(idx);
 
-        			if (xObj instanceof XPathNamedFunctionReference) {        			           			   
+        			if (xObj instanceof XPath3NamedFunctionReference) {        			           			   
         			   Expression expr1 = xpathObj.getExpression();
         			   
         			   if (!(expr1 instanceof FuncPeriod)) {
@@ -691,7 +691,7 @@ public class XPathSequenceConstructor extends Expression {
         					   argSeq1.add(xObj1);
         				   }
 
-        				   XObject evalResult = m_xsl3FunctionService.evaluateXPathNamedFunctionReference((XPathNamedFunctionReference)xObj, null, argSeq1, 
+        				   XObject evalResult = m_xsl3FunctionService.evaluateXPathNamedFunctionReference((XPath3NamedFunctionReference)xObj, null, argSeq1, 
         						                                                                                                                          prefixTable, m_vars, m_globals_size, 
         						                                                                                                                          getExpressionOwner(), xctxt);
         				   resultSeq1.add(evalResult);

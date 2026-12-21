@@ -46,7 +46,7 @@ import org.apache.xpath.axes.LocPathIterator;
 import org.apache.xpath.axes.SelfIteratorNoPredicate;
 import org.apache.xpath.compiler.Keywords;
 import org.apache.xpath.composite.XPathForExpr;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.composite.XPathSequenceConstructor;
 import org.apache.xpath.composite.XPathSequenceType;
 import org.apache.xpath.composite.XPathSequenceTypeSupport;
@@ -593,7 +593,7 @@ public class ElemForEach extends ElemTemplateElement implements ExpressionOwner
     else if (m_selectExpression instanceof Variable) {
         XObject evalResult = ((Variable)m_selectExpression).execute(xctxt);                
         
-        if ((evalResult instanceof XSAnyAtomicType) || (evalResult instanceof XPathNamedFunctionReference)) {
+        if ((evalResult instanceof XSAnyAtomicType) || (evalResult instanceof XPath3NamedFunctionReference)) {
         	ResultSequence resultSequence = new ResultSequence();
         	resultSequence.add(evalResult);
         	
@@ -621,9 +621,9 @@ public class ElemForEach extends ElemTemplateElement implements ExpressionOwner
         	return;
         }
     }
-    else if (m_selectExpression instanceof XPathNamedFunctionReference) {
+    else if (m_selectExpression instanceof XPath3NamedFunctionReference) {
     	ResultSequence resultSequence = new ResultSequence();
-    	resultSequence.add((XPathNamedFunctionReference)m_selectExpression);
+    	resultSequence.add((XPath3NamedFunctionReference)m_selectExpression);
     	
     	processSequenceOrArray(transformer, xctxt, resultSequence);
     	

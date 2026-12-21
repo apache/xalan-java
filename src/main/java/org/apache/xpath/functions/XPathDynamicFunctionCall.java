@@ -44,7 +44,7 @@ import org.apache.xpath.XPath;
 import org.apache.xpath.XPathContext;
 import org.apache.xpath.XPathVisitor;
 import org.apache.xpath.compiler.Keywords;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.composite.XPathSequenceConstructor;
 import org.apache.xpath.composite.XPathSequenceType;
 import org.apache.xpath.functions.string.FuncConcat;
@@ -256,8 +256,8 @@ public class XPathDynamicFunctionCall extends Expression {
     					   }
     				   }
     			   }
-    			   else if ((evalResult instanceof XPathNamedFunctionReference) && (m_trailingArgList != null)) {
-    				   evalResult = m_xsl3FunctionService.evaluateXPathNamedFunctionReference((XPathNamedFunctionReference)evalResult, m_trailingArgList, 
+    			   else if ((evalResult instanceof XPath3NamedFunctionReference) && (m_trailingArgList != null)) {
+    				   evalResult = m_xsl3FunctionService.evaluateXPathNamedFunctionReference((XPath3NamedFunctionReference)evalResult, m_trailingArgList, 
     						   null, prefixTable, m_vars, m_globals_size, getExpressionOwner(), 
     						   xctxt); 
     			   }
@@ -271,8 +271,8 @@ public class XPathDynamicFunctionCall extends Expression {
     		   else if (functionRef instanceof XPath3FunctionItem) {
     			   evalResult = getDfcResultFromXslFunction((XPath3FunctionItem)functionRef, xctxt, srcLocator, contextNode, prefixTable);
     		   }
-    		   else if (functionRef instanceof XPathNamedFunctionReference) {
-    			   evalResult = getDfcResultFromNamedFuncRef((XPathNamedFunctionReference)functionRef, xctxt, srcLocator, contextNode, prefixTable);
+    		   else if (functionRef instanceof XPath3NamedFunctionReference) {
+    			   evalResult = getDfcResultFromNamedFuncRef((XPath3NamedFunctionReference)functionRef, xctxt, srcLocator, contextNode, prefixTable);
     		   }
     		   else {
     			   Object funcRefObj1 = functionRef.object();
@@ -1254,7 +1254,7 @@ public class XPathDynamicFunctionCall extends Expression {
 	 * @return                                  The result of XPath expression evaluation
 	 * @throws TransformerException
 	 */
-	private XObject getDfcResultFromNamedFuncRef(XPathNamedFunctionReference functionRef, XPathContext xctxt, SourceLocator srcLocator,
+	private XObject getDfcResultFromNamedFuncRef(XPath3NamedFunctionReference functionRef, XPathContext xctxt, SourceLocator srcLocator,
 			                                     int contextNode, List<XMLNSDecl> prefixTable) throws TransformerException {
 		
 		XObject result = null;
@@ -1310,7 +1310,7 @@ public class XPathDynamicFunctionCall extends Expression {
 			   argSeq.add(m_ArrowOpArgObj);
 			}
 			
-		    result = m_xsl3FunctionService.evaluateXPathNamedFunctionReference((XPathNamedFunctionReference)functionRef, m_argList, 
+		    result = m_xsl3FunctionService.evaluateXPathNamedFunctionReference((XPath3NamedFunctionReference)functionRef, m_argList, 
 											    		                                                                argSeq, prefixTable, m_vars, m_globals_size, getExpressionOwner(), 
 																													    xctxt);
 		}

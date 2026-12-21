@@ -53,7 +53,7 @@ import org.apache.xpath.composite.XPathBuiltInNodeKindExpr;
 import org.apache.xpath.composite.XPathForExpr;
 import org.apache.xpath.composite.XPathIfExpr;
 import org.apache.xpath.composite.XPathMapConstructor;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.composite.XPathSequenceConstructor;
 import org.apache.xpath.composite.XPathSequenceType;
 import org.apache.xpath.composite.XPathSequenceTypeFunctionTest;
@@ -608,7 +608,7 @@ public class ElemVariable extends ElemTemplateElement
         		
         		int arity = Integer.valueOf(funcNameRef.substring(idx + 1)); 
         		
-        		XPathNamedFunctionReference xpathNamedFunctionReference = new XPathNamedFunctionReference();
+        		XPath3NamedFunctionReference xpathNamedFunctionReference = new XPath3NamedFunctionReference();
         		xpathNamedFunctionReference.setFuncLocalName(funcLocalName);
         		xpathNamedFunctionReference.setFuncNamespace(funcNamespace);
         		
@@ -1043,8 +1043,8 @@ public class ElemVariable extends ElemTemplateElement
         else if (selectExpression instanceof XPathBuiltInNodeKindExpr) {
         	var = ((XPathBuiltInNodeKindExpr)selectExpression).execute(xctxt);
         }
-        else if (selectExpression instanceof XPathNamedFunctionReference) {
-        	var = (XPathNamedFunctionReference)selectExpression; 
+        else if (selectExpression instanceof XPath3NamedFunctionReference) {
+        	var = (XPath3NamedFunctionReference)selectExpression; 
         }
   
         if (var == null) {        	        	
@@ -1059,8 +1059,8 @@ public class ElemVariable extends ElemTemplateElement
         	   }        	   
            }
            
-           if ((var == null) && (selectExpression instanceof XPathNamedFunctionReference)) {
-        	   var = (XPathNamedFunctionReference)selectExpression; 
+           if ((var == null) && (selectExpression instanceof XPath3NamedFunctionReference)) {
+        	   var = (XPath3NamedFunctionReference)selectExpression; 
            }           
         }
         
@@ -1925,7 +1925,7 @@ public class ElemVariable extends ElemTemplateElement
 				   String funcReturnTypeSpec = sequenceTypeFunctionTest.getTypedFunctionTestReturnType();
 				   
 				   for (int idx = 0; idx < funcRefCount; idx++) {
-					  XPathNamedFunctionReference funcRef1 = (XPathNamedFunctionReference)((XslTransformData.m_xpathNamedFunctionRefSequence).item(idx));
+					  XPath3NamedFunctionReference funcRef1 = (XPath3NamedFunctionReference)((XslTransformData.m_xpathNamedFunctionRefSequence).item(idx));
 					  ElemFunction elemFunction = funcRef1.getXslStylesheetFunction();
 					  
 					  if (elemFunction != null) {    					  
@@ -2537,11 +2537,11 @@ public class ElemVariable extends ElemTemplateElement
 				}
 			}
 		}
-		else if (var instanceof XPathNamedFunctionReference) {
+		else if (var instanceof XPath3NamedFunctionReference) {
 			XPathSequenceTypeFunctionTest sequenceTypeFunctionTest = seqExpectedTypeData.getSequenceTypeFunctionTest();
 			
 			if (sequenceTypeFunctionTest != null) {			   				
-				XObject xObj = InstanceOf.xslInstanceOfCheckNamedFuncRef((XPathNamedFunctionReference)var, prefixTable, xctxt.getNamespaceContext(), 
+				XObject xObj = InstanceOf.xslInstanceOfCheckNamedFuncRef((XPath3NamedFunctionReference)var, prefixTable, xctxt.getNamespaceContext(), 
 						                                                                                               seqExpectedTypeData, xctxt);
 				if (xObj.bool()) {
 				   result = var;
@@ -2672,7 +2672,7 @@ public class ElemVariable extends ElemTemplateElement
 
     			Expression expr1 = xpathSelect1.getExpression();
     			
-    			if ((m_asAttr != null) && !((expr1 instanceof XPathInlineFunction) || (expr1 instanceof XPathNamedFunctionReference))) {
+    			if ((m_asAttr != null) && !((expr1 instanceof XPathInlineFunction) || (expr1 instanceof XPath3NamedFunctionReference))) {
     				/**
     				 * Doing XSL stylesheet global variable value's xdm type checking, in the
     				 * presence of xsl:variable's "as" attribute. This can find various type errors,
@@ -2851,7 +2851,7 @@ public class ElemVariable extends ElemTemplateElement
     					}
     				}
     			}
-    			else if (expr1 instanceof XPathNamedFunctionReference) {
+    			else if (expr1 instanceof XPath3NamedFunctionReference) {
     				return (XObject)expr1;
     			}
     			else if (expr1 instanceof XSL3ConstructorOrExtensionFunction) {    				

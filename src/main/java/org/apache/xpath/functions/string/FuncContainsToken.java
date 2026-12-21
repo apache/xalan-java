@@ -154,8 +154,10 @@ public class FuncContainsToken extends FunctionMultiArgs {
            for (int idx1 = 0; idx1 < size1; idx1++) {
               String strVal = arg0List.get(idx1);
               
-              // Split the string at whitespace boundaries
-              String[] strPartsArr = strVal.split("\\s+");
+              // Split the string at whitespace boundaries 
+              // (as specified within XML 1.1 spec).
+              
+              String[] strPartsArr = strVal.split("(\\x{20}|\\x{9}|\\x{D}|\\x{A})+");
               
               for (int idx2 = 0; idx2 < strPartsArr.length; idx2++) {
                  String strPart = strPartsArr[idx2];

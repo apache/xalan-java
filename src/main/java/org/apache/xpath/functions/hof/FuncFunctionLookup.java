@@ -37,7 +37,7 @@ import org.apache.xpath.XPathContext;
 import org.apache.xpath.XPathStaticContext;
 import org.apache.xpath.compiler.FunctionTable;
 import org.apache.xpath.composite.XPathExprFuncCallExtendedArg;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.functions.Function;
 import org.apache.xpath.functions.Function2Args;
 import org.apache.xpath.objects.ResultSequence;
@@ -181,7 +181,7 @@ public class FuncFunctionLookup extends Function2Args {
 		
 		if (xslFuncExists) {
 			if (m_extended_arg == null) {
-				XPathNamedFunctionReference xpathNamedFunctionRef = new XPathNamedFunctionReference();
+				XPath3NamedFunctionReference xpathNamedFunctionRef = new XPath3NamedFunctionReference();
 				xpathNamedFunctionRef.setFuncLocalName(localName);
 				xpathNamedFunctionRef.setFuncNamespace(namespace);
 				xpathNamedFunctionRef.setRuntimeArity((short)arity);

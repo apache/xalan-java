@@ -36,7 +36,7 @@ import org.apache.xpath.ExpressionNode;
 import org.apache.xpath.XPathContext;
 import org.apache.xpath.XPathStaticContext;
 import org.apache.xpath.compiler.FunctionTable;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.functions.Function;
 import org.apache.xpath.functions.FunctionDef1Arg;
 import org.apache.xpath.functions.XSL3ConstructorOrExtensionFunction;
@@ -163,8 +163,8 @@ public class FuncFunctionName extends FunctionDef1Arg
 			
 			XObject xObj = var1.execute(xctxt);
 			
-			if (xObj instanceof XPathNamedFunctionReference) {
-			   XPathNamedFunctionReference xpathNamedFunctionReference = (XPathNamedFunctionReference)xObj;
+			if (xObj instanceof XPath3NamedFunctionReference) {
+			   XPath3NamedFunctionReference xpathNamedFunctionReference = (XPath3NamedFunctionReference)xObj;
 			   
 			   result = getFunctionNameFromNamedFuncRef(xpathNamedFunctionReference, funcTable, xctxt, srcLocator);
 			}
@@ -180,13 +180,13 @@ public class FuncFunctionName extends FunctionDef1Arg
 			   throw new TransformerException("XPST0017 : An XPath function definition for the supplied function reference not found.", srcLocator);
 			}
 		}
-		else if (m_arg0 instanceof XPathNamedFunctionReference) {
-			XPathNamedFunctionReference xpathNamedFunctionReference = (XPathNamedFunctionReference)m_arg0;
+		else if (m_arg0 instanceof XPath3NamedFunctionReference) {
+			XPath3NamedFunctionReference xpathNamedFunctionReference = (XPath3NamedFunctionReference)m_arg0;
 			
 			result = getFunctionNameFromNamedFuncRef(xpathNamedFunctionReference, funcTable, xctxt, srcLocator);			   			   
 		}
-		else if (xObjArg instanceof XPathNamedFunctionReference) {
-            XPathNamedFunctionReference xpathNamedFunctionReference = (XPathNamedFunctionReference)xObjArg;
+		else if (xObjArg instanceof XPath3NamedFunctionReference) {
+            XPath3NamedFunctionReference xpathNamedFunctionReference = (XPath3NamedFunctionReference)xObjArg;
 			
 			result = getFunctionNameFromNamedFuncRef(xpathNamedFunctionReference, funcTable, xctxt, srcLocator);	
 		}
@@ -200,8 +200,8 @@ public class FuncFunctionName extends FunctionDef1Arg
 			
 			XObject xObj = xsl3ConstructorOrExtensionFunction.execute(xctxt);
 			
-			if (xObj instanceof XPathNamedFunctionReference) {
-				XPathNamedFunctionReference xpathNamedFunctionReference = (XPathNamedFunctionReference)xObj;
+			if (xObj instanceof XPath3NamedFunctionReference) {
+				XPath3NamedFunctionReference xpathNamedFunctionReference = (XPath3NamedFunctionReference)xObj;
 				
 				result = getFunctionNameFromNamedFuncRef(xpathNamedFunctionReference, funcTable, xctxt, srcLocator);
 			}
@@ -245,7 +245,7 @@ public class FuncFunctionName extends FunctionDef1Arg
 	 * @return										An XSL function's name as xs:QName value
 	 * @throws TransformerException
 	 */
-	private XObject getFunctionNameFromNamedFuncRef(XPathNamedFunctionReference xpathNamedFunctionReference, 
+	private XObject getFunctionNameFromNamedFuncRef(XPath3NamedFunctionReference xpathNamedFunctionReference, 
 			                                        FunctionTable funcTable, XPathContext xctxt, SourceLocator srcLocator) throws TransformerException {
 		
 		XObject result = null;

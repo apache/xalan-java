@@ -145,7 +145,7 @@ public class XPathLetExpr extends Expression {
 
     		   Expression expr1 = letExprVarBindingXPath.getExpression();
 
-    		   XPathNamedFunctionReference xpathNamedFuncRef = null;
+    		   XPath3NamedFunctionReference xpathNamedFuncRef = null;
     		   
     		   if (expr1 instanceof XPathSequenceConstructor) {
     			   XObject xObj = ((XPathSequenceConstructor)expr1).execute(xctxt);
@@ -154,16 +154,16 @@ public class XPathLetExpr extends Expression {
     				   ResultSequence rSeq = (ResultSequence)xObj;
     				   XObject xObj2 = rSeq.item(0);
     				   
-    				   if (xObj2 instanceof XPathNamedFunctionReference) {
-    					   xpathNamedFuncRef = (XPathNamedFunctionReference)xObj2;  
+    				   if (xObj2 instanceof XPath3NamedFunctionReference) {
+    					   xpathNamedFuncRef = (XPath3NamedFunctionReference)xObj2;  
     				   }
     			   }
     			   else {
     				   varBindingEvalResult = xObj; 
     			   }
     		   }
-    		   else if (expr1 instanceof XPathNamedFunctionReference) {
-    			   xpathNamedFuncRef = (XPathNamedFunctionReference)expr1; 
+    		   else if (expr1 instanceof XPath3NamedFunctionReference) {
+    			   xpathNamedFuncRef = (XPath3NamedFunctionReference)expr1; 
     		   }    		   
     		   else if (expr1 instanceof Function) {
     			   varBindingEvalResult = expr1.execute(xctxt);

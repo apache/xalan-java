@@ -36,7 +36,7 @@ import org.apache.xpath.XPathStaticContext;
 import org.apache.xpath.compiler.FunctionTable;
 import org.apache.xpath.composite.XPathArrayConstructor;
 import org.apache.xpath.composite.XPathMapConstructor;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.functions.FuncArgPlaceholder;
 import org.apache.xpath.functions.Function;
 import org.apache.xpath.functions.Function2Args;
@@ -223,8 +223,8 @@ public class FuncArrayForEach extends Function2Args {
         		// no op
         	}
         }
-        else if (m_arg1 instanceof XPathNamedFunctionReference) {
-            XPathNamedFunctionReference xpathNamedFuncRef = (XPathNamedFunctionReference)m_arg1;
+        else if (m_arg1 instanceof XPath3NamedFunctionReference) {
+            XPath3NamedFunctionReference xpathNamedFuncRef = (XPath3NamedFunctionReference)m_arg1;
             String localName = xpathNamedFuncRef.getFuncLocalName();
             String fNamespace = xpathNamedFuncRef.getFuncNamespace();
             short arity = xpathNamedFuncRef.getRuntimeArity();

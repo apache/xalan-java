@@ -504,8 +504,8 @@ public class XPathSequenceTypeSupport {
             int itemTypeOccurenceIndicator = seqExpectedTypeData.getItemTypeOccurrenceIndicator();
             XPathSequenceTypeKindTest sequenceTypeKindTest = seqExpectedTypeData.getSequenceTypeKindTest();            
             
-            if (srcValue instanceof XPathNamedFunctionReference) {
-            	XPathNamedFunctionReference xpathNamedFuncRef = (XPathNamedFunctionReference)srcValue; 
+            if (srcValue instanceof XPath3NamedFunctionReference) {
+            	XPath3NamedFunctionReference xpathNamedFuncRef = (XPath3NamedFunctionReference)srcValue; 
             	XPathSequenceTypeFunctionTest seqTypeFunctionTest = seqExpectedTypeData.getSequenceTypeFunctionTest();
             	
             	if (seqTypeFunctionTest != null) {

@@ -57,7 +57,7 @@ import org.apache.xpath.XPathContext;
 import org.apache.xpath.XPathStaticContext;
 import org.apache.xpath.compiler.FunctionTable;
 import org.apache.xpath.compiler.XPathParser;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.composite.XPathSequenceType;
 import org.apache.xpath.composite.XPathSequenceTypeArrayTest;
 import org.apache.xpath.composite.XPathSequenceTypeFunctionTest;
@@ -530,8 +530,8 @@ public class InstanceOf extends XPathOperator
       else if (left instanceof XPath3FunctionItem) {    	      	  
     	  left = xslTrfElemFunctionItemToInlineFuncExpr((XPath3FunctionItem)left, prefixResolver, xctxt);
       }
-      else if (left instanceof XPathNamedFunctionReference) {
-    	  result = xslInstanceOfCheckNamedFuncRef((XPathNamedFunctionReference)left, nsPrefixTable, prefixResolver, 
+      else if (left instanceof XPath3NamedFunctionReference) {
+    	  result = xslInstanceOfCheckNamedFuncRef((XPath3NamedFunctionReference)left, nsPrefixTable, prefixResolver, 
     			                                                                                                  seqTypedData, xctxt);
     	  
     	  return result;
@@ -1737,7 +1737,7 @@ public class InstanceOf extends XPathOperator
     * @return                                         An xdm true or false result
     * @throws TransformerException
     */
-   public static XObject xslInstanceOfCheckNamedFuncRef(XPathNamedFunctionReference xpathNamedFunctionReference,
+   public static XObject xslInstanceOfCheckNamedFuncRef(XPath3NamedFunctionReference xpathNamedFunctionReference,
 		                                                List<XMLNSDecl> nsPrefixTable, PrefixResolver xmlNsPrefixResolver, 
 		                                                XPathSequenceType seqTypedData, XPathContext xctxt) throws TransformerException {
 	

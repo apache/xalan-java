@@ -47,7 +47,7 @@ import org.apache.xml.utils.QName;
 import org.apache.xpath.Expression;
 import org.apache.xpath.XPathContext;
 import org.apache.xpath.XPathStaticContext;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XBoolean;
 import org.apache.xpath.objects.XBooleanStatic;
@@ -878,13 +878,13 @@ public class FuncSerialize extends FunctionMultiArgs {
 					
 					rSeqResult.add(new XSString(str1));
 				}
-				else if ((arg0Expr instanceof XPathNamedFunctionReference) || (xObj1 instanceof XPathNamedFunctionReference)) {
-					XPathNamedFunctionReference xpathNamedFunctionReference = null;
-					if (arg0Expr instanceof XPathNamedFunctionReference) {
-					   xpathNamedFunctionReference = (XPathNamedFunctionReference)arg0Expr; 
+				else if ((arg0Expr instanceof XPath3NamedFunctionReference) || (xObj1 instanceof XPath3NamedFunctionReference)) {
+					XPath3NamedFunctionReference xpathNamedFunctionReference = null;
+					if (arg0Expr instanceof XPath3NamedFunctionReference) {
+					   xpathNamedFunctionReference = (XPath3NamedFunctionReference)arg0Expr; 
 					}
 					else {					
-					   xpathNamedFunctionReference = (XPathNamedFunctionReference)xObj1;
+					   xpathNamedFunctionReference = (XPath3NamedFunctionReference)xObj1;
 					}
 					
 					String funcName = xpathNamedFunctionReference.getFuncLocalName();

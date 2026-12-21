@@ -44,7 +44,7 @@ import org.apache.xpath.XPathContext;
 import org.apache.xpath.XPathVisitor;
 import org.apache.xpath.axes.SelfIteratorNoPredicate;
 import org.apache.xpath.compiler.Keywords;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.functions.FuncRandomNumberGenerator;
 import org.apache.xpath.functions.XSL3ConstructorOrExtensionFunction;
 import org.apache.xpath.functions.XSL3FunctionService;
@@ -598,7 +598,7 @@ public class XPathOperator extends Expression implements ExpressionOwner
    * @return                        Boolean value true or false
    */
   protected boolean isXPathOperandXdmFunctionItem(XObject xObj) {
-	  boolean result = ((xObj instanceof XPathInlineFunction) || (xObj instanceof XPathNamedFunctionReference)
+	  boolean result = ((xObj instanceof XPathInlineFunction) || (xObj instanceof XPath3NamedFunctionReference)
 			                                                  || (xObj instanceof XPath3FunctionItem));
 	  
 	  return result;

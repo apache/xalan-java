@@ -111,7 +111,7 @@ import org.apache.xpath.composite.XPathLetExpr;
 import org.apache.xpath.composite.XPathLetExprVarBinding;
 import org.apache.xpath.composite.XPathLiteralWithPredicate;
 import org.apache.xpath.composite.XPathMapConstructor;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.composite.XPathQuantifiedExpr;
 import org.apache.xpath.composite.XPathSequenceBinaryOpExpr;
 import org.apache.xpath.composite.XPathSequenceConstructor;
@@ -312,7 +312,7 @@ public class XPathParser
   
   static XPathSequenceTypeExpr m_xpathSequenceTypeExpr = null;
   
-  static XPathNamedFunctionReference m_xpathNamedFunctionReference = null;
+  static XPath3NamedFunctionReference m_xpathNamedFunctionReference = null;
   
   static XPathExprFunctionCallSuffix m_xpathExprWithFuncCallSuffix = null;
   
@@ -14364,7 +14364,7 @@ public class XPathParser
 
 					insertOp(opPos, 2, OpCodes.XPath3OpCodes.OP_NAMED_FUNCTION_REFERENCE);
 
-					m_xpathNamedFunctionReference = new XPathNamedFunctionReference();
+					m_xpathNamedFunctionReference = new XPath3NamedFunctionReference();
 					m_xpathNamedFunctionReference.setFuncLocalName(funcName);
 					m_xpathNamedFunctionReference.setFuncNamespace(funcNamespaceUri);									
 					String funcArityStr = namedFuncRef.substring(namedFuncRef.indexOf('#') + 1);				
@@ -14402,7 +14402,7 @@ public class XPathParser
 				
 				insertOp(opPos, 2, OpCodes.XPath3OpCodes.OP_NAMED_FUNCTION_REFERENCE);
 
-				m_xpathNamedFunctionReference = new XPathNamedFunctionReference();
+				m_xpathNamedFunctionReference = new XPath3NamedFunctionReference();
 				m_xpathNamedFunctionReference.setFuncLocalName(funcName);
 				m_xpathNamedFunctionReference.setFuncNamespace(funcNamespaceUri);					
 				String funcArityStr = namedFuncRef.substring(namedFuncRef.indexOf('#') + 1);
@@ -14445,7 +14445,7 @@ public class XPathParser
 					
 					insertOp(opPos, 2, OpCodes.XPath3OpCodes.OP_NAMED_FUNCTION_REFERENCE);
 
-					m_xpathNamedFunctionReference = new XPathNamedFunctionReference();
+					m_xpathNamedFunctionReference = new XPath3NamedFunctionReference();
 					m_xpathNamedFunctionReference.setFuncLocalName(funcName);
 					m_xpathNamedFunctionReference.setFuncNamespace(funcNamespaceUri);					
 					String funcArityStr = namedFuncRef.substring(namedFuncRef.indexOf('#') + 1);
@@ -14563,7 +14563,7 @@ public class XPathParser
 					
 					appendOp(2, OpCodes.XPath3OpCodes.OP_NAMED_FUNCTION_REFERENCE);
 
-					m_xpathNamedFunctionReference = new XPathNamedFunctionReference();
+					m_xpathNamedFunctionReference = new XPath3NamedFunctionReference();
 					m_xpathNamedFunctionReference.setFuncLocalName(funcLocalName);
 					m_xpathNamedFunctionReference.setFuncNamespace(XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI);			
 					
@@ -14595,7 +14595,7 @@ public class XPathParser
 
 					insertOp(opPos, 2, OpCodes.XPath3OpCodes.OP_NAMED_FUNCTION_REFERENCE);
 
-					m_xpathNamedFunctionReference = new XPathNamedFunctionReference();
+					m_xpathNamedFunctionReference = new XPath3NamedFunctionReference();
 					m_xpathNamedFunctionReference.setFuncLocalName(funcLocalName);
 					m_xpathNamedFunctionReference.setFuncNamespace(XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI);			
 					

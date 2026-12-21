@@ -86,10 +86,9 @@ public class XPathContext extends XPathStaticContext
   
   /**
    * Boolean value, indicating whether XML 1.1 supported 
-   * is active, for XPath expression processing. The default 
-   * value is true.
+   * is active.
    */
-  private boolean m_xml_1_1 = true;
+  private boolean m_xml_1_1 = false;
   
   /**
    * state of the secure processing feature.

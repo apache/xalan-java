@@ -32,7 +32,7 @@ import org.apache.xml.dtm.DTMCursorIterator;
 import org.apache.xml.utils.QName;
 import org.apache.xpath.XPath;
 import org.apache.xpath.XPathContext;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.functions.XSL3FunctionService;
 import org.apache.xpath.functions.XSLFunctionBuilder;
 import org.apache.xpath.objects.ResultSequence;
@@ -107,7 +107,7 @@ public class FuncFoldLeft extends XPathHigherOrderBuiltinFunction {
         
         XPathInlineFunction foldLeftInlineFuncArg = null;
         
-        XPathNamedFunctionReference xpathNamedFunctionRef = null;
+        XPath3NamedFunctionReference xpathNamedFunctionRef = null;
         
         ElemFunction elemFunction = null;
         
@@ -126,8 +126,8 @@ public class FuncFoldLeft extends XPathHigherOrderBuiltinFunction {
         else if (m_arg2 instanceof XPathInlineFunction) {
            foldLeftInlineFuncArg = (XPathInlineFunction)m_arg2;                                           
         }
-        else if (m_arg2 instanceof XPathNamedFunctionReference) {
-           xpathNamedFunctionRef = (XPathNamedFunctionReference)m_arg2;
+        else if (m_arg2 instanceof XPath3NamedFunctionReference) {
+           xpathNamedFunctionRef = (XPath3NamedFunctionReference)m_arg2;
         }
         else if (m_arg2 instanceof NodeTest) {
            transformerImpl = getTransformerImplFromXPathExpression(m_arg2);

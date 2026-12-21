@@ -26,14 +26,17 @@ import org.apache.xpath.XPathVisitor;
 import org.apache.xpath.objects.XObject;
 
 /**
- * Class definition, to represent an XPath 3.1 named 
- * function reference expression.
+ * Class definition, to implement an XPath 3.1 named function 
+ * reference expression. An object of this class, represents an 
+ * XPath named function reference, corresponding to an XPath 
+ * built-in function and XSL stylesheet function. An object of this
+ * class, is also an xdm function item.
  * 
  * @author Mukul Gandhi <mukulg@apache.org>
  * 
  * @xsl.usage advanced
  */
-public class XPathNamedFunctionReference extends XObject {
+public class XPath3NamedFunctionReference extends XObject {
 
 	private static final long serialVersionUID = -2448144139309343329L;
 	

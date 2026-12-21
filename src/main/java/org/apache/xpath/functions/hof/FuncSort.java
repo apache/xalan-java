@@ -42,7 +42,7 @@ import org.apache.xpath.XPathContext;
 import org.apache.xpath.XPathStaticContext;
 import org.apache.xpath.compiler.FunctionTable;
 import org.apache.xpath.compiler.Keywords;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.functions.Function;
 import org.apache.xpath.functions.FunctionMultiArgs;
 import org.apache.xpath.functions.WrongNumberArgsException;
@@ -187,8 +187,8 @@ public class FuncSort extends FunctionMultiArgs
 
                 		  inpSeqItemWithSortKeyValueList.add(new InpSeqItemWithSortKeyValue(xNodeSetItem, sortKeyVal)); 
             		  }
-            		  else if (arg2obj instanceof XPathNamedFunctionReference) {
-            			  XPathNamedFunctionReference namedFuncRef = (XPathNamedFunctionReference)arg2obj;
+            		  else if (arg2obj instanceof XPath3NamedFunctionReference) {
+            			  XPath3NamedFunctionReference namedFuncRef = (XPath3NamedFunctionReference)arg2obj;
             			  String funcNamespace = namedFuncRef.getFuncNamespace();
             			  String funcLocalName = namedFuncRef.getFuncLocalName();
 
@@ -298,8 +298,8 @@ public class FuncSort extends FunctionMultiArgs
 
             		  inpSeqItemWithSortKeyValueList.add(new InpSeqItemWithSortKeyValue(xNodeSetItem, sortKeyVal));
             	  }
-            	  else if (m_arg2 instanceof XPathNamedFunctionReference) {
-             		  XPathNamedFunctionReference namedFuncRef = (XPathNamedFunctionReference)m_arg2;
+            	  else if (m_arg2 instanceof XPath3NamedFunctionReference) {
+             		  XPath3NamedFunctionReference namedFuncRef = (XPath3NamedFunctionReference)m_arg2;
                       String funcNamespace = namedFuncRef.getFuncNamespace();
                       String funcLocalName = namedFuncRef.getFuncLocalName();
                       
@@ -476,8 +476,8 @@ public class FuncSort extends FunctionMultiArgs
 	                 
 	                 inpSeqItemWithSortKeyValueList.add(new InpSeqItemWithSortKeyValue(inputSeqItem, sortKeyVal));
             	 }
-            	 else if (m_arg2 instanceof XPathNamedFunctionReference) {
-            		 XPathNamedFunctionReference namedFuncRef = (XPathNamedFunctionReference)m_arg2;
+            	 else if (m_arg2 instanceof XPath3NamedFunctionReference) {
+            		 XPath3NamedFunctionReference namedFuncRef = (XPath3NamedFunctionReference)m_arg2;
                      String funcNamespace = namedFuncRef.getFuncNamespace();
                      String funcLocalName = namedFuncRef.getFuncLocalName();
                      

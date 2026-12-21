@@ -39,7 +39,7 @@ import org.apache.xpath.axes.LocPathIterator;
 import org.apache.xpath.axes.SelfIteratorNoPredicate;
 import org.apache.xpath.compiler.XPathParser;
 import org.apache.xpath.composite.XPathArrayConstructor;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.composite.XPathSequenceConstructor;
 import org.apache.xpath.composite.XPathSequenceType;
 import org.apache.xpath.functions.Function;
@@ -649,7 +649,7 @@ public class ElemSequence extends ElemTemplateElement
 						  if (elemFunction != null) {
 							  // Evaluation of xsl:sequence instruction resulted in a single 
 							  // xsl:function xdm function item. 
-							  XPathNamedFunctionReference xpathNamedFunctionReference = new XPathNamedFunctionReference();
+							  XPath3NamedFunctionReference xpathNamedFunctionReference = new XPath3NamedFunctionReference();
 							  xpathNamedFunctionReference.setXslStylesheetFunction(elemFunction, getStylesheetRoot());
 							  xpathNamedFunctionReference.setRuntimeArity(elemFunction.getArity());
 
@@ -690,7 +690,7 @@ public class ElemSequence extends ElemTemplateElement
 						  if (xpathExpr instanceof NodeTest) {
 							  ElemFunction elemFunction = FunctionUtil.getElemFunctionFromNodeTestExpression((NodeTest)xpathExpr, srcLocator);
 							  if (elemFunction != null) {
-								  XPathNamedFunctionReference xpathNamedFunctionReference = new XPathNamedFunctionReference();
+								  XPath3NamedFunctionReference xpathNamedFunctionReference = new XPath3NamedFunctionReference();
 								  xpathNamedFunctionReference.setXslStylesheetFunction(elemFunction, getStylesheetRoot());
 								  xpathNamedFunctionReference.setRuntimeArity(elemFunction.getArity());
 
@@ -711,7 +711,7 @@ public class ElemSequence extends ElemTemplateElement
 					  boolList = new ArrayList<Boolean>();
 					  for (int idx = 0; idx < rSeq.size(); idx++) {
 						  XObject xObj = rSeq.item(idx);
-						  if (xObj instanceof XPathNamedFunctionReference) {
+						  if (xObj instanceof XPath3NamedFunctionReference) {
 							  boolList.add(Boolean.valueOf(true));
 						  }
 					  }
@@ -719,7 +719,7 @@ public class ElemSequence extends ElemTemplateElement
 					  if (boolList.size() == rSeq.size()) {
 						  for (int idx = 0; idx < rSeq.size(); idx++) {
 							  XObject xObj = rSeq.item(idx);
-							  (XslTransformData.m_xpathNamedFunctionRefSequence).add((XPathNamedFunctionReference)xObj);
+							  (XslTransformData.m_xpathNamedFunctionRefSequence).add((XPath3NamedFunctionReference)xObj);
 						  }
 					  }
 					  
@@ -897,14 +897,14 @@ public class ElemSequence extends ElemTemplateElement
 			  }
 
 			  if (result == null) {
-				  if (selectExpression instanceof XPathNamedFunctionReference) {
-					 (XslTransformData.m_xpathNamedFunctionRefSequence).add((XPathNamedFunctionReference)selectExpression); 
+				  if (selectExpression instanceof XPath3NamedFunctionReference) {
+					 (XslTransformData.m_xpathNamedFunctionRefSequence).add((XPath3NamedFunctionReference)selectExpression); 
 				  }
 				  else {
 					  result = m_selectPattern.execute(xctxt, sourceNode, this);
 					  
-					  if (result instanceof XPathNamedFunctionReference) {
-						  (XslTransformData.m_xpathNamedFunctionRefSequence).add((XPathNamedFunctionReference)result);  
+					  if (result instanceof XPath3NamedFunctionReference) {
+						  (XslTransformData.m_xpathNamedFunctionRefSequence).add((XPath3NamedFunctionReference)result);  
 					  }
 				  }				  				  
 			  }        

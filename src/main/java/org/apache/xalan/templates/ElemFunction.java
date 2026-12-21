@@ -48,7 +48,7 @@ import org.apache.xpath.XPathContext;
 import org.apache.xpath.XPathStaticContext;
 import org.apache.xpath.compiler.FunctionTable;
 import org.apache.xpath.compiler.Keywords;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.composite.XPathSequenceType;
 import org.apache.xpath.composite.XPathSequenceTypeArrayTest;
 import org.apache.xpath.composite.XPathSequenceTypeFunctionTest;
@@ -778,8 +778,8 @@ public class ElemFunction extends ElemTemplate
     					  else {
     						  if ((XslTransformData.m_xpathNamedFunctionRefSequence).size() == 1) {
     							  funcResultConvertedVal = (XslTransformData.m_xpathNamedFunctionRefSequence).item(0);        					
-    							  if (funcResultConvertedVal instanceof XPathNamedFunctionReference) {
-    								  XPathNamedFunctionReference xpathNamedFunctionReference = (XPathNamedFunctionReference)funcResultConvertedVal;
+    							  if (funcResultConvertedVal instanceof XPath3NamedFunctionReference) {
+    								  XPath3NamedFunctionReference xpathNamedFunctionReference = (XPath3NamedFunctionReference)funcResultConvertedVal;
     								  if (xpathNamedFunctionReference.getXslStylesheetFunction() == null) {
     									  String funcNamespace = xpathNamedFunctionReference.getFuncNamespace();
     									  int actualFuncArity = 0;           
@@ -966,10 +966,10 @@ public class ElemFunction extends ElemTemplate
      
      int itemTypeOccurenceIndicator = seqExpectedTypeData.getItemTypeOccurrenceIndicator();
      
-     if (xdmValue instanceof XPathNamedFunctionReference) {
+     if (xdmValue instanceof XPath3NamedFunctionReference) {
     	 XPathSequenceTypeFunctionTest seqTypeFunctionTest = seqExpectedTypeData.getSequenceTypeFunctionTest();
     	 if (seqTypeFunctionTest != null) {
-    		 XPathNamedFunctionReference xpathNamedFunctionReference = (XPathNamedFunctionReference)xdmValue;    		 
+    		 XPath3NamedFunctionReference xpathNamedFunctionReference = (XPath3NamedFunctionReference)xdmValue;    		 
     		 if (seqTypeFunctionTest.isAnyFunctionTest()) {
     			 result = new ResultSequence();
     			 result.add(xpathNamedFunctionReference);
@@ -1841,7 +1841,7 @@ public class ElemFunction extends ElemTemplate
 					  for (int idx = 0; idx < rSeqLength; idx++) {
 						  XObject xObj = rSeq.item(idx);
 						  if (seqExpectedTypeData.getSequenceTypeFunctionTest() != null) {
-							  if (!((xObj instanceof XPathNamedFunctionReference) || (xObj instanceof XPathInlineFunction))) {
+							  if (!((xObj instanceof XPath3NamedFunctionReference) || (xObj instanceof XPathInlineFunction))) {
 								  isSrcValueTypeOk = false;
 								  // REVISIT : To check for xObj value's conformance with details in 
 								  // the object seqExpectedTypeData.getSequenceTypeFunctionTest()

@@ -167,6 +167,8 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
     
     public static final String ASSERT_STRING_VALUE = "assert-string-value";
     
+    public static final String NORMALIZE_SPACE = "normalize-space";
+    
     public static final String ASSERT_EMPTY = "assert-empty";
     
     public static final String ASSERT_PERMUTATION = "assert-permutation";
@@ -213,7 +215,9 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
     
     public static final String XML_VERSION = "xml-version";
     
-    public static final String XML_VERSION_VALUE = "1.1";
+    public static final String XML_VERSION_1_0 = "1.0";
+    
+    public static final String XML_VERSION_1_1 = "1.1";
     
     public static final String XSD_VERSION = "xsd-version";
     
@@ -280,7 +284,7 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 	
 	protected static List<String> m_skipped_tests_list = new ArrayList<String>();
 	
-	private Document m_xslTestCatalogDocument = null;
+	private Document m_xslTestCatalogDocument = null; 
     
 	
     /**
@@ -353,10 +357,6 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 						try {
 							String testCaseNameStr = testCaseElem.getAttribute(NAME);												
 							NodeList envNodeList = testCaseElem.getElementsByTagName(ENVIRONMENT);							
-																					
-							// Boolean value, indicating whether XML 1.1 support 
-							// is enabled, for XPath expression evaluation.
-							boolean is_xml_1_1 = true;
 
 							xctxt = getXPathContext();
 							
@@ -675,6 +675,25 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 
 								continue;
 							}
+							
+							if (dependencySpecified) {
+								for (int idx = 0; idx < size1; idx++) {
+									Element elem3 = (Element)(depNodeList.item(idx));
+									String depType = elem3.getAttribute(TYPE);
+									String depValue = elem3.getAttribute(VALUE);
+									
+									if (XML_VERSION.equals(depType)) {
+										if (XML_VERSION_1_1.equals(depValue)) {
+											xctxt.setXML11Support(true);
+										}
+										else if (XML_VERSION_1_0.equals(depValue)) {
+											xctxt.setXML11Support(false);
+										}
+										
+										break;
+									}
+								}	
+							}
 
 							for (int idx = 0; idx < size1; idx++) {
 								Element elem3 = null;
@@ -694,28 +713,8 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 										                                                || (FEATURE.equals(depType) && 
 										                                                		                   (XPATH_HIGHER_ORDER_FUNC.equals(depValue) || 
 										                                                		                    NON_UNICODE_CODEPOINT_COLLATION.equals(depValue)))
-										                                                || DEFAULT_LANGUAGE.equals(depType)) {								
-																		
-									if (!XML_VERSION.equals(depType)) {
-										for (int idx2 = (idx + 1); idx2 < size1; idx2++) {
-											if (dependencySpecified) {
-												Element el1 = (Element)(depNodeList.item(idx2));
-												String depType2 = el1.getAttribute(TYPE);
-												String depValue2 = el1.getAttribute(VALUE);
-												
-												if (XML_VERSION.equals(depType2)) {
-													if (XML_VERSION_VALUE.equals(depValue2)) {
-													   is_xml_1_1 = false;
-													   
-													   xctxt.setXML11Support(false);
-													}
-													
-													break;
-												}
-											} 
-										}
-									}
-									
+										                                                || DEFAULT_LANGUAGE.equals(depType)) {																											
+																											
 									Element elemNode1 = (Element)((testCaseElem.getElementsByTagName(TEST)).item(0));																		
 									
 									xpathExprStr = elemNode1.getTextContent();
@@ -728,12 +727,7 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 											sourceNode = xctxt.getCurrentNode();
 										}
 
-										XPath xpathObj = null;
-										
-										if (m_xslTransformTestSetFilePath.contains("fn/tokenize.xml") && 
-												                                                        "fn-tokenize-50".equals(testCaseNameStr)) {
-										    xctxt.setXML11Support(true);
-										}										
+										XPath xpathObj = null;																				
 
 										// Run XPath parse within a specified timeout, to 
 										// avoid XPath parse inf loop.
@@ -752,8 +746,7 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 										try {
 											// Configuring, XPath parse evaluation timeout
 											
-											//long xpathExprEvalTimeOut = 15;
-											long xpathExprEvalTimeOut = 1000;
+											long xpathExprEvalTimeOut = 15;
 
 											xpathObj = future1.get(xpathExprEvalTimeOut, TimeUnit.SECONDS);
 										} 
@@ -763,7 +756,7 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 										}
 
 										if (xpathObj != null) {																																												
-											xpathResultObj = xpathObj.execute(xctxt, sourceNode, xmlNsPrefixResolver);
+											xpathResultObj = xpathObj.execute(xctxt, sourceNode, xmlNsPrefixResolver);											
 											
 											if (xpathResultObj instanceof XNumber) {
 											   xpathResultObj = XslTransformEvaluationHelper.getXNumberNormalizedValue((XNumber)xpathResultObj);
@@ -821,7 +814,7 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 										   xctxt.popCurrentNode();
 										}
 										
-										xctxt.setXML11Support(true);
+										xctxt.setXML11Support(false);
 									}
 
 									break;
@@ -835,6 +828,17 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 								if (child.getNodeType() == Node.ELEMENT_NODE) {
 									Element resultElem1 = (Element)child;
 									String nodeName2 = resultElem1.getNodeName();
+									
+									boolean isNormalizeSpace = false;
+									
+									if (ASSERT_STRING_VALUE.equals(nodeName2)) {
+									   String normalizeSpaceStr = resultElem1.getAttribute(NORMALIZE_SPACE);
+									   
+									   if (TRUE.equals(normalizeSpaceStr)) {
+										  isNormalizeSpace = true;  
+									   }									   									   
+									}
+									
 									String expectedResultStr = null;
 									
 									if (ASSERT_XML.equals(nodeName2)) {
@@ -1032,7 +1036,7 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 										}
 									}
 									else if (ASSERT_FALSE.equals(nodeName2)) {
-										if (!is_xml_1_1 && "FOCH0001".equals(runTimeErrCode)) {
+										if (!xctxt.isXML11Support() && "FOCH0001".equals(runTimeErrCode)) {
 										   elemTestResult.setAttribute(STATUS, PASS);	
 										}										
 										else if ((xpathResultObj != null) && !xpathResultObj.bool() && (runTimeErrCode == null)) {
@@ -1191,7 +1195,11 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 												   resultStr1 = (XslTransformEvaluationHelper.getStrVal(xpathResultObj));												   
 												}
 												else {
-												   resultStr1 = (XslTransformEvaluationHelper.getStrVal(xpathResultObj)).trim();
+												   resultStr1 = XslTransformEvaluationHelper.getStrVal(xpathResultObj);
+												   
+												   if (isNormalizeSpace) {
+													  resultStr1 = resultStr1.trim();  
+												   }
 												}
 												
 												boolean isCheckOk = false;
@@ -1472,7 +1480,15 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 												if (node2.getNodeType() == Node.ELEMENT_NODE) {
 													Element elNode1 = (Element)node2;
 													String nodeName3 = elNode1.getNodeName();
-													String expectedResultStr2 = elNode1.getTextContent();                                 		  
+													String expectedResultStr2 = elNode1.getTextContent();
+													
+													if (ASSERT_STRING_VALUE.equals(nodeName3)) {
+														String normalizeSpaceStr = elNode1.getAttribute(NORMALIZE_SPACE);
+
+														if (TRUE.equals(normalizeSpaceStr)) {
+															isNormalizeSpace = true;  
+														}
+													}
 
 													if ((xpathResultObj != null) && ASSERT.equals(nodeName3)) {
 														expectedResultStr2 = getXPathNormalizedStr(expectedResultStr2);
@@ -1796,7 +1812,11 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 																resultStr1 = (XslTransformEvaluationHelper.getStrVal(xpathResultObj));
 															}
 															else {
-																resultStr1 = (XslTransformEvaluationHelper.getStrVal(xpathResultObj)).trim();
+																resultStr1 = XslTransformEvaluationHelper.getStrVal(xpathResultObj);
+																
+																if (isNormalizeSpace) {
+																   resultStr1 = resultStr1.trim();  
+																}
 															}
 															
 															if ((xpathResultObj instanceof XSDouble) && ((XSDouble)xpathResultObj).getIsSrcFloat()) {
@@ -2151,7 +2171,15 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 												if (node2.getNodeType() == Node.ELEMENT_NODE) {
 													Element elNode1 = (Element)node2;
 													String nodeName3 = elNode1.getNodeName();
-													String expectedResultStr2 = elNode1.getTextContent();                                 		  
+													String expectedResultStr2 = elNode1.getTextContent(); 
+													
+													if (ASSERT_STRING_VALUE.equals(nodeName3)) {
+														String normalizeSpaceStr = elNode1.getAttribute(NORMALIZE_SPACE);
+
+														if (TRUE.equals(normalizeSpaceStr)) {
+															isNormalizeSpace = true;  
+														}
+													}
 
 													if ((xpathResultObj != null) && ASSERT.equals(nodeName3)) {
 														expectedResultStr2 = getXPathNormalizedStr(expectedResultStr2);
@@ -2462,7 +2490,11 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 																resultStr1 = (XslTransformEvaluationHelper.getStrVal(xpathResultObj));
 															}
 															else {
-																resultStr1 = (XslTransformEvaluationHelper.getStrVal(xpathResultObj)).trim();
+																resultStr1 = XslTransformEvaluationHelper.getStrVal(xpathResultObj);
+																
+																if (isNormalizeSpace) {
+																   resultStr1 = resultStr1.trim();	
+																}
 															}
 															
 															if ((xpathResultObj instanceof XSDouble) && ((XSDouble)xpathResultObj).getIsSrcFloat()) {

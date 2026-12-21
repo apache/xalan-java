@@ -29,7 +29,7 @@ import org.apache.xpath.Expression;
 import org.apache.xpath.XPath;
 import org.apache.xpath.XPathContext;
 import org.apache.xpath.composite.XPath3IdentityExpr;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.composite.XPathSequenceConstructor;
 import org.apache.xpath.functions.FuncArgPlaceholder;
 import org.apache.xpath.functions.FuncDistinctValues;
@@ -158,7 +158,7 @@ public class XPathArrowOp extends XPathOperator
     	 
     	 result = xsl3ConstructorOrExtensionFunction.execute(xctxt);
       }
-      else if (m_right instanceof XPathNamedFunctionReference) {
+      else if (m_right instanceof XPath3NamedFunctionReference) {
     	  if ((m_xpath_arrowOpRemainingExprStr != null) && m_xpath_arrowOpRemainingExprStr.startsWith("(") 
     			                                        && m_xpath_arrowOpRemainingExprStr.endsWith(")")) {    				     		  
     		  int size2 = m_xpath_arrowOpRemainingExprStr.length();
@@ -189,7 +189,7 @@ public class XPathArrowOp extends XPathOperator
     			  ResultSequence argSeq = new ResultSequence();
     			  argSeq.add(lArgObj);
 
-    			  result = m_xsl3FunctionService.evaluateXPathNamedFunctionReference((XPathNamedFunctionReference)m_right, null, argSeq, 
+    			  result = m_xsl3FunctionService.evaluateXPathNamedFunctionReference((XPath3NamedFunctionReference)m_right, null, argSeq, 
     					                                                                                                              prefixTable, m_vars, m_globals_size, getExpressionOwner(), xctxt);
 
     			  return result;
@@ -217,7 +217,7 @@ public class XPathArrowOp extends XPathOperator
     			 		                                                                                                  + "size greater than one. An XPath required operand type is a function item.", srcLocator);	
     		 }
 
-    		 if (xObj instanceof XPathNamedFunctionReference) {
+    		 if (xObj instanceof XPath3NamedFunctionReference) {
     			 if ((m_xpath_arrowOpRemainingExprStr != null) && m_xpath_arrowOpRemainingExprStr.startsWith("(") 
     					                                       && m_xpath_arrowOpRemainingExprStr.endsWith(")")) {    				 
     				 int size2 = m_xpath_arrowOpRemainingExprStr.length();
@@ -248,7 +248,7 @@ public class XPathArrowOp extends XPathOperator
     		    		 ResultSequence argSeq = new ResultSequence();
     		    		 argSeq.add(lArgObj);
 
-    		    		 result = m_xsl3FunctionService.evaluateXPathNamedFunctionReference((XPathNamedFunctionReference)xObj, null, argSeq, 
+    		    		 result = m_xsl3FunctionService.evaluateXPathNamedFunctionReference((XPath3NamedFunctionReference)xObj, null, argSeq, 
     		    				                                                                prefixTable, m_vars, m_globals_size, getExpressionOwner(), xctxt);
 
     		    		 return result;

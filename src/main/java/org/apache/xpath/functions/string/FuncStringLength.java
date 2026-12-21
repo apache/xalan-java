@@ -24,7 +24,7 @@ import org.apache.xml.dtm.DTM;
 import org.apache.xml.utils.XMLString;
 import org.apache.xpath.XPathCollationSupport;
 import org.apache.xpath.XPathContext;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.functions.FunctionDef1Arg;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XMLNodeCursorImpl;
@@ -76,7 +76,7 @@ public class FuncStringLength extends FunctionDef1Arg
 		 }
 	  }
 	  
-	  if ((m_arg0 instanceof XPathInlineFunction) || (m_arg0 instanceof XPathNamedFunctionReference)) {
+	  if ((m_arg0 instanceof XPathInlineFunction) || (m_arg0 instanceof XPath3NamedFunctionReference)) {
 		  throw new TransformerException("FOTY0013 : An XPath 3.1 function 'string-length' is supplied "
 		  		                                                                         + "with an argument which is "
 		  		                                                                         + "a function item.", scrLocator); 

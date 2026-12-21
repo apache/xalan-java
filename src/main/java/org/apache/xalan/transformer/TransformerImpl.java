@@ -525,6 +525,8 @@ public class TransformerImpl extends Transformer implements Runnable, DTMWSFilte
    * available within an xdm sequence object XslTransformData.m_xsl_message_rSeq.
    */
   private XNodeSetForDOM m_xsl_transform_result_with_message = null;
+  
+  private boolean m_xml_1_1 = false;
 
   //==========================================================
   // SECTION: Constructor
@@ -5711,6 +5713,14 @@ public class TransformerImpl extends Transformer implements Runnable, DTMWSFilte
       public void setInitContextItemAvailable(boolean initCtxtItemAvailable) {
 	     this.m_init_ctxt_item_available = initCtxtItemAvailable;
       }
+
+	  public boolean getXml11() {
+		 return m_xml_1_1;
+	  }
+
+	  public void setXml11(boolean xml_1_1) {
+		 this.m_xml_1_1 = xml_1_1;
+	  }
 
 }  // end TransformerImpl class
 

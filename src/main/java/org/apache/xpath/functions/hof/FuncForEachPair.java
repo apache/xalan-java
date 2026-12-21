@@ -36,7 +36,7 @@ import org.apache.xpath.XPathContext;
 import org.apache.xpath.XPathStaticContext;
 import org.apache.xpath.compiler.FunctionTable;
 import org.apache.xpath.compiler.Keywords;
-import org.apache.xpath.composite.XPathNamedFunctionReference;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.functions.Function;
 import org.apache.xpath.functions.WrongNumberArgsException;
 import org.apache.xpath.objects.ResultSequence;
@@ -81,7 +81,7 @@ public class FuncForEachPair extends XPathHigherOrderBuiltinFunction {
         SourceLocator srcLocator = xctxt.getSAXLocator();
         
         XPathInlineFunction xpathInlineFunction = null;
-        XPathNamedFunctionReference xpathNamedFunctionReference = null;              
+        XPath3NamedFunctionReference xpathNamedFunctionReference = null;              
         ElemFunction elemFunction = null;
         
         TransformerImpl transformerImpl = null;
@@ -92,8 +92,8 @@ public class FuncForEachPair extends XPathHigherOrderBuiltinFunction {
            if (arg2XObj instanceof XPathInlineFunction) {
               xpathInlineFunction = (XPathInlineFunction)arg2XObj;
            }
-           else if (arg2XObj instanceof XPathNamedFunctionReference) {
-        	  xpathNamedFunctionReference = (XPathNamedFunctionReference)arg2XObj; 
+           else if (arg2XObj instanceof XPath3NamedFunctionReference) {
+        	  xpathNamedFunctionReference = (XPath3NamedFunctionReference)arg2XObj; 
            }
            else if (arg2XObj instanceof XMLNodeCursorImpl) {
         	   XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)arg2XObj;            	
@@ -109,8 +109,8 @@ public class FuncForEachPair extends XPathHigherOrderBuiltinFunction {
         else if (m_arg2 instanceof XPathInlineFunction) {
            xpathInlineFunction = (XPathInlineFunction)m_arg2;                                           
         }
-        else if (m_arg2 instanceof XPathNamedFunctionReference) {
-           xpathNamedFunctionReference = (XPathNamedFunctionReference)m_arg2;
+        else if (m_arg2 instanceof XPath3NamedFunctionReference) {
+           xpathNamedFunctionReference = (XPath3NamedFunctionReference)m_arg2;
         }
         else if (m_arg2 instanceof NodeTest) {
            transformerImpl = getTransformerImplFromXPathExpression(m_arg2);
@@ -129,7 +129,7 @@ public class FuncForEachPair extends XPathHigherOrderBuiltinFunction {
            evalResult = evaluateForEachPairInlineFunction(xpathInlineFunction, inpSeq1, inpSeq2, xctxt);
         }
         else if (xpathNamedFunctionReference != null) {
-           XPathNamedFunctionReference namedFuncRef = (XPathNamedFunctionReference)xpathNamedFunctionReference;
+           XPath3NamedFunctionReference namedFuncRef = (XPath3NamedFunctionReference)xpathNamedFunctionReference;
            
            String funcNamespace = namedFuncRef.getFuncNamespace();
            String funcLocalName = namedFuncRef.getFuncLocalName();
