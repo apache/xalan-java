@@ -820,7 +820,7 @@ public class W3CXslTransformTestsUtil extends XslTransformTestsUtil {
     			}
 
     			if (m_xml_1_1) {
-    				transformerImpl.setXml11(true);	
+    				transformerImpl.setXML11(true);	
     			}
     		}
     		else if (ERROR.equals(expectedNodeKindName)) {
@@ -921,7 +921,7 @@ public class W3CXslTransformTestsUtil extends XslTransformTestsUtil {
     		   transformer.transform(xmlInpSrc, new StreamResult(resultStrWriter));
     		}
     		finally {
-    		   transformerImpl.setXml11(false);
+    		   transformerImpl.setXML11(false);
     		}
     		
     		if (m_xslTransformTestSetFilePath.contains("type/maps/")) {

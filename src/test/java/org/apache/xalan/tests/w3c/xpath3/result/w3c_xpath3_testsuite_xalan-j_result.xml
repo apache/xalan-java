@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<testResult dateTime="2026-12-21T14:37:26Z" desc="W3C XPath 3.1 test suite results" fail="1717" pass="13679" run="15396" skipped="26" success="88.85%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
+<testResult dateTime="2026-12-22T11:39:19Z" desc="W3C XPath 3.1 test suite results" fail="1714" pass="13682" run="15396" skipped="26" success="88.87%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
   <array>
     <array-append fail="0" pass="8" run="8" success="100.0%"/>
     <array-filter fail="0" pass="12" run="12" success="100.0%"/>
@@ -15,7 +15,7 @@
     <fn-adjust-date-to-timezone fail="0" pass="41" run="41" success="100.0%"/>
     <fn-adjust-dateTime-to-timezone fail="0" pass="48" run="48" success="100.0%"/>
     <fn-adjust-time-to-timezone fail="0" pass="42" run="42" success="100.0%"/>
-    <fn-analyze-string fail="10" pass="16" run="26" skipped="4" success="61.54%"/>
+    <fn-analyze-string fail="7" pass="19" run="26" skipped="4" success="73.08%"/>
     <fn-apply fail="0" pass="14" run="14" success="100.0%"/>
     <fn-avg fail="0" pass="238" run="238" success="100.0%"/>
     <fn-base-uri fail="0" pass="4" run="4" success="100.0%"/>

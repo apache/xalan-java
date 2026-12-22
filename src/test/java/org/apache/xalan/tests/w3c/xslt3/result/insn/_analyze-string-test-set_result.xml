@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-08-17T10:37:45Z" fail="8" name="analyze-string" pass="45" run="53" skipped="5" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-22T11:32:55Z" fail="6" name="analyze-string" pass="47" run="53" skipped="5" statusUnknown="0">
    <testResult status="pass" testName="analyze-string-001"/>
    <testResult status="pass" testName="analyze-string-002"/>
    <testResult status="pass" testName="analyze-string-003"/>
@@ -41,14 +41,14 @@
    <testResult status="fail" testName="analyze-string-081"/>
    <testResult status="pass" testName="analyze-string-082"/>
    <testResult status="pass" testName="analyze-string-083"/>
-   <testResult status="fail" testName="analyze-string-084"/>
+   <testResult status="pass" testName="analyze-string-084"/>
    <testResult status="fail" testName="analyze-string-085">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;ales&gt; &#13;
-        &lt;no-match&gt;HIST�RIA DE LA CI�NCIA&lt;/no-match&gt; &#13;
-        &lt;codi/&gt; &#13;
-        &lt;no-match&gt;50003&lt;/no-match&gt; &#13;
-        &lt;no-match&gt;Tipologia: &lt;/no-match&gt; &#13;
-        &lt;no-match&gt;presencial&lt;/no-match&gt; &#13;
+      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;ales&gt; &#xD;
+        &lt;no-match&gt;HIST�RIA DE LA CI�NCIA&lt;/no-match&gt; &#xD;
+        &lt;codi/&gt; &#xD;
+        &lt;no-match&gt;50003&lt;/no-match&gt; &#xD;
+        &lt;no-match&gt;Tipologia: &lt;/no-match&gt; &#xD;
+        &lt;no-match&gt;presencial&lt;/no-match&gt; &#xD;
 &lt;/ales&gt;</outResult>
    </testResult>
    <testResult status="skipped" testName="analyze-string-090a" xsltVersion="XSLT 2.0/1.0 only test case"/>
@@ -61,15 +61,9 @@
    <testResult status="pass" testName="analyze-string-095"/>
    <testResult status="pass" testName="analyze-string-096"/>
    <testResult status="fail" testName="analyze-string-097">
-      <outResult>
-         <errTrace>String index out of range: -1</errTrace>
-      </outResult>
+      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;analyze-string-result xmlns="http://www.w3.org/2005/xpath-functions"&gt;&lt;match&gt;&lt;group nr="4"&gt;SUM(&lt;/group&gt;&lt;/match&gt;&lt;match&gt;&lt;group nr="8"&gt;A1&lt;/group&gt;&lt;/match&gt;&lt;match&gt;&lt;group nr="10"&gt;:&lt;/group&gt;&lt;/match&gt;&lt;match&gt;&lt;group nr="8"&gt;B2&lt;/group&gt;&lt;/match&gt;&lt;match&gt;&lt;group nr="5"&gt;)&lt;/group&gt;&lt;/match&gt;&lt;/analyze-string-result&gt;</outResult>
    </testResult>
-   <testResult status="fail" testName="analyze-string-097a">
-      <outResult>
-         <errTrace>String index out of range: -1</errTrace>
-      </outResult>
-   </testResult>
+   <testResult status="pass" testName="analyze-string-097a"/>
    <testResult status="pass" testName="analyze-string-098"/>
    <testResult status="pass" testName="analyze-string-099"/>
    <testResult status="pass" testName="analyze-string-100"/>

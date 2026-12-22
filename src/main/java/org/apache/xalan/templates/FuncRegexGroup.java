@@ -19,6 +19,10 @@ package org.apache.xalan.templates;
 
 import java.util.Map;
 
+import javax.xml.transform.SourceLocator;
+import javax.xml.transform.TransformerException;
+
+import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xpath.ExpressionNode;
 import org.apache.xpath.XPathContext;
 import org.apache.xpath.functions.FunctionOneArg;
@@ -28,6 +32,8 @@ import org.apache.xpath.objects.XNumber;
 import org.apache.xpath.objects.XObject;
 import org.apache.xpath.objects.XString;
 import org.apache.xpath.regex.Matcher;
+
+import xml.xpath31.processor.types.XSNumericType;
 
 /**
  * Implementation of an XSLT 3.0 function fn:regex-group.
@@ -59,11 +65,13 @@ public class FuncRegexGroup extends FunctionOneArg
         
         XObject result = null;
         
-        // Check whether, function fn:regex-group is called within xsl:non-matching-substring 
-        // instruction, XPath pattern or xsl:function instruction. For these cases, function 
-        // fn:regex-group returns an empty sequence.
+        SourceLocator srcLocator = xctxt.getSAXLocator();
         
-        // REVISIT : To check for function fn:regex-group use within XPath pattern
+        /**
+         * Check whether, function fn:regex-group is called within xsl:non-matching-substring
+         * instruction, XPath pattern or xsl:function instruction. For these cases, function
+         * fn:regex-group returns an empty sequence.
+         */
         
         ExpressionNode exprNode = getExpressionOwner();
         
@@ -78,49 +86,62 @@ public class FuncRegexGroup extends FunctionOneArg
            }
         }
         
-        int regExGrpNumber;
+        int regExGrpNumber = 0;
         
         if (m_arg0 != null) {
-            XObject arg0 = getFunctionArgEffectiveValue(m_arg0, xctxt);
+            XObject xObj0 = getFunctionArgEffectiveValue(m_arg0, xctxt);
             
-            if (arg0 instanceof XNumber) {
-               XNumber argNum = (XNumber)arg0;
-               double argValue = argNum.num();
+            if (xObj0 instanceof XNumber) {
+               xObj0 = XslTransformEvaluationHelper.getXNumberNormalizedValue((XNumber)xObj0);
+            }
+            
+            if (xObj0 instanceof XNumber) {
+               double dbl = ((XNumber)xObj0).num();
+               
+               if (dbl == (int)dbl) {
+            	  regExGrpNumber = (int)dbl;  
+               }
+               else {
+            	  throw new TransformerException("XPTY0004 : An XSL function 'regex-group' first argument should be "
+                                                                                                                    + "with schema type integer.", srcLocator); 
+               }
+            }
+            else if (xObj0 instanceof XSNumericType) {
+               String str1 = ((XSNumericType)xObj0).stringValue();
+               
                try {
-                  regExGrpNumber = (int)argValue;
+            	  regExGrpNumber = Integer.valueOf(str1); 
                }
                catch (NumberFormatException ex) {
-                   throw new javax.xml.transform.TransformerException("XPTY0004 : The required item type of the "
-                                                        + "first argument of function fn:regex-group() is xs:integer.", 
-                                                                    xctxt.getSAXLocator());   
+            	  throw new TransformerException("XPTY0004 : An XSL function 'regex-group' first argument should be "
+                                                                                                                    + "with schema type integer.", srcLocator); 
                }
             }
             else {
-                throw new javax.xml.transform.TransformerException("XPTY0004 : The required item type of the "
-                                                      + "first argument of function fn:regex-group() is xs:integer.", 
-                                                                   xctxt.getSAXLocator());   
+            	throw new TransformerException("XPTY0004 : An XSL function 'regex-group' first argument should be "
+            			                                                                                          + "with schema type integer.", srcLocator); 
             }
         }
         else {
-            throw new javax.xml.transform.TransformerException("XPST0017 : Cannot find a '0 argument' function "
-                                                                    + "named regex-group().", xctxt.getSAXLocator());    
+            throw new TransformerException("XPST0017 : An XSL function 'regex-group' cannot be invoked without an argument.", srcLocator);    
         }
         
         Map<String, String> customDataMap = xctxt.getCustomDataMap();
+        
         String strValue = customDataMap.get(ElemMatchingSubstring.STR_VALUE);
         String regex = customDataMap.get(ElemMatchingSubstring.REGEX);
         String regexFlags = customDataMap.get(ElemMatchingSubstring.REGEX_FLAGS);
         
         Matcher regexMatcher = RegexEvaluationSupport.compileAndExecute(RegexEvaluationSupport.transformRegexStrForSubtrOp(
-                                                                                   regex), regexFlags, strValue);
+                                                                                                                          regex), regexFlags, strValue);
         String regexGrpStr = null;
+        
         if (regexMatcher.matches()) {
             try {
                regexGrpStr = regexMatcher.group(regExGrpNumber);
             }
             catch (IllegalStateException ex) {
-               throw new javax.xml.transform.TransformerException("An unexpected error occured, during evaluation of "
-                                                                              + "function fn:regex-group.", xctxt.getSAXLocator());     
+               throw new TransformerException("XPDY0002 : An XSL function 'regex-group' evaluation resulted with a dynamic error.", srcLocator);     
             }
             catch (IndexOutOfBoundsException ex) {
                 regexGrpStr = "";   

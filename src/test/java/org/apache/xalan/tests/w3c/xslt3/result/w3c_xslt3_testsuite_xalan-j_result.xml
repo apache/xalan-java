@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<testResult dateTime="2026-12-16T11:39:23Z" desc="W3C XSLT 3.0 test suite results" fail="806" pass="4028" run="4837" skipped="613" success="83.27%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
+<testResult dateTime="2026-12-22T11:34:04Z" desc="W3C XSLT 3.0 test suite results" fail="804" pass="4030" run="4837" skipped="613" success="83.32%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
   <attr>
     <as fail="11" pass="94" run="105" skipped="99" success="89.52%"/>
     <avt fail="0" pass="34" run="34" skipped="1" success="100.0%"/>
@@ -46,7 +46,7 @@
     <xml-to-json fail="3" pass="85" run="88" skipped="65" success="96.59%"/>
   </fn>
   <insn>
-    <analyze-string fail="8" pass="45" run="53" skipped="5" success="84.91%"/>
+    <analyze-string fail="6" pass="47" run="53" skipped="5" success="88.68%"/>
     <apply-templates fail="14" pass="23" run="37" skipped="13" success="62.16%"/>
     <attribute fail="11" pass="11" run="23" skipped="7" success="47.83%"/>
     <call-template fail="0" pass="40" run="40" skipped="2" success="100.0%"/>

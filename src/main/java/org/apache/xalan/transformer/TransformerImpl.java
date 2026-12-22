@@ -526,6 +526,10 @@ public class TransformerImpl extends Transformer implements Runnable, DTMWSFilte
    */
   private XNodeSetForDOM m_xsl_transform_result_with_message = null;
   
+  /**
+   * Boolean value, indicating whether XML 1.1 support is available
+   * for XSL transformation.
+   */
   private boolean m_xml_1_1 = false;
 
   //==========================================================
@@ -5714,11 +5718,11 @@ public class TransformerImpl extends Transformer implements Runnable, DTMWSFilte
 	     this.m_init_ctxt_item_available = initCtxtItemAvailable;
       }
 
-	  public boolean getXml11() {
+	  public boolean getXML11() {
 		 return m_xml_1_1;
 	  }
 
-	  public void setXml11(boolean xml_1_1) {
+	  public void setXML11(boolean xml_1_1) {
 		 this.m_xml_1_1 = xml_1_1;
 	  }
 

@@ -648,7 +648,7 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 									}
 									else if ("xs-double-004".equals(testCaseNameStr) || "xs-float-004".equals(testCaseNameStr)) {
 										elemTestResult.setAttribute(STATUS, SKIPPED);
-										elemTestResult.setAttribute(REASON, "Xalan implements XSD 1.1 rule for +INF");
+										elemTestResult.setAttribute(REASON, "Xalan-J implements XSD 1.1 rule for +INF");
 
 										elemTestRun.appendChild(elemTestResult);
 
@@ -676,6 +676,8 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 								continue;
 							}
 							
+							boolean isRunXPathTestCase = false;
+							
 							if (dependencySpecified) {
 								for (int idx = 0; idx < size1; idx++) {
 									Element elem3 = (Element)(depNodeList.item(idx));
@@ -690,136 +692,131 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 											xctxt.setXML11Support(false);
 										}
 										
-										break;
+										isRunXPathTestCase = true;
+									}
+									else if ((SPEC.equals(depType) && (depValue.contains(XPATH31) 
+                                                                      || depValue.contains(XPATH30) 
+                                                                      || depValue.contains(XPATH20))) || 
+											                             XSD_VERSION.equals(depType)  || UNICODE_VERSION.equals(depType) 										                                                                                                                         
+                                                                                                      || (FEATURE.equals(depType) && 
+                                            		                                                     (XPATH_HIGHER_ORDER_FUNC.equals(depValue) || 
+                                            		                                                      NON_UNICODE_CODEPOINT_COLLATION.equals(depValue)))
+                                                                                                      || DEFAULT_LANGUAGE.equals(depType)) {
+										
+                                        isRunXPathTestCase = true;										
 									}
 								}	
 							}
+							else {
+								isRunXPathTestCase = true;
+							}
 
-							for (int idx = 0; idx < size1; idx++) {
-								Element elem3 = null;
-								String depType = null;
-								String depValue = null;
+							if (isRunXPathTestCase) {																									
+								Element elemNode1 = (Element)((testCaseElem.getElementsByTagName(TEST)).item(0));																		
 
-								if (dependencySpecified) {
-									elem3 = (Element)(depNodeList.item(idx));
-									depType = elem3.getAttribute(TYPE);
-									depValue = elem3.getAttribute(VALUE);
-								}
+								xpathExprStr = elemNode1.getTextContent();
+								xpathExprStr = getXPathNormalizedStr(xpathExprStr);																		
 
-								if (!dependencySpecified || XML_VERSION.equals(depType) || XSD_VERSION.equals(depType) || UNICODE_VERSION.equals(depType) 										                                                
-										                                                || (SPEC.equals(depType) && (depValue.contains(XPATH31) 
-										                                                || depValue.contains(XPATH30) 
-										                                                || depValue.contains(XPATH20)))
-										                                                || (FEATURE.equals(depType) && 
-										                                                		                   (XPATH_HIGHER_ORDER_FUNC.equals(depValue) || 
-										                                                		                    NON_UNICODE_CODEPOINT_COLLATION.equals(depValue)))
-										                                                || DEFAULT_LANGUAGE.equals(depType)) {																											
-																											
-									Element elemNode1 = (Element)((testCaseElem.getElementsByTagName(TEST)).item(0));																		
-									
-									xpathExprStr = elemNode1.getTextContent();
-									xpathExprStr = getXPathNormalizedStr(xpathExprStr);																		
+								try {
+									int sourceNode = DTM.NULL;
+
+									if ((envName != null) && !EMPTY.equals(envName)) {
+										sourceNode = xctxt.getCurrentNode();
+									}
+
+									XPath xpathObj = null;																				
+
+									/**
+									 * Run XPath parse within a specified timeout, to
+									 * avoid XPath parse inf loop. This is useful for working
+									 * with XPath 3.1 test cases.
+									 */
+
+									ExecutorService executorService = Executors.newSingleThreadExecutor();
+
+									final String xpathExprStr2 = xpathExprStr;
+									PrefixResolver xmlNsPrefixResolver2 = xmlNsPrefixResolver;
+
+									Future<XPath> future1 = executorService.submit(() -> {                              	  
+										XPath xpathObj2 = new XPath(xpathExprStr2, null, xmlNsPrefixResolver2, XPath.SELECT, null);
+
+										return xpathObj2;
+									});
 
 									try {
-										int sourceNode = DTM.NULL;
-										
-										if ((envName != null) && !EMPTY.equals(envName)) {
-											sourceNode = xctxt.getCurrentNode();
-										}
+										// Configuring, XPath parse evaluation timeout
 
-										XPath xpathObj = null;																				
+										long xpathExprEvalTimeOut = 15;
 
-										// Run XPath parse within a specified timeout, to 
-										// avoid XPath parse inf loop.
-
-										ExecutorService executorService = Executors.newSingleThreadExecutor();
-
-										final String xpathExprStr2 = xpathExprStr;
-										PrefixResolver xmlNsPrefixResolver2 = xmlNsPrefixResolver;
-
-										Future<XPath> future1 = executorService.submit(() -> {                              	  
-											XPath xpathObj2 = new XPath(xpathExprStr2, null, xmlNsPrefixResolver2, XPath.SELECT, null);
-
-											return xpathObj2;
-										});
-
-										try {
-											// Configuring, XPath parse evaluation timeout
-											
-											long xpathExprEvalTimeOut = 15;
-
-											xpathObj = future1.get(xpathExprEvalTimeOut, TimeUnit.SECONDS);
-										} 
-										catch (TimeoutException ex) {
-											future1.cancel(true);									    
-											xpathParseTimeOut = true;
-										}
-
-										if (xpathObj != null) {																																												
-											xpathResultObj = xpathObj.execute(xctxt, sourceNode, xmlNsPrefixResolver);											
-											
-											if (xpathResultObj instanceof XNumber) {
-											   xpathResultObj = XslTransformEvaluationHelper.getXNumberNormalizedValue((XNumber)xpathResultObj);
-											}
-																						
-											Expression expr1 = xpathObj.getExpression();
-											expr1.resetXPathVarList();																						
-										}
+										xpathObj = future1.get(xpathExprEvalTimeOut, TimeUnit.SECONDS);
+									} 
+									catch (TimeoutException ex) {
+										future1.cancel(true);									    
+										xpathParseTimeOut = true;
 									}
-									catch (TransformerException ex) {
-										String errMesg = ex.getMessage();									
-										
-										if (!errMesg.contains("FOCH0002")) {									
-											String[] errMesgParts = errMesg.split(":");
-											
-											if (errMesgParts.length > 2) {
-												runTimeErrCode = (errMesgParts[1]).trim();
-												
-												if (runTimeErrCode.contains(" ") && (runTimeErrCode.length() > 8)) {
-													runTimeErrCode =(errMesgParts[0]).trim(); 
-												}
-											}
-											else if (errMesgParts.length > 1) {
-												runTimeErrCode = (errMesgParts[0]).trim();
-											}
+
+									if (xpathObj != null) {																																												
+										xpathResultObj = xpathObj.execute(xctxt, sourceNode, xmlNsPrefixResolver);											
+
+										if (xpathResultObj instanceof XNumber) {
+											xpathResultObj = XslTransformEvaluationHelper.getXNumberNormalizedValue((XNumber)xpathResultObj);
 										}
-										else {
-											String[] errMesgParts = errMesg.split(":");										
-											runTimeErrCode = (errMesgParts[0]).trim();
-										}										
-									}    							
-									catch (Exception ex) {																		
-										String errMeg = ex.getMessage();
-										String[] errMesgParts = errMeg.split(":");
-										
+
+										Expression expr1 = xpathObj.getExpression();
+										expr1.resetXPathVarList();																						
+									}
+								}
+								catch (TransformerException ex) {
+									String errMesg = ex.getMessage();									
+
+									if (!errMesg.contains("FOCH0002")) {									
+										String[] errMesgParts = errMesg.split(":");
+
 										if (errMesgParts.length > 2) {
 											runTimeErrCode = (errMesgParts[1]).trim();
+
+											if (runTimeErrCode.contains(" ") && (runTimeErrCode.length() > 8)) {
+												runTimeErrCode =(errMesgParts[0]).trim(); 
+											}
 										}
 										else if (errMesgParts.length > 1) {
 											runTimeErrCode = (errMesgParts[0]).trim();
-										}									
-
-										if (runTimeErrCode == null) {
-											runTimeErrCode = XALAN_ERR_CODE_ABSENT;
 										}
 									}
-									finally {
-										if (!xpathVarMap2.isEmpty()) {
-											xpathVarMap2.clear();
-										}
-										
-										int sourceNode = xctxt.getCurrentNode();
-										
-										if (sourceNode != DTM.NULL) {
-										   xctxt.popCurrentNode();
-										}
-										
-										xctxt.setXML11Support(false);
-									}
+									else {
+										String[] errMesgParts = errMesg.split(":");										
+										runTimeErrCode = (errMesgParts[0]).trim();
+									}										
+								}    							
+								catch (Exception ex) {																		
+									String errMeg = ex.getMessage();
+									String[] errMesgParts = errMeg.split(":");
 
-									break;
+									if (errMesgParts.length > 2) {
+										runTimeErrCode = (errMesgParts[1]).trim();
+									}
+									else if (errMesgParts.length > 1) {
+										runTimeErrCode = (errMesgParts[0]).trim();
+									}									
+
+									if (runTimeErrCode == null) {
+										runTimeErrCode = XALAN_ERR_CODE_ABSENT;
+									}
 								}
-							}						
+								finally {
+									if (!xpathVarMap2.isEmpty()) {
+										xpathVarMap2.clear();
+									}
+
+									int sourceNode = xctxt.getCurrentNode();
+
+									if (sourceNode != DTM.NULL) {
+										xctxt.popCurrentNode();
+									}
+
+									xctxt.setXML11Support(false);
+								}
+							}					
 
 							Node node1 = (testCaseElem.getElementsByTagName(RESULT)).item(0);
 							Node child = node1.getFirstChild();
@@ -1911,7 +1908,7 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 																	short nodeType = dtm.getNodeType(nextNode);
 
 																	if ((nodeType == DTM.ELEMENT_NODE) || (nodeType == DTM.PROCESSING_INSTRUCTION_NODE)
-																			|| (nodeType == DTM.COMMENT_NODE)) {
+																			                           || (nodeType == DTM.COMMENT_NODE)) {
 																		Node node3 = dtm.getNode(nextNode);
 																		String str1 = XslTransformEvaluationHelper.serializeXmlDomElementNode(node3);
 																		str1 = str1.replaceAll(">\\s*<", "><");

@@ -100,14 +100,14 @@ public class FuncCodePointsToString extends FunctionOneArg {
        
        StringBuffer strBuff = new StringBuffer();
        
-       boolean isXml11Support = xctxt.isXML11Support();
+       boolean isXmL11Support = xctxt.isXML11Support();
        
-       if (!isXml11Support && (XslTransformData.m_stylesheetRoot != null)) {
+       if (!isXmL11Support && (XslTransformData.m_stylesheetRoot != null)) {
  		  StylesheetRoot stylesheetRoot = XslTransformData.m_stylesheetRoot; 
  		  
  		  TransformerImpl transformerImpl = stylesheetRoot.getTransformerImpl();
  		  
- 		  isXml11Support = transformerImpl.getXml11();
+ 		  isXmL11Support = transformerImpl.getXML11();
        }
        
        ResultSequence rSeq = null;
@@ -131,7 +131,7 @@ public class FuncCodePointsToString extends FunctionOneArg {
                 	 if (dbl == (int)dbl) {
                 		 boolean isXmlValidCodePoint = false;
                 		 
-                		 if (isXml11Support) {
+                		 if (isXmL11Support) {
                 			 if (isXML11ValidCodepoint((int)dbl)) {
                 				 isXmlValidCodePoint = true; 
                 			 }
@@ -162,7 +162,7 @@ public class FuncCodePointsToString extends FunctionOneArg {
                 	 
                 	 boolean isXmlValidCodePoint = false;
                 	 
-                	 if (isXml11Support) {
+                	 if (isXmL11Support) {
             			 if (isXML11ValidCodepoint(bigInt.intValue())) {
             				 isXmlValidCodePoint = true; 
             			 }
@@ -195,7 +195,7 @@ public class FuncCodePointsToString extends FunctionOneArg {
                  if (dbl == (int)dbl) {
                 	 boolean isXmlValidCodePoint = false;
                 	 
-                	 if (isXml11Support) {
+                	 if (isXmL11Support) {
                 		 if (isXML11ValidCodepoint((int)dbl)) {
                 			 isXmlValidCodePoint = true; 
                 		 }
@@ -238,7 +238,7 @@ public class FuncCodePointsToString extends FunctionOneArg {
                     if (dbl == (int)dbl) {
                     	boolean isXmlValidCodePoint = false;
                     	
-                    	if (isXml11Support) {
+                    	if (isXmL11Support) {
                     		if (isXML11ValidCodepoint((int)dbl)) {
                     			isXmlValidCodePoint = true; 
                     		}
@@ -276,7 +276,7 @@ public class FuncCodePointsToString extends FunctionOneArg {
                     if (dbl == (int)dbl) {
                     	boolean isXmlValidCodePoint = false;
                     	
-                    	if (isXml11Support) {
+                    	if (isXmL11Support) {
                     		if (isXML11ValidCodepoint((int)dbl)) {
                     			isXmlValidCodePoint = true; 
                     		}
@@ -329,7 +329,7 @@ public class FuncCodePointsToString extends FunctionOneArg {
                if (dbl == (int)dbl) {
             	   boolean isXmlValidCodePoint = false;
             	   
-            	   if (isXml11Support) {
+            	   if (isXmL11Support) {
             		   if (isXML11ValidCodepoint((int)dbl)) {
             			   isXmlValidCodePoint = true; 
             		   }
@@ -370,7 +370,7 @@ public class FuncCodePointsToString extends FunctionOneArg {
            if (dbl == (int)dbl) {
         	   boolean isXmlValidCodePoint = false;
         	   
-        	   if (isXml11Support) {
+        	   if (isXmL11Support) {
         		   if (isXML11ValidCodepoint((int)dbl)) {
         			   isXmlValidCodePoint = true; 
         		   }

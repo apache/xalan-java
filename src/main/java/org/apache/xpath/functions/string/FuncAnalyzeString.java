@@ -151,7 +151,7 @@ public class FuncAnalyzeString extends FunctionMultiArgs {
         		
         		if (idx1 == idx2) {
         		   throw new TransformerException("FORX0003 : An XPath 3.1 function 'analyze-string' cannot have a "
-        		   		                                                                                          + "regex that matches a zero length string.");
+        		   		                                                                                           + "regex that matches a zero length string.");
         		}
         		
         		RegexMatchInfo regexMatchInfo = new RegexMatchInfo();
@@ -168,23 +168,28 @@ public class FuncAnalyzeString extends FunctionMultiArgs {
         	if (size1 > 0) {
         		RegexMatchInfo firstRegexMatchInfo = regexMatchInfoList.get(0);
         		int startIdx1 = firstRegexMatchInfo.getStartIdx();
+        		
         		if (startIdx1 == 0) {
         			// Regex has matched a substring, which is prefix of an input string         			
         			for (int idx = 0; idx < size1; idx++) {
         				RegexMatchInfo matchInfo = regexMatchInfoList.get(idx);
+        				
         				int idx1 = matchInfo.getStartIdx();
         				int idx2 = matchInfo.getEndIdx();
-        				String matchStr = strToBeAnalyzed.substring(idx1, idx2);
         				
-        				appendXslMatchNodeToResult(document, analyzeStrResultElem, matchStr, regexStr, flagsStr);
+        				String matchStr1 = strToBeAnalyzed.substring(idx1, idx2);
+        				
+        				appendXslMatchNodeToResult(document, analyzeStrResultElem, matchStr1, regexStr, flagsStr);
 
         				if (isXslNonMatchStringAvailable(strToBeAnalyzed, idx2)) {
         					String nonMatchStr = null;
+        					
         					if ((idx + 1) == size1) {
         						nonMatchStr = strToBeAnalyzed.substring(idx2);
         					}
         					else {
         						RegexMatchInfo matchInfoNext = regexMatchInfoList.get(idx + 1);
+        						
         						nonMatchStr = strToBeAnalyzed.substring(idx2, matchInfoNext.getStartIdx());   
         					}
         					
@@ -205,8 +210,10 @@ public class FuncAnalyzeString extends FunctionMultiArgs {
 
         			for (int idx = 0; idx < size1; idx++) {
         				RegexMatchInfo matchInfo = regexMatchInfoList.get(idx);
+        				
         				int idx1 = matchInfo.getStartIdx();
         				int idx2 = matchInfo.getEndIdx();
+        				
         				String matchStr = strToBeAnalyzed.substring(idx1, idx2);
         				
         				appendXslMatchNodeToResult(document, analyzeStrResultElem, matchStr, regexStr, flagsStr);
@@ -233,7 +240,9 @@ public class FuncAnalyzeString extends FunctionMultiArgs {
         }
         
         DTMManager dtmMgr = xctxt.getDTMManager();
+        
         int dtmHandleOfResultNode = dtmMgr.getDTMHandleFromNode(document.getFirstChild()); 
+        
         result = new XMLNodeCursorImpl(dtmHandleOfResultNode, dtmMgr); 
             
         return result;
@@ -247,14 +256,7 @@ public class FuncAnalyzeString extends FunctionMultiArgs {
      * @throws WrongNumberArgsException
      */
     public void checkNumberArgs(int argNum) throws WrongNumberArgsException
-    {
-       /*if (!((argNum == 2) || (argNum == 3))) {
-          reportWrongNumberArgs();
-       }
-       else {
-          fNumOfArgs = argNum;   
-       }*/
-       
+    {       
        fNumOfArgs = argNum;
     }
     
@@ -347,24 +349,24 @@ public class FuncAnalyzeString extends FunctionMultiArgs {
 	}
 
 	/**
-	 * Method definition, to create an XML element named {http://www.w3.org/2005/xpath-functions}match, 
-	 * and append to XPath 3.1 function 'analyze-string' call result.  
+	 * Method definition, to construct an XML element named {http://www.w3.org/2005/xpath-functions}match, 
+	 * and append to XPath 3.1 function fn:analyze-string call result.  
 	 * 
-	 * @param document                    XML document node
+	 * @param document                    An XML document node
 	 * @param analyzeStrResultElem        An XML element, that is appended with result information
-	 * @param subsequenceStr              An XML DOM text node's string value that is appended as 
+	 * @param matchStr1                   An XML dom text node's string value that is appended as 
 	 *                                    child of XML element named {http://www.w3.org/2005/xpath-functions}match.
 	 * @param regexStr					  Regex string value 
 	 * @param flagsStr                    An optional, regex flags string
 	 */
 	private void appendXslMatchNodeToResult(Document document, Element analyzeStrResultElem, 
-			                                                                  String subsequenceStr, 
+			                                                                  String matchStr1, 
 			                                                                  String regexStr, String flagsStr) {		
 		
 		Element xslMatchElem = document.createElementNS(XPathStaticContext.XPATH_BUILT_IN_FUNCS_NS_URI, Constants.ELEMNAME_ANALYZESTRING_MATCH_STRING);
 		
-		Matcher matcher = RegexEvaluationSupport.compileAndExecute(RegexEvaluationSupport.transformRegexStrForSubtrOp(regexStr), 
-				                                                                                                              flagsStr, subsequenceStr);
+		Matcher matcher = RegexEvaluationSupport.compileAndExecute(RegexEvaluationSupport.transformRegexStrForSubtrOp(regexStr),
+				 																											  flagsStr, matchStr1);
 		
 		int grpCount = matcher.groupCount();
 		
@@ -382,6 +384,10 @@ public class FuncAnalyzeString extends FunctionMultiArgs {
 				   // The regex current, captured group matched text
 				   String grpStrValue = matcher.group(idx + 1);
 				   
+				   if (grpStrValue == null) {
+					  continue; 
+				   }
+				   
 				   // The regex current, captured group boundary indices
 				   int grpStart = matcher.start(idx + 1);
 				   int grpEnd = matcher.end(idx + 1);
@@ -390,18 +396,21 @@ public class FuncAnalyzeString extends FunctionMultiArgs {
 					   grpElemPrev = grpElem;
 					   grpPrevStart = grpStart;
 					   grpPrevEnd = grpEnd; 
+					   
 					   if (grpStart > 0) {
-						   String prefix = subsequenceStr.substring(0, grpStart);
+						   String prefix = matchStr1.substring(0, grpStart);
 						   Text txtNode = document.createTextNode(prefix);
 						   xslMatchElem.appendChild(txtNode);
 					   }
 					   
 					   boolean prefix1 = false;
+					   
 					   if ((idx + 2) <= grpCount) {
 						  if (isRegexGroupNested(matcher, idx + 2)) {
 							 int a1 = matcher.start(idx + 2);
+							 
 							 if (a1 > 0) {
-							    String prefix = subsequenceStr.substring(0, a1);
+							    String prefix = matchStr1.substring(0, a1);
 							    Text txtNode = document.createTextNode(prefix);
 							    grpElem.appendChild(txtNode);
 							    
@@ -410,7 +419,7 @@ public class FuncAnalyzeString extends FunctionMultiArgs {
 						  }
 					   }
 					       
-					   if (!prefix1) {
+					   if (!prefix1 && (grpStrValue != null)) {
 					      Text txtNode = document.createTextNode(grpStrValue);				  
 					      grpElem.appendChild(txtNode);
 				       }
@@ -418,7 +427,7 @@ public class FuncAnalyzeString extends FunctionMultiArgs {
 					   xslMatchElem.appendChild(grpElem);
 				   }
 				   else if (isRegexGroupNested(matcher, idx + 1)) {
-					   String grpText = subsequenceStr.substring(grpStart, grpEnd);
+					   String grpText = matchStr1.substring(grpStart, grpEnd);
 					   Text txtNode = document.createTextNode(grpText);
 					   grpElem.appendChild(txtNode);
 
@@ -429,8 +438,8 @@ public class FuncAnalyzeString extends FunctionMultiArgs {
 					   grpPrevEnd = grpEnd;
 				   }
 				   else {
-					   if (grpPrevEnd < grpStart) {
-						   String prefix = subsequenceStr.substring(grpPrevEnd, grpStart);
+					   if ((grpPrevEnd < grpStart) && (grpPrevEnd != -1)) {
+						   String prefix = matchStr1.substring(grpPrevEnd, grpStart);
 						   Text txtNode = document.createTextNode(prefix);
 						   xslMatchElem.appendChild(txtNode);
 					   }
@@ -454,7 +463,7 @@ public class FuncAnalyzeString extends FunctionMultiArgs {
 		   matcher.reset();
 		}				
 		else {
-		   Text txtNode1 = document.createTextNode(subsequenceStr);
+		   Text txtNode1 = document.createTextNode(matchStr1);
 		   xslMatchElem.appendChild(txtNode1);
 		   analyzeStrResultElem.appendChild(xslMatchElem);
 		}
@@ -477,6 +486,7 @@ public class FuncAnalyzeString extends FunctionMultiArgs {
         dbf.setNamespaceAware(true);
         
         DocumentBuilder dBuilder = null;		
+        
         try {
 		   dBuilder = dbf.newDocumentBuilder();
 		} 
@@ -515,6 +525,7 @@ public class FuncAnalyzeString extends FunctionMultiArgs {
         // Loop through all other regex groups, to see if any enclose 
         // the regex group to be checked.
         int grpCount = matcher.groupCount();
+        
         for (int idx = 1; idx <= grpCount; idx++) {
             if (idx == grpId) {
                // Skip comparing regex group to itself
