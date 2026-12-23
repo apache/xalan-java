@@ -1272,7 +1272,9 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 														int nodeHandle = ((XMLNodeCursorImpl)xObj).asNode(xctxt);
 														DTM dtm = xctxt.getDTM(nodeHandle);
 														Node node2 = dtm.getNode(nodeHandle);
+														
 														String xmlStr = XslTransformEvaluationHelper.serializeXmlDomElementNode(node2);
+														
 														int idx1 = xmlStr.indexOf("?>");
 														xmlStr = (xmlStr.substring(idx1 + 2)).trim();
 														strBuff.append(xmlStr);
@@ -1304,17 +1306,22 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 
 												XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)xpathResultObj;
 												DTMCursorIterator dtmCursorIterator = xmlNodeCursorImpl.iter();
+												
 												StringBuffer strBuff2 = new StringBuffer();
+												
 												int nextNode = DTM.NULL;
 												
 												while ((nextNode = dtmCursorIterator.nextNode()) != DTM.NULL) {
 													DTM dtm = xctxt.getDTM(nextNode);
 													short nodeType = dtm.getNodeType(nextNode);
 													
-													if ((nodeType == DTM.ELEMENT_NODE) || (nodeType == DTM.PROCESSING_INSTRUCTION_NODE)
-															                           || (nodeType == DTM.COMMENT_NODE)) {
+													if ((nodeType == DTM.DOCUMENT_NODE) || (nodeType == DTM.ELEMENT_NODE)
+															                            || (nodeType == DTM.PROCESSING_INSTRUCTION_NODE)
+															                            || (nodeType == DTM.COMMENT_NODE)) {
 														Node node2 = dtm.getNode(nextNode);
+														
 														String str1 = XslTransformEvaluationHelper.serializeXmlDomElementNode(node2);
+														
 														str1 = str1.replaceAll(">\\s*<", "><");
 														int idx = str1.indexOf("?>");
 														str1 = str1.substring(idx + 2);
@@ -1375,7 +1382,10 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 
 													byte[] byteArr1 = resultXmlStr.getBytes(StandardCharsets.UTF_8);
 													InputStream inpStream2 = new ByteArrayInputStream(byteArr1);                                    				
+													
 													Document document2 = m_xmlDocumentBuilder.parse(inpStream2);
+													
+													normalizeXmlDomXMLNsDeclNodes(document2.getDocumentElement());
 													
 													Set<String> usedPrefixes = new HashSet<>();
 													
@@ -1869,7 +1879,9 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 																		int nodeHandle = ((XMLNodeCursorImpl)xObj).asNode(xctxt);
 																		DTM dtm = xctxt.getDTM(nodeHandle);
 																		Node node3 = dtm.getNode(nodeHandle);
+																		
 																		String xmlStr = XslTransformEvaluationHelper.serializeXmlDomElementNode(node3);
+																		
 																		int idx1 = xmlStr.indexOf("?>");
 																		xmlStr = (xmlStr.substring(idx1 + 2)).trim();
 																		strBuff.append(xmlStr);
@@ -1907,10 +1919,13 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 																	DTM dtm = xctxt.getDTM(nextNode);
 																	short nodeType = dtm.getNodeType(nextNode);
 
-																	if ((nodeType == DTM.ELEMENT_NODE) || (nodeType == DTM.PROCESSING_INSTRUCTION_NODE)
-																			                           || (nodeType == DTM.COMMENT_NODE)) {
+																	if ((nodeType == DTM.DOCUMENT_NODE) || (nodeType == DTM.ELEMENT_NODE) 
+																			                            || (nodeType == DTM.PROCESSING_INSTRUCTION_NODE)
+																			                            || (nodeType == DTM.COMMENT_NODE)) {
 																		Node node3 = dtm.getNode(nextNode);
+																		
 																		String str1 = XslTransformEvaluationHelper.serializeXmlDomElementNode(node3);
+																		
 																		str1 = str1.replaceAll(">\\s*<", "><");
 																		int idx2 = str1.indexOf("?>");
 																		str1 = str1.substring(idx2 + 2);
@@ -1973,6 +1988,8 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 																	InputStream inpStream2 = new ByteArrayInputStream(byteArr1);                                    				
 
 																	Document document2 = m_xmlDocumentBuilder.parse(inpStream2);
+																	
+																	normalizeXmlDomXMLNsDeclNodes(document2.getDocumentElement());
 
 																	Set<String> usedPrefixes = new HashSet<>();														
 
@@ -2547,7 +2564,9 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 																		int nodeHandle = ((XMLNodeCursorImpl)xObj).asNode(xctxt);
 																		DTM dtm = xctxt.getDTM(nodeHandle);
 																		Node node3 = dtm.getNode(nodeHandle);
+																		
 																		String xmlStr = XslTransformEvaluationHelper.serializeXmlDomElementNode(node3);
+																		
 																		int idx1 = xmlStr.indexOf("?>");
 																		xmlStr = (xmlStr.substring(idx1 + 2)).trim();
 																		strBuff.append(xmlStr);
@@ -2585,10 +2604,13 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 																	DTM dtm = xctxt.getDTM(nextNode);
 																	short nodeType = dtm.getNodeType(nextNode);
 
-																	if ((nodeType == DTM.ELEMENT_NODE) || (nodeType == DTM.PROCESSING_INSTRUCTION_NODE)
-																			|| (nodeType == DTM.COMMENT_NODE)) {
+																	if ((nodeType == DTM.DOCUMENT_NODE) || (nodeType == DTM.ELEMENT_NODE) 
+												                                                        || (nodeType == DTM.PROCESSING_INSTRUCTION_NODE)
+												                                                        || (nodeType == DTM.COMMENT_NODE)) {
 																		Node node3 = dtm.getNode(nextNode);
+																		
 																		String str1 = XslTransformEvaluationHelper.serializeXmlDomElementNode(node3);
+																		
 																		str1 = str1.replaceAll(">\\s*<", "><");
 																		int idx2 = str1.indexOf("?>");
 																		str1 = str1.substring(idx2 + 2);
@@ -2651,6 +2673,8 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 																	InputStream inpStream2 = new ByteArrayInputStream(byteArr1);                                    				
 
 																	Document document2 = m_xmlDocumentBuilder.parse(inpStream2);
+																	
+																	normalizeXmlDomXMLNsDeclNodes(document2.getDocumentElement());
 
 																	Set<String> usedPrefixes = new HashSet<>();														
 
@@ -2979,8 +3003,8 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 		}
     	
     }
-        
-    /**
+
+	/**
      * Method definition, to run an XPath 3.1 test set collection 
      * and produce XSL test run reports.
      */
@@ -3312,6 +3336,31 @@ public class W3CXPath3TestsUtil extends XslTransformTestsUtil {
 		(xctxt.getDTMManager()).setSource_location(false);
 		
 		return xctxt;
+	}
+    
+    /**
+     * Method definition, to normalize the supplied XML dom object, 
+     * by removing all the XML attribute nodes from the supplied 
+     * XML dom object, with namespace name "http://www.w3.org/XML/1998/namespace". 
+     * 
+     * @param elemNode                   The supplied XML dom element node         
+     */
+    private void normalizeXmlDomXMLNsDeclNodes(Element elemNode) {
+    	
+    	elemNode.removeAttributeNS(XMLConstants.XMLNS_ATTRIBUTE_NS_URI, XMLConstants.XML_NS_PREFIX);
+		
+    	NodeList nodeList = elemNode.getChildNodes();
+    	int size1 = nodeList.getLength();
+    	
+    	for (int idx = 0; idx < size1; idx++) {
+    	   Node node = nodeList.item(idx);
+    	   
+    	   if (node.getNodeType() == Node.ELEMENT_NODE) {
+    		  Element elem = (Element)node;    		  
+    		  
+    		  normalizeXmlDomXMLNsDeclNodes(elem);
+    	   }
+    	}
 	}
 
 }

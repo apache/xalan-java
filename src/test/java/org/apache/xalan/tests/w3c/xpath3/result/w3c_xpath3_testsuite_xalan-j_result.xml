@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<testResult dateTime="2026-12-22T11:39:19Z" desc="W3C XPath 3.1 test suite results" fail="1714" pass="13682" run="15396" skipped="26" success="88.87%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
+<testResult dateTime="2026-12-23T11:20:58Z" desc="W3C XPath 3.1 test suite results" fail="1714" pass="13694" run="15408" skipped="26" success="88.88%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
   <array>
     <array-append fail="0" pass="8" run="8" success="100.0%"/>
     <array-filter fail="0" pass="12" run="12" success="100.0%"/>
@@ -85,6 +85,7 @@
     <fn-path fail="5" pass="10" run="15" success="66.67%"/>
     <fn-random-number-generator fail="4" pass="36" run="40" success="90.0%"/>
     <fn-replace fail="12" pass="77" run="89" success="86.52%"/>
+    <fn-root fail="0" pass="12" run="12" success="100.0%"/>
     <fn-starts-with fail="0" pass="39" run="39" success="100.0%"/>
     <fn-static-base-uri fail="0" pass="5" run="5" success="100.0%"/>
     <fn-string-join fail="0" pass="39" run="39" success="100.0%"/>

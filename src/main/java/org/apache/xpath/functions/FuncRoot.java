@@ -21,11 +21,12 @@
 package org.apache.xpath.functions;
 
 import javax.xml.transform.SourceLocator;
+import javax.xml.transform.TransformerException;
 
 import org.apache.xml.dtm.DTM;
 import org.apache.xml.dtm.DTMCursorIterator;
-import org.apache.xml.dtm.DTMManager;
 import org.apache.xpath.XPathContext;
+import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XMLNodeCursorImpl;
 import org.apache.xpath.objects.XObject;
 
@@ -62,47 +63,89 @@ public class FuncRoot extends FunctionMultiArgs {
 		   SourceLocator srcLocator = xctxt.getSAXLocator();
 		   
 		   if (m_arg1 != null) {
-			  throw new javax.xml.transform.TransformerException("XPDY0002: The function call fn:root cannot have "
-			  		                                                     + "more than one argument.", srcLocator);  
+			  throw new TransformerException("XPDY0002: An XPath 3.1 function 'root' cannot have more than one argument.", srcLocator);  
 		   }
 		   
-		   int nodeHandle = DTM.NULL;
+		   int nextNode = DTM.NULL;
 		   
 		   if (m_arg0 != null) {
-		       XObject firstArgEvalResult = getFunctionArgEffectiveValue(m_arg0, xctxt);
+		       XObject xObj0 = getFunctionArgEffectiveValue(m_arg0, xctxt);
 		       
-		       if (firstArgEvalResult instanceof XMLNodeCursorImpl) {
-		    	   XMLNodeCursorImpl xObject = (XMLNodeCursorImpl)firstArgEvalResult;
-		    	   if (xObject.getLength() == 1) {
-		    		   XMLNodeCursorImpl nodeSet = (XMLNodeCursorImpl)xObject;
-				       DTMCursorIterator dtmIter = nodeSet.iterRaw();
-				       nodeHandle = dtmIter.nextNode(); 
+		       if (xObj0 instanceof ResultSequence) {
+		    	   ResultSequence rSeq = (ResultSequence)xObj0;
+		    	   int size1 = rSeq.size();
+		    	   		    	   		    	   
+		    	   if (size1 == 1) {
+		    		   xObj0 = rSeq.item(0); 
+		    	   }
+		    	   else if (size1 == 0) {
+		    		   result = new ResultSequence();
+
+		    		   return result;
 		    	   }
 		    	   else {
-		    		  throw new javax.xml.transform.TransformerException("XPDY0002: The first argument of function call "
-		    		  		                                           + "fn:root, is not a nodeset with length one.", srcLocator); 
+		    		   throw new TransformerException("XPDY0002: An XPath 3.1 function 'root' is provided a sequence "
+																							    				     + "as argument, with size not "
+																							    				     + "equal to one.", srcLocator);  
+		    	   }
+		       }
+		       		       
+		       if (xObj0 instanceof XMLNodeCursorImpl) {
+		    	   XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)xObj0;
+
+		    	   if (xmlNodeCursorImpl.getLength() == 1) {
+		    		   DTMCursorIterator dtmCursorIterator = xmlNodeCursorImpl.iter();
+
+		    		   nextNode = dtmCursorIterator.nextNode(); 
+		    	   }		    	  
+		    	   else {
+		    		   throw new TransformerException("XPDY0002: An XPath 3.1 function 'root' is provided an xdm node sequence "
+																									    				       + "argument, with size not "
+																									    				       + "equal to one.", srcLocator); 
 		    	   }
 		       }
 		       else {
-		    	   throw new javax.xml.transform.TransformerException("XPTY0004: A type error has occured. The "
-		    	   		                                               + "first argument of function call fn:root is not a node.", srcLocator);  
+		    	   throw new TransformerException("XPTY0004: An XPath 3.1 function 'root' is provided an argument that is not a node.", srcLocator);  
 		       }
 		   }
 		   else {
-		       nodeHandle = xctxt.getCurrentNode();
+			   XObject xpath3CtxtItem = xctxt.getXPath3ContextItem();
+			   
+			   if (xpath3CtxtItem != null) {
+				  if (xpath3CtxtItem instanceof XMLNodeCursorImpl) {
+					  XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)xpath3CtxtItem;
+			    	   
+			    	  if (xmlNodeCursorImpl.getLength() == 1) {
+					      DTMCursorIterator dtmCursorIterator = xmlNodeCursorImpl.iter();
+					       
+					      nextNode = dtmCursorIterator.nextNode(); 
+			    	  }			    	  
+			    	  else {
+			    		  throw new TransformerException("XPDY0002: An XPath 3.1 function 'root' uses a context item which "
+			    		   		                                                                                           + "is an xdm node sequence, "
+			    		   		                                                                                           + "with size not equal to one.", srcLocator); 
+			    	  } 
+				  }
+				  else {
+					  throw new TransformerException("XPTY0004: An XPath 3.1 function 'root' uses a context item that is not a node.", srcLocator);
+				  }
+			   }
+			   else {
+				  nextNode = xctxt.getCurrentNode(); 
+			   }
 		   }
 		   
-		   if (nodeHandle == DTM.NULL) {
-		       throw new javax.xml.transform.TransformerException("XPDY0002: An XPath node argument (either as an explicit first "
-		       		                                                      + "argument, or an implicit context node if first argument is absent) for "
-		       		                                                      + "function call fn:root cannot be absent.", srcLocator);
+		   if (nextNode != DTM.NULL) {		       
+			   DTM dtm = xctxt.getDTM(nextNode);		       
+		       
+			   int docRoot = dtm.getDocumentRoot(nextNode);
+			   
+		       result = new XMLNodeCursorImpl(docRoot, xctxt);
 		   }
 		   else {			   
-			   DTMManager dtmMgr = xctxt.getDTMManager();
-			   DTM dtm = dtmMgr.getDTM(nodeHandle);		       
-		       
-			   int docRoot = dtm.getDocumentRoot(nodeHandle);		       
-		       result = new XMLNodeCursorImpl(docRoot, dtmMgr);
+			   throw new TransformerException("XPDY0002: An XPath 3.1 function 'root' is invoked, either without an "
+																						                            + "xdm node argument, or an XPath "
+																						                            + "context item which is not a node or is absent.", srcLocator);
 		   }
 		    
 		   return result; 		    

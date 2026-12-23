@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-23T11:18:55Z" fail="0" name="fn-root" pass="12" run="12" statusUnknown="0">
+   <testResult status="pass" testName="fn-root-1"/>
+   <testResult status="pass" testName="fn-root-2"/>
+   <testResult status="pass" testName="fn-root-2a"/>
+   <testResult status="pass" testName="fn-root-2b"/>
+   <testResult status="pass" testName="fn-root-3"/>
+   <testResult status="pass" testName="fn-root-14"/>
+   <testResult status="pass" testName="fn-root-15"/>
+   <testResult status="pass" testName="fn-root-24"/>
+   <testResult status="pass" testName="K-NodeRootFunc-1"/>
+   <testResult status="pass" testName="K-NodeRootFunc-2"/>
+   <testResult status="pass" testName="K-NodeRootFunc-3"/>
+   <testResult status="pass" testName="K-NodeRootFunc-4"/>
+</testrun>

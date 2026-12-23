@@ -217,6 +217,10 @@ public class W3CXslTransformTestsUtil extends XslTransformTestsUtil {
     
     protected static String m_collationUri = null;
     
+    /**
+     * Boolean value, indicating whether XML 1.1 support 
+     * is available for XSL transformation.
+     */
     protected static boolean m_xml_1_1 = false;
 	
 	/**
@@ -617,7 +621,9 @@ public class W3CXslTransformTestsUtil extends XslTransformTestsUtil {
     		   }     		   
     		   
     		   try {
-    		      runW3CXSLTTestSuiteXslTransformAndEmitResult(xslTestCaseName, xmlSource, xslSource, xslParamMap, expectedResultElem, elemTestRun, testResultDoc);
+    		      runW3CXSLTTestSuiteXslTransformAndEmitResult(xslTestCaseName, xmlSource, xslSource, 
+    		    		                                                                  xslParamMap, expectedResultElem, 
+    		    		                                                                  elemTestRun, testResultDoc);
     		   }
     		   catch (Exception ex) {
     			  // No op 
@@ -915,7 +921,7 @@ public class W3CXslTransformTestsUtil extends XslTransformTestsUtil {
     		}
     		else {
     			xmlInpSrc = xmlSource; 
-    		}    		    		
+    		}
     		
     		try {
     		   transformer.transform(xmlInpSrc, new StreamResult(resultStrWriter));
@@ -1647,7 +1653,7 @@ public class W3CXslTransformTestsUtil extends XslTransformTestsUtil {
             	else if (isTwoXmlHtmlStrEqual(xmlHtmlStr1, xmlHtmlStr2)) {           		
             		elemTestResult.setAttribute(STATUS, PASS);
             	}
-            	else {            		            		
+            	else {
             		elemTestResult.setAttribute(STATUS, FAIL);
             	}
     		}
