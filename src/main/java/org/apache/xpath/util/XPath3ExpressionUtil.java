@@ -31,8 +31,8 @@ import org.apache.xpath.operations.XPathOperator;
 import org.apache.xpath.operations.XPathUnaryOperator;
 
 /**
- * A class definition, specifying few method definitions for
- * XPath 3.1 expression processing.
+ * Class definition, implementing few XPath 3.1 expression
+ * processing, utility methods.
  * 
  * @author Mukul Gandhi <mukulg@apache.org>
  * 

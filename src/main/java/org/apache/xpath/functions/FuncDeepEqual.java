@@ -20,6 +20,9 @@ package org.apache.xpath.functions;
 import java.io.ByteArrayInputStream;
 import java.net.URI;
 import java.net.URL;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -40,6 +43,7 @@ import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XMLNodeCursorImpl;
 import org.apache.xpath.objects.XObject;
 import org.apache.xpath.objects.XPathInlineFunction;
+import org.apache.xpath.objects.XPathMap;
 import org.apache.xpath.objects.XString;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
@@ -72,7 +76,7 @@ public class FuncDeepEqual extends FunctionMultiArgs {
    * Class constructor.
    */
   public FuncDeepEqual(XPathCollationSupport xPathCollationSupport) {
-	 m_xpathCollationSupport = xPathCollationSupport; 
+	  m_xpathCollationSupport = xPathCollationSupport; 
   }
 
   /**
@@ -90,14 +94,13 @@ public class FuncDeepEqual extends FunctionMultiArgs {
 	  SourceLocator srcLocator = xctxt.getSAXLocator();
 	  
 	  if ((m_arg0 == null) || (m_arg1 == null)) {
-		 throw new javax.xml.transform.TransformerException("FOAP0001 : An XPath 3.1 function call 'deep-equal' requires "
-		 		                                                                                                         + "two or three arguments.", srcLocator);  
+		 throw new TransformerException("FOAP0001 : An XPath 3.1 function call 'deep-equal' requires two or three arguments.", srcLocator);  
 	  }
 	  
 	  try {	  
-		  XObject arg0Val = getFunctionArgEffectiveValue(m_arg0, xctxt);
+		  XObject xObjArg0 = getFunctionArgEffectiveValue(m_arg0, xctxt);
 		  
-		  XObject arg1Val = getFunctionArgEffectiveValue(m_arg1, xctxt);
+		  XObject xObjArg1 = getFunctionArgEffectiveValue(m_arg1, xctxt);
 		  
           m_xpathCollationSupport = xctxt.getXPathCollationSupport();
 		  
@@ -197,16 +200,16 @@ public class FuncDeepEqual extends FunctionMultiArgs {
 					 }
 				 }
 
-				 if (!xObj1.vcEquals(xObj2, null, null, true)) {
+				 if (!xObj1.vcEquals(xObj2, null, collationUri, true)) {
 					 result = new XSBoolean(false);
 						
 					 return result;  
 				 }
 			 }
 			 
-			 if ((arg0Val instanceof ResultSequence) && (arg1Val instanceof ResultSequence)) {
-				 ResultSequence rSeq1 = (ResultSequence)arg0Val; 
-				 ResultSequence rSeq2 = (ResultSequence)arg1Val;
+			 if ((xObjArg0 instanceof ResultSequence) && (xObjArg1 instanceof ResultSequence)) {
+				 ResultSequence rSeq1 = (ResultSequence)xObjArg0; 
+				 ResultSequence rSeq2 = (ResultSequence)xObjArg1;
 
 				 int size1 = rSeq1.size();
 				 int size2 = rSeq2.size();
@@ -219,7 +222,7 @@ public class FuncDeepEqual extends FunctionMultiArgs {
 					 funcSort.setArg0(rSeq2);
 					 rSeq2 = (ResultSequence)(funcSort.execute(xctxt));
 
-					 boolean result1 = isTwoSequenceDeepEqual(rSeq1, rSeq2, xctxt, collationUri);
+					 boolean result1 = isXdmSequenceDeepEqual(rSeq1, rSeq2, xctxt, collationUri);
 
 					 if (result1) {
 						 result = new XSBoolean(true);
@@ -238,30 +241,117 @@ public class FuncDeepEqual extends FunctionMultiArgs {
 			 return result;
 		  }
 		  
-		  ResultSequence resultSeq0 = XslTransformEvaluationHelper.getResultSequenceFromXObject(arg0Val, xctxt);
+		  boolean isDeepEqual = true;
 		  
-		  int size1 = resultSeq0.size();
-		  for (int idx = 0; idx < size1; idx++) {
-			 XObject xObj1 = resultSeq0.item(idx);
-			 if ((xObj1 instanceof XPathInlineFunction) || (xObj1 instanceof XPath3NamedFunctionReference)) {
-				 throw new javax.xml.transform.TransformerException("FOTY0015 : An XPath 3.1 function call 'deep-equal' has an argument containing a function item.", srcLocator);   
-			 }
+		  if ((xObjArg0 instanceof XPathMap) && (xObjArg1 instanceof XPathMap)) {
+			  // Checking whether, two xdm map values are deep equal
+			  
+			  Map<XObject,XObject> map1 = ((XPathMap)xObjArg0).getNativeMap(); 
+			  Map<XObject,XObject> map2 = ((XPathMap)xObjArg1).getNativeMap();
+			  
+			  if (map1.size() == map2.size()) {
+				 Set<XObject> set1 = map1.keySet();
+				 
+				 Iterator<XObject> iter1 = set1.iterator();
+				 
+				 while (iter1.hasNext()) {
+					 XObject xObj1 = iter1.next();
+
+					 if (map2.get(xObj1) != null) {
+						 XObject XObjValue1 = map1.get(xObj1);
+						 XObject XObjValue2 = map2.get(xObj1);
+						 
+						 if ((XObjValue1 instanceof ResultSequence) && (XObjValue2 instanceof ResultSequence)) {
+							ResultSequence rSeq1 = (ResultSequence)XObjValue1;
+							ResultSequence rSeq2 = (ResultSequence)XObjValue2;
+							
+							if (!isXdmSequenceDeepEqual(rSeq1, rSeq2, xctxt, collationUri)) {
+								isDeepEqual = false;
+
+								break;
+							}
+						 }
+						 else if ((XObjValue1 instanceof ResultSequence) && !(XObjValue2 instanceof ResultSequence)) {
+							ResultSequence rSeq1 = (ResultSequence)XObjValue1;
+							
+							if (rSeq1.size() == 1) {
+							   XObject xObj = rSeq1.item(0);
+							   
+							   if (!xObj.vcEquals(XObjValue2, null, collationUri, true)) {
+								   isDeepEqual = false;
+
+								   break; 
+							   } 
+							}
+							else {
+							   isDeepEqual = false;
+
+							   break;
+							}
+						 }
+                         else if (!(XObjValue1 instanceof ResultSequence) && (XObjValue2 instanceof ResultSequence)) {
+                        	 ResultSequence rSeq1 = (ResultSequence)XObjValue2;
+
+                        	 if (rSeq1.size() == 1) {
+                        		 XObject xObj = rSeq1.item(0);
+
+                        		 if (!xObj.vcEquals(XObjValue1, null, collationUri, true)) {
+                        			 isDeepEqual = false;
+
+                        			 break; 
+                        		 } 
+                        	 }
+                        	 else {
+                        		 isDeepEqual = false;
+
+                        		 break;
+                        	 } 
+						 }
+                         else if (!XObjValue1.vcEquals(XObjValue2, null, collationUri, true)) {
+                        	 isDeepEqual = false;
+
+                        	 break;  
+                         }
+					 }
+					 else {
+						 isDeepEqual = false;
+
+						 break;
+					 }
+				 }
+			  }
 		  }
-		  
-		  ResultSequence resultSeq1 = XslTransformEvaluationHelper.getResultSequenceFromXObject(arg1Val, xctxt);
-		  
-		  int size2 = resultSeq1.size();
-		  for (int idx = 0; idx < size2; idx++) {
-			 XObject xObj1 = resultSeq1.item(idx);
-			 if ((xObj1 instanceof XPathInlineFunction) || (xObj1 instanceof XPath3NamedFunctionReference)) {
-				 throw new javax.xml.transform.TransformerException("FOTY0015 : An XPath 3.1 function call 'deep-equal' has an argument containing a function item.", srcLocator);   
-			 }
-		  }
-		  
-		  boolean isDeepEqual = false;
-		  
-		  if (size1 == size2) {		 
-			  isDeepEqual = isTwoSequenceDeepEqual(resultSeq0, resultSeq1, xctxt, collationUri);
+		  else {
+			  ResultSequence rSeq0 = XslTransformEvaluationHelper.getResultSequenceFromXObject(xObjArg0, xctxt);
+
+			  int size1 = rSeq0.size();
+
+			  for (int idx = 0; idx < size1; idx++) {
+				  XObject xObj1 = rSeq0.item(idx);
+
+				  if ((xObj1 instanceof XPathInlineFunction) || (xObj1 instanceof XPath3NamedFunctionReference)) {
+					  throw new TransformerException("FOTY0015 : An XPath 3.1 function call 'deep-equal' has an argument, containing an xdm function item.", srcLocator);   
+				  }
+			  }
+
+			  ResultSequence rSeq1 = XslTransformEvaluationHelper.getResultSequenceFromXObject(xObjArg1, xctxt);
+
+			  int size2 = rSeq1.size();
+
+			  for (int idx = 0; idx < size2; idx++) {
+				  XObject xObj1 = rSeq1.item(idx);
+
+				  if ((xObj1 instanceof XPathInlineFunction) || (xObj1 instanceof XPath3NamedFunctionReference)) {
+					  throw new TransformerException("FOTY0015 : An XPath 3.1 function call 'deep-equal' has an argument, containing an xdm function item.", srcLocator);   
+				  }
+			  }		  		  
+
+			  if (size1 == size2) {		 
+				  isDeepEqual = isXdmSequenceDeepEqual(rSeq0, rSeq1, xctxt, collationUri);
+			  }
+			  else {
+				  isDeepEqual = false;
+			  }
 		  }
 
 		  if (isDeepEqual) {
@@ -282,32 +372,35 @@ public class FuncDeepEqual extends FunctionMultiArgs {
    * Method definition, to check whether two xdm sequences of same size
    * are deep equal.
    * 
-   * @param resultSeq0                         The first, supplied result sequence
-   * @param resultSeq1                         The second, supplied result sequence
+   * @param seq1                               The first, supplied result sequence
+   * @param seq2                               The second, supplied result sequence
    * @param xctxt                              An XPath context object
    * @param collationUri                       The collation uri
    * @return                                   Boolean value true or false
    * @throws TransformerException
    * @throws Exception
    */
-  public boolean isTwoSequenceDeepEqual(ResultSequence resultSeq0, ResultSequence resultSeq1,
-		                                                                         XPathContext xctxt, String collationUri) throws TransformerException, Exception {
+  public boolean isXdmSequenceDeepEqual(ResultSequence seq1, ResultSequence seq2,
+		                                                                        XPathContext xctxt, String collationUri) throws TransformerException, Exception {
 	
 	  boolean result = true;
 
-	  int size1 = resultSeq0.size();
+	  int size1 = seq1.size();
 	  
 	  for (int idx1 = 0; idx1 < size1; idx1++) {
-		  int size2 = resultSeq1.size();
+		  int size2 = seq2.size();
+		  
 		  for (int idx2 = 0; idx2 < size2; idx2++) {
 			  if (idx1 == idx2) {
-				  XObject item1 = resultSeq0.item(idx1);
-				  XObject item2 = resultSeq1.item(idx2);
+				  XObject item1 = seq1.item(idx1);
+				  XObject item2 = seq2.item(idx2);
 
 				  if ((item1 instanceof XSString) && (item2 instanceof XSString)) {
 					  String str1 = ((((XSString)item1))).stringValue();
 					  String str2 = ((((XSString)item2))).stringValue();
+					  
 					  int strComparisonResult = m_xpathCollationSupport.compareStringsUsingCollation(str1, str2, collationUri);
+					  
 					  if (strComparisonResult != 0) {
 						  result = false;
 						  
@@ -317,7 +410,9 @@ public class FuncDeepEqual extends FunctionMultiArgs {
 				  else if ((item1 instanceof XSString) && (item2 instanceof XString)) {
 					  String str1 = ((((XSString)item1))).stringValue();
 					  String str2 = (((XString)item2)).str();
+					  
 					  int strComparisonResult = m_xpathCollationSupport.compareStringsUsingCollation(str1, str2, collationUri);
+					  
 					  if (strComparisonResult != 0) {
 						  result = false;
 						  
@@ -327,7 +422,9 @@ public class FuncDeepEqual extends FunctionMultiArgs {
 				  else if ((item1 instanceof XString) && (item2 instanceof XSString)) {
 					  String str1 = (((XString)item1)).str();
 					  String str2 = ((((XSString)item2))).stringValue();
+					  
 					  int strComparisonResult = m_xpathCollationSupport.compareStringsUsingCollation(str1, str2, collationUri);
+					  
 					  if (strComparisonResult != 0) {
 						  result = false;
 						  
@@ -337,7 +434,9 @@ public class FuncDeepEqual extends FunctionMultiArgs {
 				  else if ((item1 instanceof XString) && (item2 instanceof XString)) {
 					  String str1 = (((XString)item1)).str();
 					  String str2 = (((XString)item2)).str();
+					  
 					  int strComparisonResult = m_xpathCollationSupport.compareStringsUsingCollation(str1, str2, collationUri);
+					  
 					  if (strComparisonResult != 0) {
 						  result = false;
 						  
@@ -369,13 +468,13 @@ public class FuncDeepEqual extends FunctionMultiArgs {
 					  DTM dtm2 = xctxt.getDTM(nodeHandle2);
 					  Node node2 = dtm2.getNode(nodeHandle2);
 					  
-					  if (!isTwoXmlDomNodesEqual(node1, node2, collationUri)) {
+					  if (!isXdmNodeEqual(node1, node2, collationUri)) {
 						  result = false;
 						  
 						  break; 
 					  }	 
 				  }
-				  else if (!item1.vcEquals(item2, null, null, true)) {
+				  else if (!item1.vcEquals(item2, null, collationUri, true)) {
 					  result = false;
 					  
 					  break;
@@ -401,7 +500,7 @@ public class FuncDeepEqual extends FunctionMultiArgs {
    * @return                                Boolean value true or false
    * @throws Exception
    */
-  private boolean isTwoXmlDomNodesEqual(Node node1, Node node2, String collationUri) throws Exception {
+  private boolean isXdmNodeEqual(Node node1, Node node2, String collationUri) throws Exception {
 	 
 	 boolean result = true;
 	 
@@ -410,7 +509,7 @@ public class FuncDeepEqual extends FunctionMultiArgs {
 		String xmlStr1 = XslTransformEvaluationHelper.serializeXmlDomElementNode(node1);
 		String xmlStr2 = XslTransformEvaluationHelper.serializeXmlDomElementNode(node2);
 		
-		result = isTwoXmlDocumentStrEqual(xmlStr1, xmlStr2, collationUri);
+		result = isXmlDocumentStrEqual(xmlStr1, xmlStr2, collationUri);
 	 }
 	 else if ((node1.getNodeType() == Node.ATTRIBUTE_NODE) && 
 			                                              (node2.getNodeType() == Node.ATTRIBUTE_NODE)) {
@@ -418,6 +517,7 @@ public class FuncDeepEqual extends FunctionMultiArgs {
 		String nsUri1 = node1.getNamespaceURI();		
 		String localName2 = node2.getLocalName();
 		String nsUri2 = node2.getNamespaceURI();		
+		
 		if (localName1.equals(localName2)) {
 		   if ((nsUri1 != null) && (nsUri2 != null) && !nsUri1.equals(nsUri2)) {
 			  result = false;  
@@ -434,7 +534,9 @@ public class FuncDeepEqual extends FunctionMultiArgs {
 		if (result) {
 		   String node1StrVal = node1.getNodeValue();
 		   String node2StrVal = node2.getNodeValue();
+		   
 		   int strComparisonResult = m_xpathCollationSupport.compareStringsUsingCollation(node1StrVal, node2StrVal, collationUri);
+		   
 		   if (strComparisonResult != 0) {
 			  result = false;  
 		   }
@@ -444,7 +546,9 @@ public class FuncDeepEqual extends FunctionMultiArgs {
 			                                       (node2.getNodeType() == Node.TEXT_NODE)) {
 		String node1StrVal = node1.getNodeValue();
 		String node2StrVal = node2.getNodeValue();
+		
 		int strComparisonResult = m_xpathCollationSupport.compareStringsUsingCollation(node1StrVal, node2StrVal, collationUri);
+		
 		if (strComparisonResult != 0) {
 		   result = false;  
 		}
@@ -453,7 +557,9 @@ public class FuncDeepEqual extends FunctionMultiArgs {
 			                                          (node2.getNodeType() == Node.COMMENT_NODE)) {
 		String node1StrVal = node1.getNodeValue();
 		String node2StrVal = node2.getNodeValue();
+		
 		int strComparisonResult = m_xpathCollationSupport.compareStringsUsingCollation(node1StrVal, node2StrVal, collationUri);
+		
 		if (strComparisonResult != 0) {
 		   result = false;  
 		}
@@ -472,8 +578,7 @@ public class FuncDeepEqual extends FunctionMultiArgs {
    * @return                              Boolean value true or false
    * @throws Exception
    */
-  private boolean isTwoXmlDocumentStrEqual(String xmlStr1, String xmlStr2, String collationUri) 
-		                                                               throws Exception {
+  private boolean isXmlDocumentStrEqual(String xmlStr1, String xmlStr2, String collationUri) throws Exception {
 	 
 	 boolean result = true;
 	 

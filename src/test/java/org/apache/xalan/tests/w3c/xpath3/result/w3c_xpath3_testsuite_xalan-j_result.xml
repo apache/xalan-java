@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<testResult dateTime="2026-12-23T11:20:58Z" desc="W3C XPath 3.1 test suite results" fail="1714" pass="13694" run="15408" skipped="26" success="88.88%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
+<testResult dateTime="2026-12-27T14:21:06Z" desc="W3C XPath 3.1 test suite results" fail="1665" pass="13745" run="15410" skipped="26" success="89.2%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
   <array>
     <array-append fail="0" pass="8" run="8" success="100.0%"/>
     <array-filter fail="0" pass="12" run="12" success="100.0%"/>
@@ -64,11 +64,11 @@
     <fn-lower-case fail="0" pass="28" run="28" success="100.0%"/>
     <fn-matches.re fail="119" pass="886" run="1005" success="88.16%"/>
     <fn-matches fail="27" pass="135" run="162" success="83.33%"/>
-    <fn-max fail="26" pass="162" run="188" success="86.17%"/>
+    <fn-max fail="2" pass="187" run="189" success="98.94%"/>
     <fn-minutes-from-dateTime fail="3" pass="24" run="27" success="88.89%"/>
     <fn-minutes-from-duration fail="3" pass="29" run="32" success="90.62%"/>
     <fn-minutes-from-time fail="3" pass="24" run="27" success="88.89%"/>
-    <fn-min fail="25" pass="162" run="187" success="86.63%"/>
+    <fn-min fail="4" pass="184" run="188" success="97.87%"/>
     <fn-month-from-dateTime fail="3" pass="24" run="27" success="88.89%"/>
     <fn-month-from-date fail="3" pass="24" run="27" success="88.89%"/>
     <fn-months-from-duration fail="3" pass="28" run="31" success="90.32%"/>
@@ -109,9 +109,9 @@
     <map-for-each fail="0" pass="16" run="16" success="100.0%"/>
     <map-get fail="0" pass="32" run="32" success="100.0%"/>
     <map-keys fail="0" pass="14" run="14" success="100.0%"/>
-    <map-merge fail="10" pass="22" run="32" success="68.75%"/>
+    <map-merge fail="7" pass="25" run="32" success="78.12%"/>
     <map-put fail="6" pass="13" run="19" success="68.42%"/>
-    <map-remove fail="7" pass="11" run="18" success="61.11%"/>
+    <map-remove fail="6" pass="12" run="18" success="66.67%"/>
     <map-size fail="2" pass="13" run="15" success="86.67%"/>
   </map>
   <math>

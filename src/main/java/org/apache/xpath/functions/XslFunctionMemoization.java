@@ -27,8 +27,10 @@ import org.apache.xpath.ExpressionNode;
 import org.apache.xpath.objects.XObject;
 
 /**
- * A class definition, to help implement xsl:function instruction's 
- * 'cache' attribute. 
+ * Class definition, to implement XSL 3 xsl:function instruction's 
+ * attribute named 'cache'. An xsl:function instruction's attribute
+ * 'cache' when used, may speed xsl:function's evaluation run-time,
+ * for XSL 3 transformation use cases suitable for this purpose.
  *
  * @author Mukul Gandhi <mukulg@apache.org>
  * 
@@ -90,14 +92,19 @@ public class XslFunctionMemoization {
 			if (obj2 instanceof XslFunctionMemoization) {
 				XslFunctionMemoization funcMemoize2 = (XslFunctionMemoization)obj2;
 				QName qName2 = funcMemoize2.getName();
+				
 				List<XObject> argList2 = funcMemoize2.getArgList();
+				
 				if (qName2.equals(this.m_name)) {
 					int size1 = m_argList.size();
 					int size2 = argList2.size();
+					
 					for (int idx1 = 0; idx1 < size1; idx1++) {
 						XObject xObj1 = m_argList.get(idx1);
+						
 						for (int idx2 = 0; idx2 < size2; idx2++) {
 							XObject xObj2 = argList2.get(idx2);
+							
 							if (!xObj1.vcEquals(xObj2, m_exprOwner, null, true)) {
 								result = false;
 

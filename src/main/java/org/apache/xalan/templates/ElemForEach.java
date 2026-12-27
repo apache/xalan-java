@@ -1835,7 +1835,7 @@ public class ElemForEach extends ElemTemplateElement implements ExpressionOwner
    }
    
    /**
-    * A class definition, representing an xdm sortable object,
+    * Class definition, representing an xdm sortable object,
     * to be used by xsl:for-each's one or more xsl:sort instructions.
     */
    class SortableXdmItem implements Comparable<SortableXdmItem> {

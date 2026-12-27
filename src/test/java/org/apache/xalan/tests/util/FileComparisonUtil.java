@@ -22,7 +22,6 @@ import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
 
-import org.apache.xalan.tests.w3c.xslt3.XalanXmlEntityResolver;
 import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xml.utils.Constants;
 import org.json.JSONObject;
@@ -30,7 +29,7 @@ import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 
 /**
- * A class definition, having utility methods to compare various 
+ * Class definition, having utility methods to compare various 
  * types of file contents.
  * 
  * @author Mukul Gandhi <mukulg@apache.org>
@@ -40,7 +39,7 @@ import org.xml.sax.InputSource;
 public class FileComparisonUtil {
 	
 	/**
-	 * Class field representing an XML DocumentBuilderFactory object instance 
+	 * Class field representing, an XML DocumentBuilderFactory object instance 
 	 * needed by this test suite. 
 	 */
     protected static DocumentBuilderFactory m_xmlDocumentBuilderFactory = null;
@@ -61,6 +60,7 @@ public class FileComparisonUtil {
 	 * Class constructor.
 	 */
 	public FileComparisonUtil() {
+		
 		System.setProperty(Constants.XML_DOCUMENT_BUILDER_FACTORY_KEY, Constants.XML_DOCUMENT_BUILDER_FACTORY_VALUE);
 		
 		m_xmlDocumentBuilderFactory = DocumentBuilderFactory.newInstance();
@@ -68,7 +68,9 @@ public class FileComparisonUtil {
         
         try {        	 
             m_xmlDocumentBuilder = m_xmlDocumentBuilderFactory.newDocumentBuilder();
-            XalanXmlEntityResolver xmlEntityResolver = new XalanXmlEntityResolver();
+            
+            XalanJXmlEntityResolver xmlEntityResolver = new XalanJXmlEntityResolver();
+            
             m_xmlDocumentBuilder.setEntityResolver(xmlEntityResolver);
         } catch (ParserConfigurationException ex) {            
             ex.printStackTrace();

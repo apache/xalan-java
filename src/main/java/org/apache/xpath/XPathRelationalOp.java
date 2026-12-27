@@ -30,8 +30,9 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
 /**
- * A class definition, providing common utility methods to
- * support XPath relational operator evaluation.
+ * Class definition, providing few utility method implementations 
+ * to support XPath relational operator evaluation, for the Xalan-J
+ * XSL 3 processor implementation.
  * 
  * @author Mukul Gandhi <mukulg@apache.org>
  * 

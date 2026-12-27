@@ -34,7 +34,7 @@ import org.apache.xpath.XPathContext;
 import org.apache.xpath.objects.XObject;
 
 /**
- * A Class definition, that sorts groups formed by xsl:for-each-group 
+ * Class definition, that sorts groups formed by xsl:for-each-group 
  * instruction, as per XSL xsl:sort elements contained within 
  * xsl:for-each-group instruction.
  * 

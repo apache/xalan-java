@@ -48,7 +48,7 @@ import xml.xpath31.processor.types.XSDouble;
 import xml.xpath31.processor.types.XSString;
 
 /**
- * A class definition, providing common implementation code, 
+ * Class definition, providing common implementation code, 
  * that is used by Xalan-J implementation of XPath 3.1 functions 
  * fn:parse-json & fn:json-doc.
  * 

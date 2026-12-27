@@ -60,6 +60,8 @@ public abstract class Function extends Expression
 
    protected int m_max_arity = -1;
    
+   protected String m_arg_seq_type_str = null;
+   
    protected String m_return_seq_type_str = null;
    
    // This class field represents, function call's 

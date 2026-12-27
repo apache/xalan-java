@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-11-10T16:58:37Z" fail="3" name="maps" pass="46" run="49" skipped="1" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-27T14:41:05Z" fail="30" name="maps" pass="19" run="49" skipped="1" statusUnknown="0">
    <testResult status="fail" testName="maps-001">
       <outResult>
          <errTrace>XPTY0004 : An index value used with an xdm sequence reference, is not numeric.</errTrace>
@@ -31,33 +31,141 @@
    <testResult status="pass" testName="maps-018"/>
    <testResult status="pass" testName="maps-019"/>
    <testResult status="pass" testName="maps-020"/>
-   <testResult status="pass" testName="maps-901a"/>
-   <testResult status="pass" testName="maps-901b"/>
-   <testResult status="pass" testName="maps-901c"/>
-   <testResult status="pass" testName="maps-901d"/>
-   <testResult status="pass" testName="maps-901e"/>
-   <testResult status="pass" testName="maps-902a"/>
-   <testResult status="pass" testName="maps-902b"/>
-   <testResult status="pass" testName="maps-903a"/>
-   <testResult status="pass" testName="maps-903b"/>
-   <testResult status="pass" testName="maps-903c"/>
-   <testResult status="pass" testName="maps-904a"/>
-   <testResult status="pass" testName="maps-904b"/>
-   <testResult status="pass" testName="maps-904c"/>
-   <testResult status="pass" testName="maps-904d"/>
-   <testResult status="pass" testName="maps-905a"/>
-   <testResult status="pass" testName="maps-906a"/>
-   <testResult status="pass" testName="maps-906b"/>
-   <testResult status="pass" testName="maps-906c"/>
-   <testResult status="pass" testName="maps-906d"/>
-   <testResult status="pass" testName="maps-906e"/>
-   <testResult status="pass" testName="maps-906f"/>
-   <testResult status="pass" testName="maps-906g"/>
-   <testResult status="pass" testName="maps-906h"/>
-   <testResult status="pass" testName="maps-906i"/>
-   <testResult status="pass" testName="maps-906j"/>
-   <testResult status="pass" testName="maps-906k"/>
-   <testResult status="pass" testName="maps-906l"/>
+   <testResult status="fail" testName="maps-901a">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-901b">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-901c">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-901d">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-901e">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-902a">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-902b">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-903a">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-903b">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-903c">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-904a">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-904b">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-904c">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-904d">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-905a">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-906a">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-906b">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-906c">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-906d">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-906e">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-906f">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-906g">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-906h">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-906i">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-906j">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-906k">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="maps-906l">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
    <testResult status="pass" testName="maps-907"/>
    <testResult status="pass" testName="maps-908"/>
    <testResult status="pass" testName="maps-909"/>

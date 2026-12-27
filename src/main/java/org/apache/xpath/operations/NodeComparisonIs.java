@@ -24,7 +24,7 @@ import org.apache.xpath.objects.XMLNodeCursorImpl;
 import org.apache.xpath.objects.XObject;
 
 /**
- * A class definition, to implement XPath 3.1 operator 'is'. 
+ * Class definition, to implement XPath 3.1 operator 'is'. 
  * 
  * @author Mukul Gandhi <mukulg@apache.org>
  * 

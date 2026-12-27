@@ -28,8 +28,8 @@ import org.apache.xpath.objects.XObject;
 import org.apache.xpath.patterns.NodeTest;
 
 /**
- * A class definition, specifying implementation to support XPath 3.1
- * string collation aware functions.
+ * Class definition, providing implementation to support 
+ * XPath 3.1 string collation aware functions.
  * 
  * @author Mukul Gandhi <mukulg@apache.org>
  * 

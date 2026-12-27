@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-09T16:29:45Z" fail="25" name="fn-min" pass="162" run="187" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-27T14:18:57Z" fail="4" name="fn-min" pass="184" run="188" statusUnknown="0">
    <testResult status="pass" testName="fn-minint1args-1"/>
    <testResult status="pass" testName="fn-minint1args-2"/>
    <testResult status="pass" testName="fn-minint1args-3"/>
@@ -110,41 +110,41 @@
    <testResult status="pass" testName="K-SeqMINFunc-5"/>
    <testResult status="pass" testName="K-SeqMINFunc-6"/>
    <testResult status="pass" testName="K-SeqMINFunc-7"/>
-   <testResult status="pass" testName="K-SeqMINFunc-8"/>
-   <testResult status="fail" testName="K-SeqMINFunc-9"/>
-   <testResult status="fail" testName="K-SeqMINFunc-10"/>
+   <testResult status="fail" testName="K-SeqMINFunc-8"/>
+   <testResult status="pass" testName="K-SeqMINFunc-9"/>
+   <testResult status="pass" testName="K-SeqMINFunc-10"/>
    <testResult status="pass" testName="K-SeqMINFunc-11"/>
    <testResult status="pass" testName="K-SeqMINFunc-12"/>
    <testResult status="pass" testName="K-SeqMINFunc-13"/>
-   <testResult status="fail" testName="K-SeqMINFunc-14"/>
+   <testResult status="pass" testName="K-SeqMINFunc-14"/>
    <testResult status="pass" testName="K-SeqMINFunc-15"/>
-   <testResult status="fail" testName="K-SeqMINFunc-16"/>
+   <testResult status="pass" testName="K-SeqMINFunc-16"/>
    <testResult status="pass" testName="K-SeqMINFunc-17"/>
    <testResult status="pass" testName="K-SeqMINFunc-18"/>
    <testResult status="pass" testName="K-SeqMINFunc-19"/>
    <testResult status="pass" testName="K-SeqMINFunc-20"/>
    <testResult status="pass" testName="K-SeqMINFunc-21"/>
    <testResult status="pass" testName="K-SeqMINFunc-22"/>
-   <testResult status="fail" testName="K-SeqMINFunc-23"/>
-   <testResult status="fail" testName="K-SeqMINFunc-24"/>
+   <testResult status="pass" testName="K-SeqMINFunc-23"/>
+   <testResult status="pass" testName="K-SeqMINFunc-24"/>
    <testResult status="pass" testName="K-SeqMINFunc-25"/>
    <testResult status="pass" testName="K-SeqMINFunc-26"/>
-   <testResult status="fail" testName="K-SeqMINFunc-27"/>
-   <testResult status="fail" testName="K-SeqMINFunc-28"/>
+   <testResult status="pass" testName="K-SeqMINFunc-27"/>
+   <testResult status="pass" testName="K-SeqMINFunc-28"/>
    <testResult status="pass" testName="K-SeqMINFunc-29"/>
-   <testResult status="fail" testName="K-SeqMINFunc-30"/>
-   <testResult status="fail" testName="K-SeqMINFunc-31"/>
+   <testResult status="pass" testName="K-SeqMINFunc-30"/>
+   <testResult status="pass" testName="K-SeqMINFunc-31"/>
    <testResult status="pass" testName="K-SeqMINFunc-32"/>
    <testResult status="pass" testName="K-SeqMINFunc-33"/>
    <testResult status="pass" testName="K-SeqMINFunc-34"/>
-   <testResult status="fail" testName="K-SeqMINFunc-35"/>
+   <testResult status="pass" testName="K-SeqMINFunc-35"/>
    <testResult status="pass" testName="K-SeqMINFunc-36"/>
    <testResult status="pass" testName="K-SeqMINFunc-37"/>
-   <testResult status="fail" testName="K-SeqMINFunc-38"/>
+   <testResult status="pass" testName="K-SeqMINFunc-38"/>
    <testResult status="pass" testName="K-SeqMINFunc-39"/>
-   <testResult status="fail" testName="K-SeqMINFunc-40"/>
+   <testResult status="pass" testName="K-SeqMINFunc-40"/>
    <testResult status="pass" testName="K-SeqMINFunc-41"/>
-   <testResult status="fail" testName="K-SeqMINFunc-42"/>
+   <testResult status="pass" testName="K-SeqMINFunc-42"/>
    <testResult status="pass" testName="K-SeqMINFunc-43"/>
    <testResult status="pass" testName="K-SeqMINFunc-44"/>
    <testResult status="pass" testName="K-SeqMINFunc-45"/>
@@ -154,9 +154,9 @@
    <testResult status="pass" testName="K-SeqMINFunc-49"/>
    <testResult status="pass" testName="K-SeqMINFunc-50"/>
    <testResult status="pass" testName="K-SeqMINFunc-51"/>
-   <testResult status="fail" testName="K2-SeqMINFunc-1"/>
-   <testResult status="fail" testName="K2-SeqMINFunc-2"/>
-   <testResult status="fail" testName="K2-SeqMINFunc-3"/>
+   <testResult status="pass" testName="K2-SeqMINFunc-1"/>
+   <testResult status="pass" testName="K2-SeqMINFunc-2"/>
+   <testResult status="pass" testName="K2-SeqMINFunc-3"/>
    <testResult status="pass" testName="K2-SeqMINFunc-4"/>
    <testResult status="pass" testName="K2-SeqMINFunc-5"/>
    <testResult status="pass" testName="K2-SeqMINFunc-6"/>
@@ -165,25 +165,26 @@
    <testResult status="pass" testName="K2-SeqMINFunc-9"/>
    <testResult status="pass" testName="K2-SeqMINFunc-10"/>
    <testResult status="fail" testName="K2-SeqMINFunc-11"/>
-   <testResult status="fail" testName="K2-SeqMINFunc-12"/>
-   <testResult status="fail" testName="K2-SeqMINFunc-13"/>
+   <testResult status="pass" testName="K2-SeqMINFunc-12"/>
+   <testResult status="pass" testName="K2-SeqMINFunc-13"/>
    <testResult status="pass" testName="K2-SeqMINFunc-14"/>
    <testResult status="pass" testName="K2-SeqMINFunc-15"/>
    <testResult status="pass" testName="fn-min-1"/>
    <testResult status="pass" testName="fn-min-2"/>
-   <testResult status="fail" testName="fn-min-3"/>
+   <testResult status="pass" testName="fn-min-3"/>
    <testResult status="pass" testName="fn-min-4"/>
    <testResult status="pass" testName="fn-min-5"/>
    <testResult status="pass" testName="fn-min-6"/>
    <testResult status="pass" testName="fn-min-7"/>
    <testResult status="pass" testName="fn-min-8"/>
-   <testResult status="fail" testName="fn-min-9"/>
+   <testResult status="pass" testName="fn-min-9"/>
    <testResult status="pass" testName="fn-min-11"/>
    <testResult status="pass" testName="fn-min-12"/>
    <testResult status="fail" testName="fn-min-13"/>
    <testResult status="pass" testName="fn-min-14"/>
    <testResult status="pass" testName="fn-min-15"/>
-   <testResult status="fail" testName="fn-min-16"/>
-   <testResult status="fail" testName="fn-min-17"/>
-   <testResult status="pass" testName="fn-min-18"/>
+   <testResult status="pass" testName="fn-min-16"/>
+   <testResult status="pass" testName="fn-min-17"/>
+   <testResult status="fail" testName="fn-min-18"/>
+   <testResult status="pass" testName="fn-min-19"/>
 </testrun>

@@ -28,7 +28,7 @@ import org.apache.xpath.objects.XPathInlineFunction;
 import org.apache.xpath.objects.XPathMap;
 
 /**
- * A class definition, that has few XSL stylesheet transformation 
+ * Class definition, that has few XSL stylesheet transformation 
  * wide variables that are used while evaluating specific XSL 
  * stylesheet instructions and XPath expressions.
  * 

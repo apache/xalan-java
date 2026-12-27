@@ -340,7 +340,8 @@ public class Constants extends org.apache.xml.utils.Constants
       ATTRNAME_ERRORS = "errors",
       ATTRNAME_ITEM_SEPARATOR = "item-separator",
       ATTRNAME_USE_WHEN = "use-when",
-      ATTRNAME_AS = "as";
+      ATTRNAME_AS = "as",
+      ATTRNAME_SELECT_UNDERSCORE = "_select";
 
   /** IDs for XSL attribute types. These are associated
    * with the string literals in the TransformerImpl class.

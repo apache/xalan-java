@@ -30,11 +30,13 @@ import org.apache.xalan.templates.ElemTemplateElement;
 import org.apache.xalan.templates.ElemVariable;
 import org.apache.xalan.templates.StylesheetRoot;
 import org.apache.xalan.xslt.util.XslTransformData;
+import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xml.dtm.DTM;
 import org.apache.xml.utils.QName;
 import org.apache.xpath.XPath;
 import org.apache.xpath.XPathContext;
 import org.apache.xpath.objects.XObject;
+import org.apache.xpath.operations.Variable;
 import org.xml.sax.Attributes;
 
 /**
@@ -67,19 +69,69 @@ public class ProcessorTemplateElem extends XSLTElementProcessor
   {
 	  
 	  super.startElement(handler, uri, localName, rawName, attributes);
-	  
-	  
+	  	  
 	  if ((Constants.S_XSLNAMESPACEURL).equals(uri) && (attributes != null)) {
 		 int attrLength = attributes.getLength();
 		 
 		 for (int idx = 0; idx < attrLength; idx++) {
 			String attrLocalName = attributes.getLocalName(idx);
-			String attrNs = attributes.getURI(idx);			
+			String attrNs = attributes.getURI(idx);
 			
-			if ((Constants.ATTRNAME_XPATH_DEFAULT_NAMESPACE.equals(attrLocalName)) && (Constants.S_XSLNAMESPACEURL).equals(attrNs)) {				
+			if ((Constants.ATTRNAME_SELECT_UNDERSCORE).equals(attrLocalName)) {
+			    String attrValue = attributes.getValue(idx);
+			    
+			    try {
+			       XPath xpathObj = new XPath(attrValue, null, handler, XPath.SELECT, null);
+			       
+			       XPathContext xctxt = new XPathContext();
+			       
+			       QName varQName1 = null;
+			       
+			       if (xpathObj.getExpression() instanceof Variable) {
+			    	  Variable variable = (Variable)(xpathObj.getExpression());
+			    	  varQName1 = variable.getQName(); 
+			       }
+			       
+			       XObject xObj1 = null;
+			       
+			       if (varQName1 != null) {
+			    	   StylesheetRoot stylesheetRoot = XslTransformData.m_stylesheetRoot;
+
+			    	   ElemTemplateElement elemTemplateElement = stylesheetRoot.getFirstChildElem();
+
+			    	   while (elemTemplateElement != null) {
+			    		   if (elemTemplateElement instanceof ElemVariable) {
+			    			   ElemVariable elemVar = (ElemVariable)elemTemplateElement;
+			    			   QName qName2 = elemVar.getName();
+			    			   
+			    			   if (elemVar.getStatic() && qName2.equals(varQName1)) {
+			    				  XPath xpathObj2 = elemVar.getSelect();
+			    				  
+			    				  xObj1 = xpathObj2.execute(xctxt, DTM.NULL, null); 			    				  
+			    			   }						 
+			    		   }
+
+			    		   elemTemplateElement = elemTemplateElement.getNextSiblingElem();
+			    	   }
+			       }
+			       else {
+			    	   xObj1 = xpathObj.execute(xctxt, DTM.NULL, null);
+			       }
+			       
+			       if (xObj1 != null) {
+			    	  String attrValue2 = XslTransformEvaluationHelper.getStrVal(xObj1);
+			    	  
+			    	  m_xsl_attribute_impl = new XSLAttributeImpl(attrLocalName, attrNs, attrValue2);
+			       }
+			    }
+			    catch (TransformerException ex) {
+			       throw new org.xml.sax.SAXException(ex.getMessage());
+			    }
+			}			
+			else if ((Constants.ATTRNAME_XPATH_DEFAULT_NAMESPACE.equals(attrLocalName)) && (Constants.S_XSLNAMESPACEURL).equals(attrNs)) {				
 				throw new org.xml.sax.SAXException("XTSE0090 : An attribute {http://www.w3.org/1999/XSL/Transform}xpath-default-namespace cannot "
-						                                                                                                                 + "appear on an XSL stylesheet element within namespace "
-						                                                                                                                 + "http://www.w3.org/1999/XSL/Transform.");
+						                                                                                                                         + "appear on an XSL stylesheet element within namespace "
+						                                                                                                                         + "http://www.w3.org/1999/XSL/Transform.");
 			}			
 		 }
 	  }
@@ -131,6 +183,8 @@ public class ProcessorTemplateElem extends XSLTElementProcessor
 		  }
 
 		  setPropertiesFromAttributes(handler, rawName, attributes, elem);
+		  
+		  m_xsl_attribute_impl = null;
 		   
 		  if ((Constants.S_XSLNAMESPACEURL).equals(uri) && (attributes != null)) {
 			  String useWhenAttrXPathStr = attributes.getValue("", Constants.ATTRNAME_USE_WHEN);
@@ -333,7 +387,7 @@ public class ProcessorTemplateElem extends XSLTElementProcessor
 								  handler.error(XSLTErrorResources.ER_FAILED_CREATING_ELEMTMPL, null, te); 
 							  }
 						  }
-					  }
+					  }					
 				  }
 				  else {
 					  TransformerException te = new TransformerException("XTSE0090 : An attribute '" + attrLocalName + "' is not allowed "

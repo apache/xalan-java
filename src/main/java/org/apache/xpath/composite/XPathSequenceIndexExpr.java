@@ -42,7 +42,7 @@ import org.apache.xpath.operations.TreatAs;
 import xml.xpath31.processor.types.XSNumericType;
 
 /**
- * A class definition, to implement XPath 3.1 binary operator
+ * Class definition, to implement XPath 3.1 binary operator
  * expressions like (1,2,3)[1] ,
  *                  (1, 2, 3)[1] treat as xs:integer
  * 

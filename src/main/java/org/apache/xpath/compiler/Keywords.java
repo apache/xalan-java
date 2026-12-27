@@ -94,6 +94,9 @@ public class Keywords
 
   /** text node test string. */
   static final String NODETYPE_TEXT_STRING = "text";
+  
+  /** namespace node test string. */
+  static final String NODETYPE_NAMESPACE_STRING = "namespace-node";
 
   /** processing-instruction node test string. */
   private static final String NODETYPE_PI_STRING = "processing-instruction";
@@ -108,7 +111,7 @@ public class Keywords
   private static final String NODETYPE_CONTEXT_ITEM_STRING = ".";
   
   /** Document node test string. Added for XSLT 3.0. */
-  private static final String NODETYPE_DOCUMENT_STRING = "document-node";
+  public static final String NODETYPE_DOCUMENT_STRING = "document-node";
   
   /** Element node test string. Added for XSLT 3.0. */
   static final String NODETYPE_ELEMENT_STRING = "element";
@@ -872,6 +875,10 @@ public class Keywords
   public static final String LET = "let", SOME = "some", EVERY = "every", SATISFIES = "satisfies", FOR = "for", RETURN = "return";
   
   public static final String IF = "if", THEN = "then", ELSE = "else";
+  
+  public static final String SCHEMA_ELEMENT = "schema-element";
+  
+  public static final String SCHEMA_ATTRIBUTE = "schema-attribute";
   
   public static final String TO = "to";
   

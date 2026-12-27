@@ -20,7 +20,7 @@ import org.apache.xerces.xs.XSTypeDefinition;
 import org.apache.xpath.objects.XObject;
 
 /**
- * A class definition, that stores information about use of one
+ * Class definition, that stores information about use of one
  * sequence type XPath expression, while doing an XSLT stylesheet 
  * transformation.
  * 

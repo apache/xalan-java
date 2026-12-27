@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-10-17T16:28:41Z" fail="44" name="date" pass="90" run="134" skipped="4" statusUnknown="0">
+<?xml version="1.0" encoding="UTF-8"?><testrun dateTime="2026-12-27T14:41:21Z" fail="45" name="date" pass="89" run="134" skipped="4" statusUnknown="0">
    <testResult status="pass" testName="date-001"/>
    <testResult status="pass" testName="date-002"/>
    <testResult status="pass" testName="date-003"/>
@@ -16,7 +16,7 @@
    <testResult status="pass" testName="date-015"/>
    <testResult status="pass" testName="date-016"/>
    <testResult status="pass" testName="date-017"/>
-   <testResult status="pass" testName="date-018"/>
+   <testResult status="fail" testName="date-018"/>
    <testResult status="pass" testName="date-019"/>
    <testResult status="pass" testName="date-019a"/>
    <testResult status="pass" testName="date-020"/>
@@ -98,109 +98,203 @@
    <testResult status="pass" testName="date-092"/>
    <testResult status="pass" testName="date-093"/>
    <testResult status="fail" testName="date-094a">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-094b">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-094c">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-094d">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-094e">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-094f">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-094g">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-094h">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-094i">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-094j">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-094k">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-094l">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
-   <testResult status="fail" testName="date-094m"/>
-   <testResult status="fail" testName="date-094n"/>
-   <testResult status="fail" testName="date-094o"/>
-   <testResult status="fail" testName="date-094p"/>
+   <testResult status="fail" testName="date-094m">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="date-094n">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="date-094o">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="date-094p">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
    <testResult status="fail" testName="date-094q">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-095a">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-095b">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-095c">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-095d">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-095e">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-095f">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-095g">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-095h">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-095i">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-095j">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-095k">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-095l">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
-   <testResult status="fail" testName="date-095m"/>
-   <testResult status="fail" testName="date-095n"/>
-   <testResult status="fail" testName="date-095o"/>
-   <testResult status="fail" testName="date-095p"/>
+   <testResult status="fail" testName="date-095m">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="date-095n">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="date-095o">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
+   <testResult status="fail" testName="date-095p">
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
+   </testResult>
    <testResult status="fail" testName="date-095q">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-095r">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-095s">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-095t">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-095u">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-095v">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
    <testResult status="fail" testName="date-095w">
-      <outResult>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;out/&gt;</outResult>
+      <outResult>
+         <errTrace>org.xml.sax.SAXException: XPST0003 : A location path was expected, but the following token was encountered {.</errTrace>
+      </outResult>
    </testResult>
 </testrun>

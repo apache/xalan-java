@@ -33,7 +33,7 @@ import xml.xpath31.processor.types.XSString;
 import xml.xpath31.processor.types.XSUntypedAtomic;
 
 /**
- * A class definition, providing utility methods, for 
+ * Class definition, providing utility methods, for 
  * XPath general comparison operator =, != evaluation.
  * 
  * @author Mukul Gandhi <mukulg@apache.org>

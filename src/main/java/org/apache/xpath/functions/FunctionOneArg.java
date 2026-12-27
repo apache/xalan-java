@@ -33,7 +33,6 @@ import org.apache.xpath.XPathContext;
 import org.apache.xpath.XPathVisitor;
 import org.apache.xpath.axes.SelfIteratorNoPredicate;
 import org.apache.xpath.compiler.Keywords;
-import org.apache.xpath.composite.XPath3IdentityExpr;
 import org.apache.xpath.composite.XPathSequenceTypeSupport;
 import org.apache.xpath.objects.XObject;
 import org.apache.xpath.objects.XPathArray;
@@ -47,8 +46,6 @@ import xml.xpath31.processor.types.XSInteger;
 public class FunctionOneArg extends Function implements ExpressionOwner
 {
   static final long serialVersionUID = -5180174180765609758L;    
-  
-  protected String m_arg_seq_type_str = null;
   
   private boolean m_arg_count_err = false;
 

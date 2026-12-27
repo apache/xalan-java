@@ -78,6 +78,8 @@ public class XSLTElementProcessor extends ElemTemplateElement
   {
     m_elemDef = def;
   }
+  
+  protected XSLAttributeImpl m_xsl_attribute_impl = null;
 
   /**
    * Resolve an external entity.
@@ -393,6 +395,15 @@ public class XSLTElementProcessor extends ElemTemplateElement
     			{
     				String attrName = attributes.getQName(i);
     				String attrValue = attributes.getValue(i);
+    				
+    				if (m_xsl_attribute_impl != null) {
+    					String attrLocalName1 = m_xsl_attribute_impl.getAttrLocalName();
+    					String attrValue1 = m_xsl_attribute_impl.getAttrValue();
+
+    					if (attrLocalName.equals(attrLocalName1)) {
+    						attrValue = attrValue1; 
+    					}
+    				}
     				
     				Pattern pattern1 = Pattern.compile("(\\*|\\w+)\\:\\(\\:\\w+\\:\\)(\\*|\\w+)");
     				Matcher matcher1 = pattern1.matcher(attrValue);

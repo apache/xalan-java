@@ -36,9 +36,9 @@ import org.apache.xpath.XPath;
 import org.apache.xpath.XPathContext;
 import org.apache.xpath.axes.LocPathIterator;
 import org.apache.xpath.compiler.Keywords;
+import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.composite.XPathIfExpr;
 import org.apache.xpath.composite.XPathLetExpr;
-import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.functions.FuncRound;
 import org.apache.xpath.functions.Function;
 import org.apache.xpath.functions.WrongNumberArgsException;
@@ -309,6 +309,20 @@ public class ElemValueOf extends ElemTemplateElement {
   {
 	  return m_useWhen;
   }
+  
+  /**
+   * Class field, used to implement XSLT 3.0 shadow attribute 
+   * named '_select';
+   */
+  private XPath m_selectExpression_under_score = null; 
+  
+  public XPath get_select() {
+	  return m_selectExpression_under_score; 
+  }
+  
+  public void set_select(XPath selectExprUnderScore) {
+	  m_selectExpression_under_score = selectExprUnderScore;  
+  }
 
   /**
    * Get an integer representation of the element type.
@@ -402,8 +416,17 @@ public class ElemValueOf extends ElemTemplateElement {
       transformer.getTraceManager().emitTraceEvent(this);
 
     try
-    {     
-    	if ((m_selectExpression != null) && (m_xpath_default_namespace != null)) {    		
+    {    
+    	String xpathPatternStrNew = null;
+    	
+    	if (m_selectExpression_under_score != null) {    		
+    	   xpathPatternStrNew = "'" + m_selectExpression_under_score.getPatternString() + "'";
+    	}
+    	
+    	if (xpathPatternStrNew != null) {
+    	   m_selectExpression = new XPath(xpathPatternStrNew, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null, false);
+    	}    	
+    	else if ((m_selectExpression != null) && (m_xpath_default_namespace != null)) {    		
     	   m_selectExpression = new XPath(m_selectExpression.getPatternString(), srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null, false, m_xpath_default_namespace);
     	}
     	

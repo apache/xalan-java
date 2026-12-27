@@ -113,7 +113,7 @@ import xml.xpath31.processor.types.XSTime;
 import xml.xpath31.processor.types.XSUntypedAtomic;
 
 /**
- * A class definition, that has few utility methods that provide 
+ * Class definition, that has few utility methods that provide 
  * support for Xalan-J's XSLT 3.0 transformation processor implementation.
  * 
  * @author Mukul Gandhi <mukulg@apache.org>

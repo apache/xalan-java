@@ -21,7 +21,7 @@ import org.apache.xalan.templates.ElemFunction;
 import org.apache.xpath.functions.Function;
 
 /**
- * A class definition, encapsulating either xsl:function reference, 
+ * Class definition, encapsulating either xsl:function reference, 
  * or XPath 3.1 built-in function reference.
  * 
  * There are other types of XPath 3.1 function items as well, 

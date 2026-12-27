@@ -49,23 +49,20 @@ import org.apache.xpath.functions.FuncRandomNumberGenerator;
 import org.apache.xpath.functions.XSL3ConstructorOrExtensionFunction;
 import org.apache.xpath.functions.XSL3FunctionService;
 import org.apache.xpath.functions.XSLFunctionBuilder;
-import org.apache.xpath.objects.XPath3FunctionItem;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XBoolean;
-import org.apache.xpath.objects.XBooleanStatic;
 import org.apache.xpath.objects.XNumber;
 import org.apache.xpath.objects.XObject;
+import org.apache.xpath.objects.XPath3FunctionItem;
 import org.apache.xpath.objects.XPathInlineFunction;
-import org.apache.xpath.objects.XString;
 import org.apache.xpath.patterns.NodeTest;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
-import xml.xpath31.processor.types.XSAnyAtomicType;
 import xml.xpath31.processor.types.XSNumericType;
 
 /**
- * A class definition, providing common implementation 
+ * Class definition, providing common implementation 
  * features for XPath expression language binary operators.
  * 
  * @author Scott Boag <scott_boag@us.ibm.com>
@@ -732,7 +729,7 @@ public class XPathOperator extends Expression implements ExpressionOwner
 		  stylesheetRoot = XslTransformData.m_stylesheetRoot; 
 		  TransformerImpl transformerImpl = stylesheetRoot.getTransformerImpl();
 
-		  if (!XslTransformData.m_use_when) {
+		  if (!XslTransformData.m_use_when && (transformerImpl != null)) {
 			  result = transformerImpl.getXPathContext();
 		  }
 		  else if (m_xctxt != null) {

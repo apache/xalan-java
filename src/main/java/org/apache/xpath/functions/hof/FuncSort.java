@@ -644,49 +644,50 @@ public class FuncSort extends FunctionMultiArgs
     }
     
     /*
-     * A class definition implementing sort comparator
-     * for fn:sort function call.
+     * Class definition, representing implementation for 
+     * XPath 3.1 function fn:sort comparator.
      */
     private class FnSortComparator implements Comparator {
         
-        private String collationUri;
+        private String m_collationUri = null;
         
-        private SourceLocator srcLocator;
+        private SourceLocator m_srcLocator = null;
         
-        private String errMesg = null;
+        private String m_errMesg = null;
         
         /*
-         * The class constructor.
+         * Class constructor.
          */
         public FnSortComparator(String collationUri, SourceLocator srcLocator) {
-           this.collationUri = collationUri; 
-           this.srcLocator = srcLocator;    
+           this.m_collationUri = collationUri; 
+           this.m_srcLocator = srcLocator;    
         }
 
         @Override
         public int compare(Object obj1, Object obj2) {           
+           
            int comparisonResult = 0;
            
            XObject sortKeyVal1 = ((InpSeqItemWithSortKeyValue)obj1).getInpSeqItemSortKeyVal();
            XObject sortKeyVal2 = ((InpSeqItemWithSortKeyValue)obj2).getInpSeqItemSortKeyVal();
            
            try {
-              if (sortKeyVal1.vcLessThan(sortKeyVal2, null, collationUri, true)) {
+              if (sortKeyVal1.vcLessThan(sortKeyVal2, null, m_collationUri, true)) {
                  comparisonResult = -1;  
               }
-              else if (sortKeyVal1.vcGreaterThan(sortKeyVal2, null, collationUri, true)) {
+              else if (sortKeyVal1.vcGreaterThan(sortKeyVal2, null, m_collationUri, true)) {
                  comparisonResult = 1; 
               }
            }
            catch (javax.xml.transform.TransformerException ex) {
-              errMesg = ex.getMessage();
+              m_errMesg = ex.getMessage();
            }
            
            return comparisonResult;           
         }
         
         public String getErrMessage() {
-           return errMesg; 
+           return m_errMesg; 
         }
     }
     

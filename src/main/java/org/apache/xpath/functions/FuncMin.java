@@ -17,6 +17,9 @@
  */
 package org.apache.xpath.functions;
 
+import java.math.BigDecimal;
+import java.math.BigInteger;
+
 import javax.xml.transform.SourceLocator;
 import javax.xml.transform.TransformerException;
 
@@ -24,22 +27,27 @@ import org.apache.xalan.res.XSLMessages;
 import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xml.dtm.DTM;
 import org.apache.xml.dtm.DTMCursorIterator;
-import org.apache.xpath.XPathCollationSupport;
 import org.apache.xpath.XPathContext;
 import org.apache.xpath.objects.ResultSequence;
+import org.apache.xpath.objects.XBoolean;
+import org.apache.xpath.objects.XBooleanStatic;
 import org.apache.xpath.objects.XMLNodeCursorImpl;
 import org.apache.xpath.objects.XNumber;
 import org.apache.xpath.objects.XObject;
+import org.apache.xpath.objects.XPathArray;
 import org.apache.xpath.objects.XString;
 import org.apache.xpath.res.XPATHErrorResources;
 
+import xml.xpath31.processor.types.XSAnyURI;
+import xml.xpath31.processor.types.XSBoolean;
 import xml.xpath31.processor.types.XSDate;
 import xml.xpath31.processor.types.XSDateTime;
 import xml.xpath31.processor.types.XSDayTimeDuration;
+import xml.xpath31.processor.types.XSDecimal;
 import xml.xpath31.processor.types.XSDouble;
-import xml.xpath31.processor.types.XSNumericType;
+import xml.xpath31.processor.types.XSFloat;
+import xml.xpath31.processor.types.XSInteger;
 import xml.xpath31.processor.types.XSString;
-import xml.xpath31.processor.types.XSUntyped;
 import xml.xpath31.processor.types.XSUntypedAtomic;
 import xml.xpath31.processor.types.XSYearMonthDuration;
 
@@ -50,349 +58,506 @@ import xml.xpath31.processor.types.XSYearMonthDuration;
  * 
  * @xsl.usage advanced
  */
-public class FuncMin extends FunctionMultiArgs
+public class FuncMin extends XPath3FuncArithmeticImpl
 {
-    
-  private static final long serialVersionUID = 3366369283941946933L;
-  
-  /**
-   * Class constructor.
-   */
-  public FuncMin() {
-	  m_arity = new Short[] { 1, 2 };
-  }
-  
-  /**
-   * The number of arguments passed to the fn:min function 
-   * call.
-   */
-  private int numOfArgs = 0;
 
-  /**
-   * Evaluate the function. The function must return a valid object.
-   * 
-   * @param xctxt                        An XPath context object
-   * @return                             A valid XObject
-   *
-   * @throws javax.xml.transform.TransformerException
-   */
-  public XObject execute(XPathContext xctxt) throws javax.xml.transform.TransformerException
-  {          
-      XObject result = null;
-      
-      SourceLocator srcLocator = xctxt.getSAXLocator();            
-      
-      ResultSequence convetedInpSequence = new ResultSequence();
-      
-      XObject xObjArg0 = getFunctionArgEffectiveValue(m_arg0, xctxt);
-      
-      int doubleItemCount = 0;
-      int strItemCount = 0;
-      int xsDateItemCount = 0;
-      int xsYearMonthDurationItemCount = 0;
-      int xsDayTimeDurationItemCount = 0;
-      int xsDateTimeItemCount = 0;
-      
-      if (xObjArg0 instanceof XMLNodeCursorImpl) {
-         // If for all the nodes of an input sequence, the node's string
-         // value can be cast to xs:double, we shall be able to process
-         // such a nodeset successfully, to be able to find a numeric
-         // minimum value from these nodes.
-         XMLNodeCursorImpl xsObjNodeSet = (XMLNodeCursorImpl)xObjArg0;
-         DTMCursorIterator dtmIter = xsObjNodeSet.iterRaw();
-         
-         int nextNodeDtmHandle;
-         
-         while ((nextNodeDtmHandle = dtmIter.nextNode()) != DTM.NULL) {       
-            XMLNodeCursorImpl xdmNode = new XMLNodeCursorImpl(nextNodeDtmHandle, xctxt);
-            String nodeStrVal = xdmNode.str();
-            try {
-               convetedInpSequence.add(new XSDouble((Double.valueOf(nodeStrVal)).doubleValue()));
-               doubleItemCount++;
-            }
-            catch (NumberFormatException ex) {
-               throw new javax.xml.transform.TransformerException("FORG0006 : An xdm node's string value '" + 
-                                                                        nodeStrVal + "' cannot be cast to xs:double.", srcLocator); 
-            }
-         }
-      }
-      else if (xObjArg0 instanceof ResultSequence) {
-         ResultSequence resultSeq = (ResultSequence)xObjArg0;
-         
-         int size1 = resultSeq.size();
-         
-         for (int idx = 0; idx < size1; idx++) {
-            XObject seqObj = resultSeq.item(idx);
-            if (seqObj instanceof XSUntypedAtomic) {
-               convetedInpSequence.add(new XSDouble(((XSUntypedAtomic)seqObj).
-                                                                        stringValue()));
-               doubleItemCount++;
-            }
-            else if (seqObj instanceof XSUntyped) {
-               convetedInpSequence.add(new XSDouble(((XSUntyped)seqObj).stringValue()));
-               doubleItemCount++;
-            }
-            else if (seqObj instanceof XSString) {
-               convetedInpSequence.add((XSString)seqObj);
-               strItemCount++;
-            }
-            else if (seqObj instanceof XString) {
-               String strValue = ((XString)seqObj).str();
-               convetedInpSequence.add(new XSString(strValue));
-               strItemCount++;
-            }
-            else if (seqObj instanceof XSNumericType) {
-               String strVal = ((XSNumericType)seqObj).stringValue();
-               convetedInpSequence.add(new XSDouble(strVal));
-               doubleItemCount++;
-            }
-            else if (seqObj instanceof XNumber) {
-               double doubleVal = ((XNumber)seqObj).num();
-               convetedInpSequence.add(new XSDouble(doubleVal));
-               doubleItemCount++;
-            }
-            else if (seqObj instanceof XSDate) {
-               convetedInpSequence.add((XSDate)seqObj);
-               xsDateItemCount++;
-            }
-            else if (seqObj instanceof XSYearMonthDuration) {
-               convetedInpSequence.add((XSYearMonthDuration)seqObj);
-               xsYearMonthDurationItemCount++;
-            }
-            else if (seqObj instanceof XSDayTimeDuration) {
-               convetedInpSequence.add((XSDayTimeDuration)seqObj);
-               xsDayTimeDurationItemCount++;
-            }
-            else if (seqObj instanceof XSDateTime) {
-               convetedInpSequence.add((XSDateTime)seqObj);
-               xsDateTimeItemCount++;
-            }
-         }
-      }
-      else {
-         result = xObjArg0;  
-      }
-      
-      if (result == null) {
-         if ((doubleItemCount > 0) && (convetedInpSequence.size() == doubleItemCount)) {
-            result = getMinValueFromXSDoubleSequence(convetedInpSequence);
-         }
-         else if ((strItemCount > 0) && (convetedInpSequence.size() == strItemCount)) {
-            String collationUri = getCollationUri(xctxt);
-            result = getMinValueFromXSStringSequence(convetedInpSequence, collationUri, xctxt);
-         }
-         else if ((xsDateItemCount > 0) && (convetedInpSequence.size() == xsDateItemCount)) {
-            result = getMinValueFromXSDateSequence(convetedInpSequence);
-         }
-         else if ((xsYearMonthDurationItemCount > 0) && (convetedInpSequence.size() == xsYearMonthDurationItemCount)) {
-            result = getMinValueFromXSYearMonthDurationSequence(convetedInpSequence);
-         }
-         else if ((xsDayTimeDurationItemCount > 0) && (convetedInpSequence.size() == xsDayTimeDurationItemCount)) {
-            result = getMinValueFromXSDayTimeDurationSequence(convetedInpSequence);
-         }
-         else if ((xsDateTimeItemCount > 0) && (convetedInpSequence.size() == xsDateTimeItemCount)) {
-            result = getMinValueFromXSDateTimeSequence(convetedInpSequence);
-         }
-         else if ((xObjArg0 instanceof ResultSequence) && (((ResultSequence)xObjArg0).size() == 0)) {
-            // the result value is an empty sequence
-            result = new ResultSequence(); 
-         }
-         else {
-            throw new javax.xml.transform.TransformerException("FORG0006 : An input sequence processed by function fn:min "
-                                                                                      + "should have data values of same type for all the items of "
-                                                                                      + "sequence (for e.g, all xs:double, all xs:string, all xs:date, "
-                                                                                      + "all xs:yearMonthDuration, all xs:dayTimeDuration etc).", 
-                                                                                      srcLocator);
-         }
-      }
-      
-      if (result == null) {
-         // the result value is an empty sequence
-         result = new ResultSequence(); 
-      }
-      
-      return result;
-  }
-  
-  /**
-   * Check that the number of arguments passed to this function is correct.
-   *
-   * @param argNum The number of arguments that is being passed to the function.
-   *
-   * @throws WrongNumberArgsException
-   */
-  public void checkNumberArgs(int argNum) throws WrongNumberArgsException
-  {
-      /*if (!((argNum == 1) || (argNum == 2))) {
-         reportWrongNumberArgs();
-      }
-      else {
-         numOfArgs = argNum;   
-      }*/
-      
-      numOfArgs = argNum;
-  }
-  
-  /**
-   * Constructs and throws a WrongNumberArgException with the appropriate
-   * message for this function object.
-   *
-   * @throws WrongNumberArgsException
-   */
-  protected void reportWrongNumberArgs() throws WrongNumberArgsException {
-     throw new WrongNumberArgsException(XSLMessages.createXPATHMessage(
-                                                                XPATHErrorResources.ER_ONE_OR_TWO, null)); //"1 or 2"
-  }
-  
-  /**
-   * Given a sequence of xdm XSDouble objects, find the XSDouble object
-   * that has minimum numeric value amongst the items of the provided 
-   * sequence.  
-   */
-  private XSDouble getMinValueFromXSDoubleSequence(ResultSequence inpSeq) throws TransformerException {
-     XSDouble result = new XSDouble(Double.NEGATIVE_INFINITY);
-     
-     double minValue = ((XSDouble)(inpSeq.item(0))).doubleValue();
-         
-     int size1 = inpSeq.size();
-     
-     for (int idx = 1; idx < size1; idx++) {
-        double nextVal = ((XSDouble)(inpSeq.item(idx))).doubleValue();
-        if (nextVal < minValue) {
-           minValue = nextVal;   
-        }
-     }
-         
-     result = new XSDouble(minValue);
-     
-     return result;
-  }
-  
-  /**
-   * Given a sequence of xdm XSString objects, find the XSString object
-   * that is a minimum amongst the items of the provided sequence.   
-   */
-  private XSString getMinValueFromXSStringSequence(ResultSequence inpSeq, 
-                                                            String collationUri, 
-                                                            XPathContext xctxt) throws javax.xml.transform.TransformerException {
-     XSString result = (XSString)(inpSeq.item(0));
-     
-     XPathCollationSupport xpathCollationSupport = xctxt.getXPathCollationSupport();
-     
-     int size1 = inpSeq.size();
-     
-     for (int idx = 1; idx < size1; idx++) {
-        XSString nextVal = (XSString)(inpSeq.item(idx));
-        if (xpathCollationSupport.compareStringsUsingCollation(nextVal.stringValue(), result.stringValue(), collationUri) == -1) {
-           result = nextVal;  
-        }
-     }
-     
-     return result;
-  }
-  
-  /**
-   * Given a sequence of xdm XSDate objects, find the XSDate object
-   * that represents the earliest date amongst the items of the 
-   * provided sequence.  
-   */
-  private XSDate getMinValueFromXSDateSequence(ResultSequence inpSeq) {
-     XSDate result = (XSDate)(inpSeq.item(0));
-         
-     int size1 = inpSeq.size();
-     
-     for (int idx = 1; idx < size1; idx++) {
-        XSDate nextVal = (XSDate)(inpSeq.item(idx));
-        if (nextVal.lt(result)) {
-           result = nextVal;   
-        }
-     }
-     
-     return result;
-  }
-  
-  /**
-   * Given a sequence of xdm XSYearMonthDuration objects, find the
-   * XSYearMonthDuration object that represents the minimum value
-   * amongst the items of the provided sequence.  
-   */
-  private XSYearMonthDuration getMinValueFromXSYearMonthDurationSequence(ResultSequence inpSeq) {
-     XSYearMonthDuration result = (XSYearMonthDuration)(inpSeq.item(0));
-         
-     int size1 = inpSeq.size();
-     
-     for (int idx = 1; idx < size1; idx++) {
-        XSYearMonthDuration nextVal = (XSYearMonthDuration)(inpSeq.item(idx));
-        if (nextVal.lt(result)) {
-           result = nextVal;   
-        }
-     }
-     
-     return result;
-  }
-  
-  /**
-   * Given a sequence of xdm XSDayTimeDuration objects, find the
-   * XSDayTimeDuration object that represents the minimum value
-   * amongst the items of the provided sequence.  
-   */
-  private XSDayTimeDuration getMinValueFromXSDayTimeDurationSequence(ResultSequence inpSeq) {
-     XSDayTimeDuration result = (XSDayTimeDuration)(inpSeq.item(0));
-         
-     int size1 = inpSeq.size();
-     
-     for (int idx = 1; idx < size1; idx++) {
-        XSDayTimeDuration nextVal = (XSDayTimeDuration)(inpSeq.item(idx));
-        if (nextVal.lt(result)) {
-           result = nextVal;   
-        }
-     }
-     
-     return result;
-  }
-  
-  /**
-   * Given a sequence of xdm XSDateTime objects, find the
-   * XSDateTime object that represents the minimum value
-   * amongst the items of the provided sequence.  
-   */
-  private XSDateTime getMinValueFromXSDateTimeSequence(ResultSequence inpSeq) {
-	 XSDateTime result = (XSDateTime)(inpSeq.item(0));
-         
-	 int size1 = inpSeq.size();
-	  
-	 for (int idx = 1; idx < size1; idx++) {
-    	XSDateTime nextVal = (XSDateTime)(inpSeq.item(idx));
-        if (nextVal.lt(result)) {
-           result = nextVal;   
-        }
-     }
-     
-     return result;
-  }
-  
-  /**
-   * Get the string comparison collation uri, for function call fn:min's evaluation.
-   */
-  private String getCollationUri(XPathContext xctxt) throws 
-                                                        javax.xml.transform.TransformerException {
-      
-      String collationUri = xctxt.getDefaultCollation();
-      
-      if (m_arg1 != null) {
-          XObject XObjArg1 = getFunctionArgEffectiveValue(m_arg1, xctxt);
-               
-          if ((XObjArg1 instanceof ResultSequence) && 
-                                                    (((ResultSequence)XObjArg1).size() == 0)) {
-             collationUri = xctxt.getDefaultCollation();   
-          }
-          else {
-             // a collation uri was, explicitly provided during the function call fn:min                  
-             collationUri = XslTransformEvaluationHelper.getStrVal(XObjArg1); 
-          }
-      }
-      
-      return collationUri;
-  }
+	private static final long serialVersionUID = 3366369283941946933L;
+
+	/**
+	 * Class constructor.
+	 */
+	public FuncMin() {
+		m_arity = new Short[] { 1, 2 };
+		m_is_max_calc = false;
+	}
+
+	/**
+	 * The number of arguments provided to the fn:min function 
+	 * call.
+	 */
+	private int m_num_args = 0;
+
+	/**
+	 * Evaluate the function. The function must return a valid object.
+	 * 
+	 * @param xctxt                        An XPath context object
+	 * @return                             A valid XObject
+	 *
+	 * @throws javax.xml.transform.TransformerException
+	 */
+	public XObject execute(XPathContext xctxt) throws javax.xml.transform.TransformerException
+	{          
+		
+		XObject result = null;
+
+		SourceLocator srcLocator = xctxt.getSAXLocator();
+
+		/**
+		 * An xdm sequence, that shall contain the supplied
+		 * input sequence values by converting them to suitable 
+		 * compatible types.
+		 */
+		ResultSequence seqNew1 = new ResultSequence();
+
+		XObject xObj0 = getFunctionArgEffectiveValue(m_arg0, xctxt);
+		
+		int doubleItemCount = 0;
+		int floatItemCount = 0;
+		int decimalItemCount = 0;
+		int integerItemCount = 0;
+		
+		int strItemCount = 0;
+		
+		int xsDateItemCount = 0;
+		
+		int xsYearMonthDurationItemCount = 0;
+		int xsDayTimeDurationItemCount = 0;
+		
+		int xsDateTimeItemCount = 0;
+		
+		int xsBooleanItemCount = 0;
+		
+		if (!((xObj0 instanceof XMLNodeCursorImpl) || (xObj0 instanceof ResultSequence) 
+				                                   || (xObj0 instanceof XPathArray))) {
+		   ResultSequence rSeq = new ResultSequence();
+		   rSeq.add(xObj0);
+		   
+		   xObj0 = rSeq; 
+		}
+		
+		if (xObj0 instanceof XPathArray) {
+			/**
+			 * Finding XPath 3.1 function fn:min result on 
+			 * xdm array is possible, similarly as for xdm 
+			 * sequence.
+			 */
+
+			xObj0 = ((XPathArray)xObj0).atomize();	
+		}
+
+		if (xObj0 instanceof XMLNodeCursorImpl) {
+			// Cast an xdm node's string value to xs:double
+			
+			XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)xObj0;
+			DTMCursorIterator dtmCursorIterator = xmlNodeCursorImpl.iter();
+
+			int nextNode = DTM.NULL;
+
+			while ((nextNode = dtmCursorIterator.nextNode()) != DTM.NULL) {       
+				XMLNodeCursorImpl xdmNode = new XMLNodeCursorImpl(nextNode, xctxt);
+				String nodeStrVal = xdmNode.str();
+				
+				try {
+					seqNew1.add(new XSDouble((Double.valueOf(nodeStrVal)).doubleValue()));
+					
+					doubleItemCount++;
+				}
+				catch (NumberFormatException ex) {
+					throw new TransformerException("FORG0006 : An XPath 3.1 function 'min' evaluation, cannot "
+							                                                                                  + "cast the supplied xdm node item's "
+							                                                                                  + "string value to schema type 'double'.", srcLocator); 
+				}
+			}
+		}
+		else if (xObj0 instanceof ResultSequence) {
+			ResultSequence rSeq = (ResultSequence)xObj0;
+
+			int size1 = rSeq.size();
+			
+			if (size1 == 0) {
+			   result = new ResultSequence();
+			   
+			   return result;
+			}
+
+			for (int idx = 0; idx < size1; idx++) {
+				XObject xObj1 = rSeq.item(idx);
+				
+				if (xObj1 instanceof XNumber) {
+					xObj1 = XslTransformEvaluationHelper.getXNumberNormalizedValue((XNumber)xObj1);
+				}
+				
+				if (xObj1 instanceof XSUntypedAtomic) {
+					XSDouble xsDouble = null;
+					
+					try {
+					    xsDouble = new XSDouble(((XSUntypedAtomic)xObj1).stringValue());
+					}
+					catch (TransformerException ex) {
+						throw new TransformerException("FORG0001 : An XPath 3.1 function 'min' evaluation, cannot "
+                                                                                                                  + "cast the supplied xdm 'untypedAtomic' "
+                                                                                                                  + "value to schema type 'double'.", srcLocator);
+					}
+					
+					if (size1 == 1) {
+					   result = xsDouble;
+					   
+					   return result;
+					}					
+					else if (xsDouble.nan()) {
+						result = xsDouble;
+						   
+						return result;
+					}
+															
+					ResultSequence rSeqTemp = new ResultSequence(); 
+					
+					int size2 = seqNew1.size();
+					
+					for (int idx2 = 0; idx2 < size2; idx2++) {
+					   XObject xObj = seqNew1.item(idx2);
+					   String str1 = XslTransformEvaluationHelper.getStrVal(xObj);
+					   XSDouble xsDouble2 = new XSDouble(str1);
+					   
+					   rSeqTemp.add(xsDouble2);
+					}
+					
+					seqNew1 = rSeqTemp; 
+										
+					seqNew1.add(xsDouble);
+					
+					doubleItemCount = (size2 + 1);
+					
+					floatItemCount = 0;
+					integerItemCount = 0;
+					decimalItemCount = 0;
+				}				
+				else if ((xObj1 instanceof XSString) || (xObj1 instanceof XString) 
+						                             || (xObj1 instanceof XSAnyURI)) {
+					String str1 = XslTransformEvaluationHelper.getStrVal(xObj1);					
+					XSString xsString = new XSString(str1);
+					
+					seqNew1.add(xsString);
+					
+					strItemCount++;
+				}				
+				else if (xObj1 instanceof XNumber) {
+					double dbl = ((XNumber)xObj1).num();
+					
+					XSDouble xsDouble = new XSDouble(dbl);
+					
+					if (size1 == 1) {
+						result = xsDouble;
+
+						return result;
+					}
+					
+					seqNew1.add(xsDouble);
+															
+					if (floatItemCount > 0) {
+					   doubleItemCount = (floatItemCount + 1);
+					   floatItemCount = 0;
+					}
+					else {
+					   doubleItemCount++;
+					}
+				}
+				else if (xObj1 instanceof XSFloat) {
+					XSFloat xsFloat = (XSFloat)xObj1;
+					
+					if (size1 == 1) {
+						result = xsFloat;
+
+						return result;
+					}
+					
+					if ((integerItemCount > 0) || (decimalItemCount > 0)) {
+					   int size2 = seqNew1.size();
+					   
+					   ResultSequence tempSeq1 = new ResultSequence(); 
+					   
+					   for (int idx2 = 0; idx2 < size2; idx2++) {
+						  XObject xObj = seqNew1.item(idx2);
+						  String str1 = XslTransformEvaluationHelper.getStrVal(xObj);
+						  XSFloat xsFloat2 = new XSFloat(str1);
+						  
+						  tempSeq1.add(xsFloat2);
+					   }
+					   
+					   seqNew1 = tempSeq1;
+					   seqNew1.add(xsFloat);
+					   
+					   floatItemCount = (size2 + 1);
+					   integerItemCount = 0;
+					   decimalItemCount = 0;
+					}					
+					else if (doubleItemCount > 0) {					   
+					   double dbl = (double)(xsFloat.floatValue());
+					   
+					   seqNew1.add(new XSDouble(dbl));
+					   
+					   doubleItemCount++;
+					}					
+					else {
+					   boolean isDouble1 = false;	
+						
+					   for (int idx2 = (idx + 1); idx2 < size1; idx2++) {
+						  if (rSeq.item(idx2) instanceof XSDouble) {
+							 isDouble1 = true;
+							 
+							 break;
+						  }
+					   }
+					
+					   if (isDouble1) {
+						  float flt = xsFloat.floatValue();
+						  seqNew1.add(new XSDouble(flt));
+						   
+						  doubleItemCount = (floatItemCount + 1);
+						  floatItemCount = 0;
+					   }
+					   else {
+						  seqNew1.add(xsFloat);
+						  
+						  floatItemCount++;
+					   }					   					   
+					}
+				}
+                else if (xObj1 instanceof XSDouble) {
+                	XSDouble xsDouble = (XSDouble)xObj1;
+                	
+                	if (size1 == 1) {
+						result = xsDouble;
+
+						return result;
+					}
+                	
+                	ResultSequence rSeqTemp = new ResultSequence();
+                	
+                	int size2 = seqNew1.size();
+                	
+                	for (int idx2 = 0; idx2 < size2; idx2++) {
+                	   XObject xObj_a = seqNew1.item(idx2);
+                	   String str1 = XslTransformEvaluationHelper.getStrVal(xObj_a);
+                	   
+                	   rSeqTemp.add(new XSDouble(str1));
+                	}
+                	
+                	seqNew1 = rSeqTemp; 
+                	
+                	seqNew1.add(xsDouble);
+                	
+                	if (floatItemCount > 0) {
+ 					   doubleItemCount = (floatItemCount + 1);
+ 					   floatItemCount = 0;
+ 					}
+                	else if (integerItemCount > 0) {
+                	   doubleItemCount = (integerItemCount + 1);
+                	   integerItemCount = 0;
+                	}
+                	else if (decimalItemCount > 0) {
+                 	   doubleItemCount = (decimalItemCount + 1);
+                 	   decimalItemCount = 0;
+                 	}
+ 					else {
+ 					   doubleItemCount++;
+ 					}
+				}
+                else if (xObj1 instanceof XSInteger) {
+                	XSInteger xsInteger = (XSInteger)xObj1;
+                	
+                	if (size1 == 1) {
+						result = xsInteger;
+
+						return result;
+					}
+                	                	                	
+                    if (doubleItemCount > 0) {
+                    	double dbl = xsInteger.doubleValue();
+                    	seqNew1.add(new XSDouble(dbl));
+                    	
+                    	integerItemCount = 0;
+                    	floatItemCount = 0;
+                    	
+                    	doubleItemCount++;
+                	}
+                    else if (floatItemCount > 0) {
+                    	float flt = (float)(xsInteger.doubleValue());
+                    	seqNew1.add(new XSFloat(flt));
+                    	
+                		integerItemCount = 0;
+                		doubleItemCount = 0;
+                		
+                		floatItemCount++;
+                	}
+                    else if (decimalItemCount > 0) {
+                    	BigInteger bigInteger = xsInteger.intValue();
+                    	BigDecimal bigDecimal = new BigDecimal(bigInteger);
+                    	XSDecimal xsDecimal = new XSDecimal(bigDecimal);                    	
+                    	
+                    	seqNew1.add(xsDecimal);
+                    	
+                    	integerItemCount = 0;
+                		doubleItemCount = 0;
+                		floatItemCount = 0;
+                		
+                		decimalItemCount++;
+                    }
+                    else {                	                    	    
+                	    seqNew1.add(xsInteger);
+                		
+                	    integerItemCount++;
+                	}
+                }
+				else if (xObj1 instanceof XSDecimal) {										
+					XSDecimal xsDecimal = (XSDecimal)xObj1;
+					
+					if (size1 == 1) {
+						result = xsDecimal;
+
+						return result;
+					}
+										
+					double dbl = xsDecimal.doubleValue();
+					
+					if ((decimalItemCount == 0) && (doubleItemCount == 0) && 
+							                                             (floatItemCount == 0) && (integerItemCount == 0)) {						
+					    seqNew1.add(xsDecimal);					   
+					    
+					    decimalItemCount++;
+					    
+					    floatItemCount = 0;
+					    doubleItemCount = 0;
+					    integerItemCount = 0;
+					}
+					else if (decimalItemCount > 0) {
+                        seqNew1.add(xsDecimal);					   
+					    
+					    decimalItemCount++;
+					}
+					else if (doubleItemCount > 0) {						
+						XSDouble xsDouble = new XSDouble(dbl);
+					    seqNew1.add(xsDouble);
+					   
+					    doubleItemCount++;
+					}					
+					else if (floatItemCount > 0) {
+						XSFloat xsFloat = new XSFloat((float)dbl);
+					    seqNew1.add(xsFloat);
+					   
+					    floatItemCount++;
+					}
+					else if (integerItemCount > 0) {
+						int size2 = seqNew1.size();
+						
+						ResultSequence rSeq2 = new ResultSequence(); 
+						
+						for (int idx2 = 0; idx2 < size2; idx2++) {
+						   XSInteger xsInteger = (XSInteger)(seqNew1.item(idx2));
+						   BigDecimal bigDecimal = new BigDecimal(xsInteger.intValue());
+						   rSeq2.add(new XSDecimal(bigDecimal));
+						}
+						
+						seqNew1 = rSeq2;
+						
+						decimalItemCount = (integerItemCount + 1);
+						integerItemCount = 0;
+					}
+				}
+				else if ((xObj1 instanceof XSBoolean) || (xObj1 instanceof XBooleanStatic) 
+						                              || (xObj1 instanceof XBoolean)) {
+					seqNew1.add(new XSBoolean(xObj1.bool()));
+
+					xsBooleanItemCount++;
+				}
+				else if (xObj1 instanceof XSDate) {
+					seqNew1.add((XSDate)xObj1);
+					
+					xsDateItemCount++;
+				}
+				else if (xObj1 instanceof XSYearMonthDuration) {
+					seqNew1.add((XSYearMonthDuration)xObj1);
+					
+					xsYearMonthDurationItemCount++;
+				}
+				else if (xObj1 instanceof XSDayTimeDuration) {
+					seqNew1.add((XSDayTimeDuration)xObj1);
+					
+					xsDayTimeDurationItemCount++;
+				}
+				else if (xObj1 instanceof XSDateTime) {
+					seqNew1.add((XSDateTime)xObj1);
+					
+					xsDateTimeItemCount++;
+				}
+				else {
+					throw new TransformerException("FORG0006 : An XPath 3.1 function 'min' evaluation, should be supplied with an "
+																														          + "xdm sequence with compatible items, "
+																														          + "like all schema type 'double', all "
+																														          + "'string & anyURI', all 'date', all 'yearMonthDuration', "
+																														          + "all 'dayTimeDuration' etc.", srcLocator);
+				}
+			}
+		}
+
+		if ((floatItemCount > 0) && (seqNew1.size() == floatItemCount)) {
+			result = getMaxAndMinValueFromXSFloatSequence(seqNew1);
+		}
+		else if ((doubleItemCount > 0) && (seqNew1.size() == doubleItemCount)) {
+			result = getMaxAndMinValueFromXSDoubleSequence(seqNew1);
+		}
+		else if ((integerItemCount > 0) && (seqNew1.size() == integerItemCount)) {
+			result = getMaxAndMinValueFromXSIntegerSequence(seqNew1);
+		}
+		else if ((decimalItemCount > 0) && (seqNew1.size() == decimalItemCount)) {
+			result = getMaxAndMinValueFromXSDecimalSequence(seqNew1);
+		}
+		else if ((strItemCount > 0) && (seqNew1.size() == strItemCount)) {
+			String collationUri = getCollationUri(xctxt);
+
+			result = getMaxAndMinValueFromXSStringSequence(seqNew1, collationUri, xctxt);
+		}
+		else if ((xsBooleanItemCount > 0) && (seqNew1.size() == xsBooleanItemCount)) {
+			result = getMaxAndMinValueFromXSBooleanSequence(seqNew1);
+		}
+		else if ((xsDateItemCount > 0) && (seqNew1.size() == xsDateItemCount)) {
+			result = getMaxAndMinValueFromXSDateSequence(seqNew1);
+		}
+		else if ((xsYearMonthDurationItemCount > 0) && (seqNew1.size() == xsYearMonthDurationItemCount)) {
+			result = getMaxAndMinValueFromXSYearMonthDurationSequence(seqNew1);
+		}
+		else if ((xsDayTimeDurationItemCount > 0) && (seqNew1.size() == xsDayTimeDurationItemCount)) {
+			result = getMaxAndMinValueFromXSDayTimeDurationSequence(seqNew1);
+		}
+		else if ((xsDateTimeItemCount > 0) && (seqNew1.size() == xsDateTimeItemCount)) {
+			result = getMaxAndMinValueFromXSDateTimeSequence(seqNew1);
+		}
+		else {				
+			throw new TransformerException("FORG0006 : An XPath 3.1 function 'min' evaluation, should be supplied with an "
+																														  + "xdm sequence with compatible items, "
+																														  + "like all schema type 'double', all "
+																														  + "'string & anyURI', all 'date', all 'yearMonthDuration', "
+																														  + "all 'dayTimeDuration' etc.", srcLocator);  				
+		}
+
+		if (result == null) {			
+			result = new ResultSequence(); 
+		}
+
+		return result;
+	}
+
+	/**
+	 * Check that the number of arguments passed to this function is correct.
+	 *
+	 * @param argNum The number of arguments that is being passed to the function.
+	 *
+	 * @throws WrongNumberArgsException
+	 */
+	public void checkNumberArgs(int argNum) throws WrongNumberArgsException
+	{				
+		m_num_args = argNum;
+	}
+
+	/**
+	 * Constructs and throws a WrongNumberArgException with the appropriate
+	 * message for this function object.
+	 *
+	 * @throws WrongNumberArgsException
+	 */
+	protected void reportWrongNumberArgs() throws WrongNumberArgsException {
+		throw new WrongNumberArgsException(XSLMessages.createXPATHMessage(
+				                                                        XPATHErrorResources.ER_ONE_OR_TWO, null)); //"1 or 2"
+	}
   
 }

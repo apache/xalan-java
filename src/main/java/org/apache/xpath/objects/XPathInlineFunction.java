@@ -32,7 +32,7 @@ import org.apache.xpath.XPathContext;
 import org.apache.xpath.composite.XPathSequenceType;
 
 /**
- * A class definition, that represents an XPath 3.1 inline 
+ * Class definition, that represents an XPath 3.1 inline 
  * function expression, compiled object instance.
  *  
  * @author Mukul Gandhi <mukulg@apache.org>

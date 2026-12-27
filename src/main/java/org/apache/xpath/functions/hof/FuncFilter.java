@@ -68,6 +68,8 @@ public class FuncFilter extends Function2Args {
     */
    public FuncFilter() {
 	   m_arity = new Short[] { 2 };
+	   m_arg_seq_type_str = "item()*, function(item()) as xs:boolean";
+	   m_return_seq_type_str = "item()*";
    }
    
    /**

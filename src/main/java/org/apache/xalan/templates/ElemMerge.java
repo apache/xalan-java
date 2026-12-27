@@ -603,7 +603,7 @@ public class ElemMerge extends ElemTemplateElement
   }
   
   /**
-   * A class definition, to support XSL composite merge key for xsl:merge 
+   * Class definition, to support XSL composite merge key for xsl:merge 
    * instruction.
    * 
    * An XSL composite merge key definition, is sequence of two or more 

@@ -20,7 +20,7 @@ import org.apache.xml.utils.QName;
 import org.apache.xpath.XPath;
 
 /**
- * A class definition, that represents xsl:iterate instruction's 
+ * Class definition, that represents xsl:iterate instruction's 
  * xsl:param definition, an xsl:next-iteration instruction's 
  * xsl:with-param definition.
  *        

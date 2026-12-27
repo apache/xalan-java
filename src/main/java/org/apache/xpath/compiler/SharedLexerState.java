@@ -20,7 +20,7 @@ package org.apache.xpath.compiler;
 import java.util.Map;
 
 /**
- * A class definition to support processing of Xalan-J's 
+ * Class definition, to support processing of Xalan-J's 
  * lexer.
  * 
  * @author Mukul Gandhi <mukulg@apache.org>
@@ -32,7 +32,7 @@ public class SharedLexerState {
 	 * included XSL stylesheet's xsl:stylesheet element via xsl:include 
 	 * instruction.
 	 */
-	public static Map<String, String> m_nsMap;
+	public static Map<String, String> m_nsMap = null;
 	
 	/**
 	 * Reset values of variables contained within this class.

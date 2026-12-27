@@ -445,6 +445,9 @@ public class XSLTSchema extends XSLTElementDef
 		XSLTAttributeDef selectAttrOpt = new XSLTAttributeDef(null, "select",
 				XSLTAttributeDef.T_EXPR, false, false, XSLTAttributeDef.ERROR);
 		
+		XSLTAttributeDef selectAttrUnderscoreOpt = new XSLTAttributeDef(null, "_select",
+				XSLTAttributeDef.T_EXPR, false, false, XSLTAttributeDef.ERROR);
+		
 		// Required
 		// xsl:map-entry
 		XSLTAttributeDef keyAttr = new XSLTAttributeDef(null, "key",
@@ -697,7 +700,7 @@ public class XSLTSchema extends XSLTElementDef
 						separatorAVTOpt,
 						disableOutputEscapingAttr,
 						xpathDefaultNamespaceAttrOpt,
-						expandTextAttrOpt, useWhenAttrOpt }, 
+						expandTextAttrOpt, useWhenAttrOpt, selectAttrUnderscoreOpt }, 
 				new ProcessorTemplateElem(),
 				ElemValueOf.class /* class object */, 20, true);        
 

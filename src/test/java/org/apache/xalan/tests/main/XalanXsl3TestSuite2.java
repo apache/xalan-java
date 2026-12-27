@@ -104,6 +104,7 @@ import org.apache.xalan.tests.xslt3.XslPackageTests;
 import org.apache.xalan.tests.xslt3.XslPerformSortTests;
 import org.apache.xalan.tests.xslt3.XslResultDocumentTests;
 import org.apache.xalan.tests.xslt3.XslSequenceInstTests;
+import org.apache.xalan.tests.xslt3.XslShadowAttributeTests;
 import org.apache.xalan.tests.xslt3.XslSourceDocumentTests;
 import org.apache.xalan.tests.xslt3.XslTemplateAttributeAsTests;
 import org.apache.xalan.tests.xslt3.XslTemplatePriorityTests;
@@ -167,7 +168,7 @@ import xml.xpath31.processor.types.tests.XSTimeTest;
                 XSDateTimeTest.class, XSDayTimeDurationTest.class, XSDecimalTest.class, XSDoubleTest.class, XSDurationTest.class,
                 XSNumericTypeTest.class, XSTimeTest.class, FnFormatDateTests.class, FnParseIetfDateTests.class, XslSchemaAwareTests.class,
                 FnFunctionLookupTests.class, XPathFunctionCallArgumentTests.class, XPathMiscellaneousTests.class, XPathLetExprTests.class,
-                FnRandomNumberGeneratorTests.class, XslVariableTests.class })
+                FnRandomNumberGeneratorTests.class, XslVariableTests.class, XslShadowAttributeTests.class })
 public class XalanXsl3TestSuite2 {
 
 }

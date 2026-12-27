@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<testResult dateTime="2026-12-22T11:34:04Z" desc="W3C XSLT 3.0 test suite results" fail="804" pass="4030" run="4837" skipped="613" success="83.32%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
+<testResult dateTime="2026-12-27T14:42:41Z" desc="W3C XSLT 3.0 test suite results" fail="832" pass="4002" run="4837" skipped="613" success="82.74%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
   <attr>
     <as fail="11" pass="94" run="105" skipped="99" success="89.52%"/>
     <avt fail="0" pass="34" run="34" skipped="1" success="100.0%"/>
@@ -70,8 +70,8 @@
   </misc>
   <type>
     <boolean fail="3" pass="102" run="105" skipped="7" success="97.14%"/>
-    <date fail="44" pass="90" run="134" skipped="4" success="67.16%"/>
-    <maps fail="3" pass="46" run="49" skipped="1" success="93.88%"/>
+    <date fail="45" pass="89" run="134" skipped="4" success="66.42%"/>
+    <maps fail="30" pass="19" run="49" skipped="1" success="38.78%"/>
     <namespace fail="63" pass="158" run="221" skipped="3" success="71.49%"/>
     <node fail="1" pass="31" run="32" skipped="0" success="96.88%"/>
     <string fail="4" pass="130" run="134" skipped="2" success="97.01%"/>

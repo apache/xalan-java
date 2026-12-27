@@ -27,7 +27,7 @@ import java.util.Map;
 import javax.xml.transform.TransformerException;
 
 /**
- * A class definition, that provides support for XPath 3.1 
+ * Class definition, that provides support for XPath 3.1 
  * collation implementation.
  * 
  * @author Mukul Gandhi <mukulg@apache.org>
