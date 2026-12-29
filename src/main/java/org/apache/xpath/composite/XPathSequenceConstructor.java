@@ -174,7 +174,7 @@ public class XPathSequenceConstructor extends Expression {
            else {
         	   if (xpathExprStr.startsWith("(") && xpathExprStr.endsWith(")")) {
         		   String str1 = (xpathExprStr.substring(1, xpathExprStr.length() - 1)).trim();
-        		   String[] str2 = str1.split("=>");
+        		   String[] str2 = str1.split(Keywords.XPATH_ARROW_OP);
 
         		   if ((str2.length == 2) && StringUtil.isStrHasBalancedParentheses(str2[0], '(', ')') 
         				                  && StringUtil.isStrHasBalancedParentheses(str2[1], '(', ')')) {

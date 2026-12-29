@@ -622,8 +622,8 @@ public class W3CXslTransformTestsUtil extends XslTransformTestsUtil {
     		   
     		   try {
     		      runW3CXSLTTestSuiteXslTransformAndEmitResult(xslTestCaseName, xmlSource, xslSource, 
-    		    		                                                                  xslParamMap, expectedResultElem, 
-    		    		                                                                  elemTestRun, testResultDoc);
+    		    		                                                                            xslParamMap, expectedResultElem, 
+    		    		                                                                            elemTestRun, testResultDoc);
     		   }
     		   catch (Exception ex) {
     			  // No op 
@@ -738,7 +738,7 @@ public class W3CXslTransformTestsUtil extends XslTransformTestsUtil {
 		
 		String expErrCodeName = null;
 		
-		elemTestResult.setAttribute(TEST_NAME, xslTestCaseName);
+		elemTestResult.setAttribute(TEST_NAME, xslTestCaseName);		
     	
     	try {
     		m_xslTransformerFactory.setErrorListener(xslTransformErrHandler);

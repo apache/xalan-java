@@ -17,8 +17,6 @@
  */
 package org.apache.xpath.functions;
 
-import org.apache.xalan.res.XSLMessages;
-import org.apache.xalan.res.XSLTErrorResources;
 import org.apache.xalan.templates.ElemTemplate;
 import org.apache.xml.dtm.DTM;
 import org.apache.xpath.ExpressionNode;

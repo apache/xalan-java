@@ -51,14 +51,14 @@ import org.apache.xpath.objects.XObject;
 import org.apache.xpath.objects.XPathArray;
 import org.apache.xpath.objects.XPathMap;
 import org.apache.xpath.objects.XString;
+import org.apache.xpath.operations.XPathArrowOp;
 
 import xml.xpath31.processor.types.XSDouble;
 import xml.xpath31.processor.types.XSNumericType;
 import xml.xpath31.processor.types.XSString;
 
 /**
- * This class implements and evaluates XPath 3.1 map 
- * expressions.
+ * Class definition, that evaluates XPath 3.1 map expressions.
  * 
  * @author Mukul Gandhi <mukulg@apache.org>
  * 
@@ -69,8 +69,8 @@ public class XPathMapConstructor extends Expression {
 	private static final long serialVersionUID = 2664427126053000318L;
 	
 	/**
-     * This class field, serves as native run-time storage for 
-     * xpath maps.
+     * Class field, that represents java.util.Map object, corresponding
+     * to an XPath 3.1 map object instance. 
 	 */
 	private Map<String, String> m_native_map = new HashMap<String, String>();
 	
@@ -90,16 +90,11 @@ public class XPathMapConstructor extends Expression {
 	// if available.
 	private String m_suffixFuncStr = null;
     
-	// Constant denoting key of an XDM map entry
+	// Constant representing key for an xdm map entry
     private static final String KEY = "key";
     
-    // Constant denoting value of an XDM map entry
+    // Constant representing value for an xdm map entry
     private static final String VALUE = "value";        
-    
-    @Override
-    public void callVisitors(ExpressionOwner owner, XPathVisitor visitor) {
-       // no op
-    }
 
     @Override
     public XObject execute(XPathContext xctxt) throws TransformerException {        
@@ -112,8 +107,10 @@ public class XPathMapConstructor extends Expression {
         
         Set<Entry<String, String>> mapEntrySet = m_native_map.entrySet();
         Iterator<Entry<String, String>> mapIter = mapEntrySet.iterator();
+        
         while (mapIter.hasNext()) {
            Entry<String, String> mapEntry = mapIter.next();
+           
            String xpathKeyStr = mapEntry.getKey();
            String xpathValueStr = mapEntry.getValue();
            
@@ -123,6 +120,7 @@ public class XPathMapConstructor extends Expression {
            }
            
            XObject mapEntryKey = evaluateXPathExpression(xpathKeyStr, xctxt, KEY);
+           
            if (mapEntryKey instanceof XString) {
         	  mapEntryKey = new XSString(((XString)mapEntryKey).str()); 
            }
@@ -132,9 +130,10 @@ public class XPathMapConstructor extends Expression {
            
            if (result.get(mapEntryKey) != null) {
         	  String key1 = XslTransformEvaluationHelper.getStrVal(mapEntryKey);        	  
+        	  
         	  throw new TransformerException("XQDY0137 : An xdm map cannot have a duplicate key. More than one "
-        	  		                                                            + "map entry with key '" + key1 + "' is "
-        	  		                                                            + "attempted to be added to an xdm map.", srcLocator);  
+        	  		                                                                                           + "map entry with key '" + key1 + "' is "
+        	  		                                                                                           + "attempted to be added to an xdm map.", srcLocator);  
            }
            
            if (prefixTable != null) {
@@ -143,6 +142,7 @@ public class XPathMapConstructor extends Expression {
            }
            
            XObject mapEntryValue = evaluateXPathExpression(xpathValueStr, xctxt, VALUE);           
+           
            result.put(mapEntryKey, mapEntryValue);
         }
         
@@ -196,6 +196,7 @@ public class XPathMapConstructor extends Expression {
             LocPathIterator locPathIterator = (LocPathIterator)xpathExpr;
             
             DTMCursorIterator dtmIter = null;                     
+            
             try {
                 dtmIter = locPathIterator.asIterator(xctxt, contextNode);
             }
@@ -204,22 +205,27 @@ public class XPathMapConstructor extends Expression {
             }
             
             if (dtmIter != null) {
-               int nextNode;
+               int nextNode = DTM.NULL;
                int nodeCount = 0;
+               
                XPathArray mapEntryValue = new XPathArray();
+               
                while ((nextNode = dtmIter.nextNode()) != DTM.NULL) {
             	   nodeCount++;
+            	   
             	   if (KEY.equals(mapComponentName)) {
             	      if (nodeCount > 1) {
-            		     throw new javax.xml.transform.TransformerException("XPTY0004 : Key of a map cannot be a sequence of size "
-            		  		                                                                   + "greater than one.", srcLocator); 
+            		     throw new TransformerException("XPTY0004 : Key of a map cannot be a sequence of size greater than one.", srcLocator); 
             	      }
             	      else {
             	    	 result = new XMLNodeCursorImpl(nextNode, xctxt);
+            	    	 
             	    	 return result;
             	      }
-            	   }            	   
+            	   }
+            	   
                    XMLNodeCursorImpl xNodeSetItem = new XMLNodeCursorImpl(nextNode, xctxt);
+                   
                    mapEntryValue.add(xNodeSetItem);
                }
                
@@ -248,34 +254,35 @@ public class XPathMapConstructor extends Expression {
                     
                     if (arrIndexEvalResult instanceof XNumber) {
                        double dValIndex = ((XNumber)arrIndexEvalResult).num();
+                       
                        if (dValIndex == (int)dValIndex) {
                           XObject evalResult = varEvalResultSeq.item((int)dValIndex - 1);
+                          
                           result = evalResult;                          
+                          
                           return result;
                        }
                        else {
-                           throw new javax.xml.transform.TransformerException("XPTY0004 : an index value used with an xdm "
-                                                                                    + "array reference, is not an integer.", 
-                                                                                           srcLocator);  
+                           throw new TransformerException("XPTY0004 : an index value used with an xdm array reference, is not an integer.", srcLocator);  
                        }
                     }
                     else if (arrIndexEvalResult instanceof XSNumericType) {
                        String indexStrVal = ((XSNumericType)arrIndexEvalResult).stringValue();
                        double dValIndex = (Double.valueOf(indexStrVal)).doubleValue();
+                       
                        if (dValIndex == (int)dValIndex) {
                           XObject evalResult = varEvalResultSeq.item((int)dValIndex - 1);
+                          
                           result = evalResult;                          
+                          
                           return result;
                        }
                        else {
-                           throw new javax.xml.transform.TransformerException("XPTY0004 : an index value used with an xdm "
-                                                                                    + "array reference, is not an integer.", 
-                                                                                           srcLocator);  
+                           throw new TransformerException("XPTY0004 : an index value used with an xdm array reference, is not an integer.", srcLocator);  
                        }
                     }
                     else {
-                        throw new javax.xml.transform.TransformerException("XPTY0004 : an index value used with an xdm array "
-                                                                                 + "reference, is not numeric.", srcLocator);  
+                        throw new TransformerException("XPTY0004 : an index value used with an xdm array reference, is not numeric.", srcLocator);  
                     }
                 }
             }
@@ -298,31 +305,35 @@ public class XPathMapConstructor extends Expression {
                XMLNodeCursorImpl xNodeSet = (XMLNodeCursorImpl)xPathExprPartResult;
                DTMCursorIterator sourceNodes = xNodeSet.iter();
                 
-               int nextNode;
+               int nextNode = DTM.NULL;
                int nodeCount = 0;               
+               
                while ((nextNode = sourceNodes.nextNode()) != DTM.NULL) {
             	  nodeCount++;
-                  if (KEY.equals(mapComponentName)) {
+                  
+            	  if (KEY.equals(mapComponentName)) {
             	     if (nodeCount > 1) {
-            		    throw new javax.xml.transform.TransformerException("XPTY0004 : Key of a map cannot be a sequence of size "
-            		  		                                                                   + "greater than one.", srcLocator); 
+            		    throw new TransformerException("XPTY0004 : Key of a map cannot be a sequence of size greater than one.", srcLocator); 
             	     }
             	     else {
             	    	result = new XMLNodeCursorImpl(nextNode, xctxt);
+            	    	
             	    	return result;
             	     }
             	  }
                   else {
                 	 result = new XMLNodeCursorImpl(nextNode, xctxt);
-          	    	 return result; 
+          	    	 
+                	 return result; 
                   }
                }               
             }            
             else if (xPathExprPartResult instanceof ResultSequence) {
                ResultSequence inpResultSeq = (ResultSequence)xPathExprPartResult;
+               
                if (KEY.equals(mapComponentName)) {
             	  if (inpResultSeq.size() > 1) {
-            		 throw new javax.xml.transform.TransformerException("XPTY0004 : Key of a map cannot be a sequence of size greater than one.", srcLocator); 
+            		 throw new TransformerException("XPTY0004 : Key of a map cannot be a sequence of size greater than one.", srcLocator); 
             	  }
             	  else if (inpResultSeq.size() == 1) {
             		 result = inpResultSeq.item(0);
@@ -379,32 +390,120 @@ public class XPathMapConstructor extends Expression {
 		}
 		
 		Expression expr1 = xpathObj.getExpression();
+		
 		if (expr1 instanceof XPathDynamicFunctionCall) {
 		   XPathDynamicFunctionCall dfc = (XPathDynamicFunctionCall)expr1;
+		   
 		   dfc.setArg0(xdmMap);
 		   
 		   result = dfc.execute(xctxt);
+		}
+		else if (expr1 instanceof XPathArrowOp) {
+		   XPathArrowOp xpathArrowOp = (XPathArrowOp)expr1;
+		   Expression expr_a = xpathArrowOp.getLeftOperand();
+		   Expression expr_b = xpathArrowOp.getRightOperand();
+		   
+		   XObject result1 = null;
+		   
+		   if ((expr_a instanceof Function) && (expr_b instanceof Function)) {
+			   if (expr_a instanceof Function3Args) {
+				   try {
+					   Function2Args func3Args = (Function2Args)expr_a;
+					   func3Args.setArg(func3Args.getArg1(), 2);
+					   func3Args.setArg(func3Args.getArg0(), 1);
+					   func3Args.setArg(xdmMap, 0);
+
+					   result1 = func3Args.execute(xctxt);
+				   }
+				   catch (WrongNumberArgsException ex) {
+					   // No op  
+				   } 
+			   }
+			   else if (expr_a instanceof Function2Args) {
+				  try {
+					  Function2Args func2Args = (Function2Args)expr_a;
+					  func2Args.setArg(func2Args.getArg0(), 1);
+					  func2Args.setArg(xdmMap, 0);
+					  
+					  result1 = func2Args.execute(xctxt);
+				  }
+				  catch (WrongNumberArgsException ex) {
+					 // No op  
+				  }
+				  				   				   
+			   }
+               else if (expr_a instanceof FunctionOneArg) {
+            	  try {
+            		  FunctionOneArg funcOneArg = (FunctionOneArg)expr_a;
+            		  funcOneArg.setArg(xdmMap, 0);
+ 					  
+ 					  result1 = funcOneArg.execute(xctxt);
+ 				  }
+ 				  catch (WrongNumberArgsException ex) {
+ 					 // No op  
+ 				  } 
+			   }
+			   
+               if (expr_b instanceof Function3Args) {
+            	   try {
+					   Function2Args func3Args = (Function2Args)expr_b;
+					   func3Args.setArg(func3Args.getArg1(), 2);
+					   func3Args.setArg(func3Args.getArg0(), 1);
+					   func3Args.setArg(result1, 0);
+
+					   result = func3Args.execute(xctxt);
+				   }
+				   catch (WrongNumberArgsException ex) {
+					   // No op  
+				   }
+			   }
+			   else if (expr_b instanceof Function2Args) {
+				   try {
+					   Function2Args func2Args = (Function2Args)expr_b;
+					   func2Args.setArg(func2Args.getArg0(), 1);
+					   func2Args.setArg(result1, 0);
+
+					   result = func2Args.execute(xctxt);
+				   }
+				   catch (WrongNumberArgsException ex) {
+					  // No op 
+				   }
+			   }
+               else if (expr_b instanceof FunctionOneArg) {
+            	   try {
+            		   FunctionOneArg funcOneArg = (FunctionOneArg)expr_b;
+            		   funcOneArg.setArg(result1, 0);
+
+            		   result = funcOneArg.execute(xctxt);
+            	   }
+            	   catch (WrongNumberArgsException ex) {
+            		   // No op  
+            	   }
+			   }
+		   }
 		}
 		else {
 			Function function = (Function)expr1;		
 
 			if (function instanceof Function3Args) {
 				Function3Args funcThreeArgs = (Function3Args)function;
+
 				Expression arg0 = funcThreeArgs.getArg0();
 				Expression arg1 = funcThreeArgs.getArg1();
+
 				funcThreeArgs.setArg0(xdmMap);
 
 				try {
 					if (arg0 != null) {
 						funcThreeArgs.setArg(arg0, 1);
 					}
-					
+
 					if (arg1 != null) {
 						funcThreeArgs.setArg(arg1, 2);
 					}
 				}
 				catch (WrongNumberArgsException ex) {
-					throw new javax.xml.transform.TransformerException("FORX0003 : An error occured, during evaluation for XPath operator =>.", srcLocator);
+					throw new TransformerException("FORX0003 : An error occured, during evaluation for XPath operator =>.", srcLocator);
 				}
 
 				result = funcThreeArgs.execute(xctxt);
@@ -414,18 +513,19 @@ public class XPathMapConstructor extends Expression {
 				Expression arg1 = funcTwoArgs.getArg1();
 
 				if (arg1 != null) {
-					throw new javax.xml.transform.TransformerException("FORX0003 : The function's second argument cannot be provided "
-																										+ "lexically for an XPath function of arity two with evaluation using "
-																										+ "XPath operator =>.", srcLocator); 
+					throw new TransformerException("FORX0003 : The function's second argument cannot be provided "
+																												 + "lexically for an XPath function of arity two with evaluation using "
+																												 + "XPath operator =>.", srcLocator); 
 				}
 				else {     		
 					Expression arg0 = funcTwoArgs.getArg0();
 					funcTwoArgs.setArg0(xdmMap);
+
 					try {     		   
 						funcTwoArgs.setArg(arg0, 1);
 					} 
 					catch (WrongNumberArgsException ex) {
-						throw new javax.xml.transform.TransformerException("FORX0003 : An error occured, during evaluation for XPath operator =>.", srcLocator);
+						throw new TransformerException("FORX0003 : An error occured, during evaluation for XPath operator =>.", srcLocator);
 					}
 
 					result = funcTwoArgs.execute(xctxt);
@@ -436,9 +536,9 @@ public class XPathMapConstructor extends Expression {
 				Expression arg0 = funcOneArg.getArg0();
 
 				if (arg0 != null) {
-					throw new javax.xml.transform.TransformerException("FORX0003 : The function's 1st argument cannot be provided lexically "
-																									   + "for an XPath function of arity 1 with evaluation using "
-																									   + "operator =>.", srcLocator); 
+					throw new TransformerException("FORX0003 : The function's 1st argument cannot be provided lexically "
+							+ "for an XPath function of arity 1 with evaluation using "
+							+ "operator =>.", srcLocator); 
 				}
 				else {
 					funcOneArg.setArg0(xdmMap);
@@ -453,6 +553,11 @@ public class XPathMapConstructor extends Expression {
 		}
 
 		return result;
+    }
+	
+	@Override
+    public void callVisitors(ExpressionOwner owner, XPathVisitor visitor) {
+       // no op
     }
 
 }

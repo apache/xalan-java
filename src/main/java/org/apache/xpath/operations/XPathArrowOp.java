@@ -28,6 +28,7 @@ import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 import org.apache.xpath.Expression;
 import org.apache.xpath.XPath;
 import org.apache.xpath.XPathContext;
+import org.apache.xpath.compiler.Keywords;
 import org.apache.xpath.composite.XPath3IdentityExpr;
 import org.apache.xpath.composite.XPath3NamedFunctionReference;
 import org.apache.xpath.composite.XPathSequenceConstructor;
@@ -47,11 +48,11 @@ import org.apache.xpath.functions.json.FuncJsonDoc;
 import org.apache.xpath.functions.json.FuncJsonToXml;
 import org.apache.xpath.functions.json.FuncParseJson;
 import org.apache.xpath.functions.json.FuncXmlToJson;
-import org.apache.xpath.objects.XPath3FunctionItem;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XMLNodeCursorImpl;
 import org.apache.xpath.objects.XNumber;
 import org.apache.xpath.objects.XObject;
+import org.apache.xpath.objects.XPath3FunctionItem;
 import org.apache.xpath.objects.XPathArray;
 import org.apache.xpath.objects.XPathMap;
 
@@ -710,7 +711,7 @@ public class XPathArrowOp extends XPathOperator
     	  result = execute(xctxt);
       }
       
-      if ((m_xpath_arrowOpRemainingExprStr != null) && m_xpath_arrowOpRemainingExprStr.contains("=>")) {         
+      if ((m_xpath_arrowOpRemainingExprStr != null) && m_xpath_arrowOpRemainingExprStr.contains(Keywords.XPATH_ARROW_OP)) {         
 		  result = getXPathArrowOpFinalResult(result, m_xpath_arrowOpRemainingExprStr, xctxt);
 	  }
       
@@ -749,10 +750,10 @@ public class XPathArrowOp extends XPathOperator
        
        SourceLocator srcLocator = xctxt.getSAXLocator(); 
        
-       int idx = arrowOpRemainingXPathExprStr.indexOf("=>");
+       int idx = arrowOpRemainingXPathExprStr.indexOf(Keywords.XPATH_ARROW_OP);
        java.lang.String arrowOpNextStr = arrowOpRemainingXPathExprStr.substring(idx + 2);
        
-       int idx3 = arrowOpNextStr.indexOf("=>");
+       int idx3 = arrowOpNextStr.indexOf(Keywords.XPATH_ARROW_OP);
        java.lang.String arrowOpRemainingXPathExprStr2 = null;
        
        if (idx3 != -1) {

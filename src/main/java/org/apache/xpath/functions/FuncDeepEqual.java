@@ -42,6 +42,7 @@ import org.apache.xpath.functions.hof.FuncSort;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XMLNodeCursorImpl;
 import org.apache.xpath.objects.XObject;
+import org.apache.xpath.objects.XPathArray;
 import org.apache.xpath.objects.XPathInlineFunction;
 import org.apache.xpath.objects.XPathMap;
 import org.apache.xpath.objects.XString;
@@ -101,6 +102,12 @@ public class FuncDeepEqual extends FunctionMultiArgs {
 		  XObject xObjArg0 = getFunctionArgEffectiveValue(m_arg0, xctxt);
 		  
 		  XObject xObjArg1 = getFunctionArgEffectiveValue(m_arg1, xctxt);
+		  
+		  if ((xObjArg0 instanceof XPathArray) && (xObjArg1 instanceof XPathArray)) {
+			 xObjArg0 = ((XPathArray)xObjArg0).atomize();
+			 
+			 xObjArg1 = ((XPathArray)xObjArg1).atomize();
+		  }
 		  
           m_xpathCollationSupport = xctxt.getXPathCollationSupport();
 		  
@@ -319,6 +326,9 @@ public class FuncDeepEqual extends FunctionMultiArgs {
 						 break;
 					 }
 				 }
+			  }
+			  else {
+				 isDeepEqual = false;
 			  }
 		  }
 		  else {

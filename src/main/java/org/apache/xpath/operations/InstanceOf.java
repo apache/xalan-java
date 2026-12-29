@@ -168,9 +168,6 @@ public class InstanceOf extends XPathOperator
       
       XPathContext xctxt = getXPathContext(); 
       
-      //ResultSequence rSeq2 = ((XMLNodeCursorImpl)left).getFuncItemSeq();
-      // to do
-      
       List<XMLNSDecl> nsPrefixTable = null;	  		       
       
       PrefixResolver prefixResolver = xctxt.getNamespaceContext();

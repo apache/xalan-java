@@ -32,7 +32,6 @@ import org.apache.xpath.functions.FunctionMultiArgs;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XObject;
 import org.apache.xpath.objects.XPathMap;
-import org.apache.xpath.operations.Variable;
 
 import xml.xpath31.processor.types.XSString;
 
@@ -84,9 +83,9 @@ public class FuncMapMerge extends FunctionMultiArgs {
 	    SourceLocator srcLocator = xctxt.getSAXLocator();
 	    
 	    if ((m_arg0 == null) && (m_arg1 == null)) {
-	       throw new javax.xml.transform.TransformerException("FOAP0001 : An XPath 3.1 function call map 'merge' requires either "
-	       		                                                             + "one argument (specifying maps to be merged) or two arguments "
-	       		                                                             + "(the 2nd argument is an options map).", srcLocator);
+	       throw new TransformerException("FOAP0001 : An XPath 3.1 function call map 'merge' requires either "
+	       		                                                                                             + "one argument (specifying maps to be merged) or two arguments "
+	       		                                                                                             + "(the 2nd argument is an options map).", srcLocator);
 	    }
 	    
 	    if (m_arg1 != null) {
@@ -94,320 +93,135 @@ public class FuncMapMerge extends FunctionMultiArgs {
 	    }
 	    
 	    if ((m_arg1 != null) && OPTION_REJECT.equals(getOptionsStrVal(m_arg1, xctxt)) && isMapMergeToBeRejected(m_arg0, xctxt)) {
-	        throw new javax.xml.transform.TransformerException("FOJS0003 : xdm maps could not be merged, because one or more duplicate "
-	        		                                                                                                        + "keys were found within maps to be merged, and an map merge "
-	        		                                                                                                        + "option 'reject' has been used.", srcLocator);
-	    }
-	    else {
-	    	// map:merge, function call was invoked with an option "reject", but the maps to be 
-	    	// merged didn't had duplicate keys (i.e, maps merge is possible).
-	    	
-	    	// For this case, we merge the maps with default value of options, i.e "use-first"
-	    	ResultSequence rSeq = null;
-	    	Map<XObject, XObject> nativeResultMap = new HashMap<XObject, XObject>();
-	    	
-	    	if (m_arg0 instanceof Variable) {
-	    		XObject xObj = getFunctionArgEffectiveValue(m_arg0, xctxt);
-	    		
-	    		if (xObj instanceof XPathMap) {
-	    			rSeq = new ResultSequence();
-	    			rSeq.add(xObj);
-	    		}
-	    		else {
-	    			rSeq = (ResultSequence)xObj;
-	    		}
-	    		
-	    		int size1 = rSeq.size();
-	    		
-	    		for (int idx = (size1 - 1); idx >= 0; idx--) {	    			
-	    			XObject xObj2 = rSeq.item(idx);
-	    			
-	    			if (!(xObj2 instanceof XPathMap)) {
-	    			   throw new TransformerException("XPTY0004 : An XPath 3.1 function map 'merge' is called "
-	    			   		                                                                                  + "with an argument, which is not "
-	    			   		                                                                                  + "an xdm map.", srcLocator); 
-	    			}
-	    			
-	    			XPathMap xdmMap1 = (XPathMap)xObj2;
-	    			
-	    			Map<XObject, XObject> nativeMap = xdmMap1.getNativeMap();
-	    			
-	    			nativeResultMap.putAll(nativeMap);	        	 
-	    		}
-	    		
-	    		XPathMap xdmResultMap = new XPathMap();
-	    		xdmResultMap.setNativeMap(nativeResultMap);
-	    		
-	    		result = xdmResultMap;
-	    	}
-	    	else {
-	    		XObject xObj = getFunctionArgEffectiveValue(m_arg0, xctxt);
-	    		
-	    		if (xObj instanceof XPathMap) {
-	    		   rSeq = new ResultSequence();
-	    		   rSeq.add(xObj);
-	    		}
-	    		else {
-	    		   rSeq = (ResultSequence)xObj;
-	    		}
-	    		
-	    		int size1 = rSeq.size();
-	    		
-	    		for (int idx = (size1 - 1); idx >= 0; idx--) {
-	    			XObject xObj2 = rSeq.item(idx);
-	    			
-	    			if (!(xObj2 instanceof XPathMap)) {
-		    		   throw new TransformerException("XPTY0004 : An XPath 3.1 function map 'merge' is called "
-		    			   		                                                                             + "with an argument, which is not "
-		    			   		                                                                             + "an xdm map.", srcLocator); 
-		    		}
-	    			
-	    			XPathMap xdmMap1 = (XPathMap)xObj2;
-	    			
-	    			Map<XObject, XObject> nativeMap = xdmMap1.getNativeMap();
-	    			
-	    			nativeResultMap.putAll(nativeMap);	        	 
-	    		}
-	    		
-	    		XPathMap xdmResultMap = new XPathMap();
-	    		xdmResultMap.setNativeMap(nativeResultMap);
-	    		
-	    		result = xdmResultMap;
-	    	}
+	        throw new TransformerException("FOJS0003 : xdm maps could not be merged, because one or more duplicate "
+	        		                                                                                               + "keys were found within maps to be merged, and an map merge "
+	        		                                                                                               + "option 'reject' has been used.", srcLocator);
 	    }
 	    
-	    if (m_arg1 == null || OPTION_USE_FIRST.equals(getOptionsStrVal(m_arg1, xctxt)) || 
-	    		              OPTION_USE_ANY.equals(getOptionsStrVal(m_arg1, xctxt))) {
-	    	ResultSequence rSeq = null;	    	
-	    	Map<XObject, XObject> nativeResultMap = new HashMap<XObject, XObject>();
-	    	
-	    	if (m_arg0 instanceof Variable) {
-	    		XObject xObj = getFunctionArgEffectiveValue(m_arg0, xctxt);
-	    		
-	    		if (xObj instanceof XPathMap) {
-	    			rSeq = new ResultSequence();
-	    			rSeq.add(xObj);
-	    		}
-	    		else {
-	    			rSeq = (ResultSequence)xObj;
-	    		}
-	    		
-	    		int size1 = rSeq.size();
-	    		
-	    		for (int idx = (size1 - 1); idx >= 0; idx--) {
-	    			XObject xObj2 = rSeq.item(idx);	    				    			
-	    			
-	    			if (!(xObj2 instanceof XPathMap)) {
-		    		   throw new TransformerException("XPTY0004 : An XPath 3.1 function map 'merge' is called "
-		    			   		                                                                              + "with an argument, which is not "
-		    			   		                                                                              + "an xdm map.", srcLocator); 
-		    		}
-	    			
-	    			XPathMap xdmMap1 = (XPathMap)xObj2;
-	    			
-	    			Map<XObject, XObject> nativeMap = xdmMap1.getNativeMap();
-	    			nativeResultMap.putAll(nativeMap);	        	 
-	    		}
-	    		
-	    		XPathMap xdmResultMap = new XPathMap();
-	    		
-	    		xdmResultMap.setNativeMap(nativeResultMap);
-	    		
-	    		result = xdmResultMap;
+	    XObject xObj = getFunctionArgEffectiveValue(m_arg0, xctxt);
+
+	    ResultSequence rSeq = null;
+	    Map<XObject, XObject> nativeResultMap = new HashMap<XObject, XObject>();
+	    
+	    if ((m_arg1 == null) || OPTION_USE_FIRST.equals(getOptionsStrVal(m_arg1, xctxt)) || 
+	    		                OPTION_USE_ANY.equals(getOptionsStrVal(m_arg1, xctxt))) {	    		    		    		
+	    	if (xObj instanceof XPathMap) {
+	    		rSeq = new ResultSequence();
+	    		rSeq.add(xObj);
 	    	}
 	    	else {
-	    		XObject xObj = getFunctionArgEffectiveValue(m_arg0, xctxt);
-	    		
-	    		if (xObj instanceof XPathMap) {
-	    			rSeq = new ResultSequence();
-	    			rSeq.add(xObj);
-	    		}
-	    		else {
-	    			rSeq = (ResultSequence)xObj;
-	    		}
-	    		
-	    		int size1 = rSeq.size();
-	    		
-	    		for (int idx = (size1 - 1); idx >= 0; idx--) {
-	    			XObject xObj2 = rSeq.item(idx); 	    			
-	    			
-	    			if (!(xObj2 instanceof XPathMap)) {
-			    	   throw new TransformerException("XPTY0004 : An XPath 3.1 function map 'merge' is called "
-			    			   		                                                                          + "with an argument, which is not "
-			    			   		                                                                          + "an xdm map.", srcLocator); 
-			        }
-	    			
-	    			XPathMap xdmMap1 = (XPathMap)xObj2;
-	    			
-	    			Map<XObject, XObject> nativeMap = xdmMap1.getNativeMap();
-	    			nativeResultMap.putAll(nativeMap);	        	 
-	    		}	
-	    		
-	    		XPathMap xdmResultMap = new XPathMap();
-	    		xdmResultMap.setNativeMap(nativeResultMap);
-	    		
-	    		result = xdmResultMap;
+	    		rSeq = (ResultSequence)xObj;
 	    	}
+
+	    	int size1 = rSeq.size();
+
+	    	for (int idx = (size1 - 1); idx >= 0; idx--) {
+	    		XObject xObj2 = rSeq.item(idx);	    				    			
+
+	    		if (!(xObj2 instanceof XPathMap)) {
+	    			throw new TransformerException("XPTY0004 : An XPath 3.1 function map 'merge' is called "
+																		    					           + "with an argument, which is not "
+																		    					           + "an xdm map.", srcLocator); 
+	    		}
+
+	    		XPathMap xdmMap1 = (XPathMap)xObj2;
+
+	    		Map<XObject, XObject> nativeMap = xdmMap1.getNativeMap();
+	    		nativeResultMap.putAll(nativeMap);	        	 
+	    	}
+
+	    	XPathMap xdmResultMap = new XPathMap();
+
+	    	xdmResultMap.setNativeMap(nativeResultMap);
+
+	    	result = xdmResultMap;	    	
 	    }
-	    else if (OPTION_USE_LAST.equals(getOptionsStrVal(m_arg1, xctxt))) {
-	    	ResultSequence rSeq = null;	    	
-	    	Map<XObject, XObject> nativeResultMap = new HashMap<XObject, XObject>();	    	
-	    	
-	    	if (m_arg0 instanceof Variable) {
-	    		XObject xObj = getFunctionArgEffectiveValue(m_arg0, xctxt);
-	    		
-	    		if (xObj instanceof XPathMap) {
-	    			rSeq = new ResultSequence();
-	    			rSeq.add(xObj);
-	    		}
-	    		else {
-	    			rSeq = (ResultSequence)xObj;
-	    		}
-	    		
-	    		int size1 = rSeq.size();
-	    		
-	    		for (int idx = 0; idx < size1; idx++) {
-	    			XObject xObj2 = rSeq.item(idx);	    			
-	    				    			
-	    			if (!(xObj2 instanceof XPathMap)) {
-				       throw new TransformerException("XPTY0004 : An XPath 3.1 function map 'merge' is called "
-				    			   		                                                                      + "with an argument, which is not "
-				    			   		                                                                      + "an xdm map.", srcLocator); 
-				    }
-	    			
-	    			XPathMap xdmMap1 = (XPathMap)xObj2;
-	    			
-	    			Map<XObject, XObject> nativeMap = xdmMap1.getNativeMap();
-	    			nativeResultMap.putAll(nativeMap);	        	 
-	    		}
-	    		
-	    		XPathMap xdmResultMap = new XPathMap();
-	    		xdmResultMap.setNativeMap(nativeResultMap);
-	    		
-	    		result = xdmResultMap;
+	    else if (OPTION_USE_LAST.equals(getOptionsStrVal(m_arg1, xctxt))) {	    		    		    		
+	    	if (xObj instanceof XPathMap) {
+	    		rSeq = new ResultSequence();
+	    		rSeq.add(xObj);
 	    	}
 	    	else {
-	    		XObject xObj = getFunctionArgEffectiveValue(m_arg0, xctxt);
-	    		
-	    		if (xObj instanceof XPathMap) {
-	    			rSeq = new ResultSequence();
-	    			rSeq.add(xObj);
-	    		}
-	    		else {
-	    			rSeq = (ResultSequence)xObj;
-	    		}
-	    		
-	    		int size1 = rSeq.size();
-	    		
-	    		for (int idx = 0; idx < size1; idx++) {
-	    			XObject xObj2 = rSeq.item(idx);
-	    				    				    			
-	    			if (!(xObj2 instanceof XPathMap)) {
-					   throw new TransformerException("XPTY0004 : An XPath 3.1 function map 'merge' is called "
-					    			   		                                                                  + "with an argument, which is not "
-					    			   		                                                                  + "an xdm map.", srcLocator); 
-					}
-	    			
-	    			XPathMap xdmMap1 = (XPathMap)xObj2;
-	    			
-	    			Map<XObject, XObject> nativeMap = xdmMap1.getNativeMap();
-	    			nativeResultMap.putAll(nativeMap);	        	 
-	    		}
-	    		
-	    		XPathMap xdmResultMap = new XPathMap();
-	    		xdmResultMap.setNativeMap(nativeResultMap);
-	    		
-	    		result = xdmResultMap;
+	    		rSeq = (ResultSequence)xObj;
 	    	}
-	    }	    
-	    else if (OPTION_COMBINE.equals(getOptionsStrVal(m_arg1, xctxt))) {
-	    	ResultSequence rSeq = null;	    	
-	    	
-	    	// This variable shall contain union of keys of all the maps, in 
-	    	// an input sequence (i.e, map:merge function call's 1st argument).
-	    	Set<XObject> distinctMapKeys = new HashSet<XObject>();
-	    	
-	    	if (m_arg0 instanceof Variable) {
-	    		XObject xObj = getFunctionArgEffectiveValue(m_arg0, xctxt);
-	    		
-	    		if (xObj instanceof XPathMap) {
-	    			rSeq = new ResultSequence();
-	    			rSeq.add(xObj);
+
+	    	int size1 = rSeq.size();
+
+	    	for (int idx = 0; idx < size1; idx++) {
+	    		XObject xObj2 = rSeq.item(idx);	    			
+
+	    		if (!(xObj2 instanceof XPathMap)) {
+	    			throw new TransformerException("XPTY0004 : An XPath 3.1 function map 'merge' is called "
+																				    					   + "with an argument, which is not "
+																				    					   + "an xdm map.", srcLocator); 
 	    		}
-	    		else {
-	    			rSeq = (ResultSequence)xObj;
-	    		}
-	    		
-	    		int size1 = rSeq.size();
-	    		
-	    		for (int idx = 0; idx < size1; idx++) {
-	    			XObject xObj2 = rSeq.item(idx);
-	    			
-	    			if (!(xObj2 instanceof XPathMap)) {
-					   throw new TransformerException("XPTY0004 : An XPath 3.1 function map 'merge' is called "
-					    			   		                                                                  + "with an argument, which is not "
-					    			   		                                                                  + "an xdm map.", srcLocator); 
-					}
-	    			
-	    			XPathMap xdmMap1 = (XPathMap)xObj2;
-	    				    			
-	    			Map<XObject, XObject> nativeMap = xdmMap1.getNativeMap();
-	    			distinctMapKeys.addAll(nativeMap.keySet());    	 
-	    		}	    		
+
+	    		XPathMap xdmMap1 = (XPathMap)xObj2;
+
+	    		Map<XObject, XObject> nativeMap = xdmMap1.getNativeMap();
+	    		nativeResultMap.putAll(nativeMap);	        	 
 	    	}
-	    	else {
-	    		XObject xObj = getFunctionArgEffectiveValue(m_arg0, xctxt);
-	    		
-	    		if (xObj instanceof XPathMap) {
-	    			rSeq = new ResultSequence();
-	    			rSeq.add(xObj);
-	    		}
-	    		else {
-	    			rSeq = (ResultSequence)xObj;
-	    		}
-	    		
-	    		int size1 = rSeq.size();
-	    		
-	    		for (int idx = 0; idx < size1; idx++) {
-	    			XObject xObj2 = rSeq.item(idx);
-	    			
-	    			if (!(xObj2 instanceof XPathMap)) {
-					   throw new TransformerException("XPTY0004 : An XPath 3.1 function map 'merge' is called "
-					    			   		                                                                  + "with an argument, which is not "
-					    			   		                                                                  + "an xdm map.", srcLocator); 
-					}
-	    			
-	    			XPathMap xdmMap1 = (XPathMap)xObj2;
-	    			
-	    			Map<XObject, XObject> nativeMap = xdmMap1.getNativeMap();
-	    			distinctMapKeys.addAll(nativeMap.keySet());	        	 
-	    		}	    			    		
-	    	}
-	    	
-	    	Iterator<XObject> iter1 = distinctMapKeys.iterator();	    	
-	    	Map<XObject, XObject> nativeResultMap = new HashMap<XObject, XObject>();	    		    
-	    	
-	    	while (iter1.hasNext()) {
-	    	   XObject key = iter1.next();
-	    	   ResultSequence rSeq2 = new ResultSequence();
-	    	   int size1 = rSeq.size();
-	    	   
-	    	   for (int idx = 0; idx < size1; idx++) {
-	    		  XPathMap xdmMap1 = (XPathMap)(rSeq.item(idx));
-	    		  
-	    		  XObject mapEntryValue = xdmMap1.get(key);
-	    		  
-	    		  if (mapEntryValue != null) {
-	    		     rSeq2.add(mapEntryValue);
-	    		  }
-	    	   }
-	    	   
-	    	   nativeResultMap.put(key, rSeq2);	    	   
-	    	}
-	    	
+
 	    	XPathMap xdmResultMap = new XPathMap();
 	    	xdmResultMap.setNativeMap(nativeResultMap);
+
+	    	result = xdmResultMap;	    	
+	    }	    
+	    else if (OPTION_COMBINE.equals(getOptionsStrVal(m_arg1, xctxt))) {	    		    	
+	    	// This variable shall contain union of keys of all the maps, in 
+	    	// an input sequence (i.e, map:merge function call's 1st argument).
 	    	
+	    	Set<XObject> distinctMapKeys = new HashSet<XObject>();
+
+	    	if (xObj instanceof XPathMap) {
+	    		rSeq = new ResultSequence();
+	    		rSeq.add(xObj);
+	    	}
+	    	else {
+	    		rSeq = (ResultSequence)xObj;
+	    	}
+
+	    	int size1 = rSeq.size();
+
+	    	for (int idx = 0; idx < size1; idx++) {
+	    		XObject xObj2 = rSeq.item(idx);
+
+	    		if (!(xObj2 instanceof XPathMap)) {
+	    			throw new TransformerException("XPTY0004 : An XPath 3.1 function map 'merge' is called "
+																				    					   + "with an argument, which is not "
+																				    					   + "an xdm map.", srcLocator); 
+	    		}
+
+	    		XPathMap xdmMap1 = (XPathMap)xObj2;
+
+	    		Map<XObject, XObject> nativeMap = xdmMap1.getNativeMap();
+	    		distinctMapKeys.addAll(nativeMap.keySet());    	 
+	    	}	    			    	
+
+	    	Iterator<XObject> iter1 = distinctMapKeys.iterator();	    	
+	    	nativeResultMap = new HashMap<XObject, XObject>();	    		    
+
+	    	while (iter1.hasNext()) {
+	    		XObject key = iter1.next();
+	    		ResultSequence rSeq2 = new ResultSequence();
+	    		size1 = rSeq.size();
+
+	    		for (int idx = 0; idx < size1; idx++) {
+	    			XPathMap xdmMap1 = (XPathMap)(rSeq.item(idx));
+
+	    			XObject mapEntryValue = xdmMap1.get(key);
+
+	    			if (mapEntryValue != null) {
+	    				rSeq2.add(mapEntryValue);
+	    			}
+	    		}
+
+	    		nativeResultMap.put(key, rSeq2);	    	   
+	    	}
+
+	    	XPathMap xdmResultMap = new XPathMap();
+	    	xdmResultMap.setNativeMap(nativeResultMap);
+
 	    	result = xdmResultMap;
 	    }
 	    
@@ -489,16 +303,16 @@ public class FuncMapMerge extends FunctionMultiArgs {
 		
 		if (optionsMap.size() != 1) {
 			throw new TransformerException("FOAP0001 : An XPath 3.1 function map 'merge' second argument if present, should be "
-					                                                                                       + "an xdm map having only one entry with key named '" + DUPLICATES_KEY_NAME + 
-					                                                                                        "'.", srcLocator);  
+					                                                                                                           + "an xdm map having only one entry with key named '" + DUPLICATES_KEY_NAME + 
+					                                                                                                             "'.", srcLocator);  
 		}
 		else {
 			XObject mapEntryValue = optionsMap.get(new XSString(DUPLICATES_KEY_NAME));
 			
 			if (mapEntryValue == null) {
 				throw new TransformerException("FOAP0001 : An XPath 3.1 function map 'merge' second argument if present, should be "
-																					                           + "an xdm map having only one entry with key named '" + DUPLICATES_KEY_NAME + 
-																					                           "'.", srcLocator); 
+																					                                               + "an xdm map having only one entry with key named '" + DUPLICATES_KEY_NAME + 
+																					                                                 "'.", srcLocator); 
 			}
 			else {
 				boolean isOptionsValueOk = false;
@@ -516,9 +330,9 @@ public class FuncMapMerge extends FunctionMultiArgs {
 
 				if (!isOptionsValueOk) {
 					throw new TransformerException("FOJS0005 : An XPath 3.1 function map 'merge' duplicate resolution "
-																	                                      + "options that are specified are : ['reject', 'use-first', 'use-last', 'use-any', "
-																	                                      + "'combine']. An invalid options value '" + mapEntryStrVal + 
-																	                                      "' has been provided.", srcLocator);
+																	                                                  + "options that are specified are : ['reject', 'use-first', 'use-last', 'use-any', "
+																	                                                  + "'combine']. An invalid options value '" + mapEntryStrVal + 
+																	                                                    "' has been provided.", srcLocator);
 				}
 			}
 		}

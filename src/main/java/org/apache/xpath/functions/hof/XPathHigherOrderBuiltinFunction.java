@@ -29,8 +29,8 @@ import org.apache.xpath.functions.Function3Args;
 import org.apache.xpath.objects.ResultSequence;
 import org.apache.xpath.objects.XMLNodeCursorImpl;
 import org.apache.xpath.objects.XObject;
-import org.apache.xpath.operations.XPathRange;
 import org.apache.xpath.operations.Variable;
+import org.apache.xpath.operations.XPathRange;
 
 import xml.xpath31.processor.types.XSUntyped;
 import xml.xpath31.processor.types.XSUntypedAtomic;

@@ -966,9 +966,11 @@ public class XslTransformEvaluationHelper {
     }
     
     /**
-     * Method definition, to get an XML namespace prefix table.
+     * Method definition, to get an XML namespace prefix table, for
+     * an active XSL transformation, or an XPath expression evaluation
+     * without an XSL transformation context.
      * 
-     * @param xctxt                   An XPath context objec
+     * @param xctxt                   An XPath context object
      * @return                        An XML namespace prefix table
      */
     public static List<XMLNSDecl> getXSLNsPrefixTable(XPathContext xctxt) {
@@ -1023,22 +1025,29 @@ public class XslTransformEvaluationHelper {
 		
 		Map<XObject,XObject> result = new HashMap<XObject,XObject>();
 		
-		Set<XObject> keySet1 = map1.keySet();
-		Iterator<XObject> iter1 = keySet1.iterator();
+		Set<Map.Entry<XObject,XObject>> entrySet1 = map1.entrySet();
+		Iterator<Map.Entry<XObject,XObject>> iter1 = entrySet1.iterator();
 		
 		while (iter1.hasNext()) {
-		   XObject key1 = iter1.next();
-		   XObject value1 = map1.get(key1);
+		   Map.Entry<XObject,XObject> entry1 = iter1.next();
+		   
+		   XObject key1 = entry1.getKey();
+		   XObject value1 = entry1.getValue(); 
+		   
 		   XObject newKey1 = null;
 		   
 		   if (key1 instanceof XString) {
 			   String str1 = ((XString)key1).str();
+			   
 			   str1 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str1);			   
+			   
 			   newKey1 = new XSString(str1);
 		   }
 		   else if (key1 instanceof XSString) {
 			  String str1 = ((XSString)key1).stringValue();
+			  
 			  str1 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str1);
+			  
 			  newKey1 = new XSString(str1);
 		   }		   
 		   else if (key1 instanceof XSUntypedAtomic) {
@@ -1046,7 +1055,9 @@ public class XslTransformEvaluationHelper {
 		   }
 		   else if (key1 instanceof XSAnyURI) {
 			  String str1 = ((XSAnyURI)key1).stringValue();
+			  
 			  str1 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str1);
+			  
 			  newKey1 = new XSString(str1);
 		   }
 		   else {

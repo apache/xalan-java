@@ -17,9 +17,9 @@
 package org.apache.xpath.functions.map;
 
 import java.util.HashMap;
-import java.util.Map;
 
 import javax.xml.transform.SourceLocator;
+import javax.xml.transform.TransformerException;
 
 import org.apache.xpath.XPathContext;
 import org.apache.xpath.functions.Function3Args;
@@ -67,9 +67,9 @@ public class FuncMapPut extends Function3Args {
 	    	ResultSequence rSeq = (ResultSequence)xObj0;
 	    	
 	    	if ((rSeq.size() == 0) || (rSeq.size() > 1)) {
-	    	   throw new javax.xml.transform.TransformerException("XPTY0004 : An XPath 3.1 function map 'put' cannot have its first "
-	    			                                                                                   + "argument as an empty sequence, or "
-	    			                                                                                   + "a sequence with size greater than one.", srcLocator);
+	    	   throw new TransformerException("XPTY0004 : An XPath 3.1 function map 'put' cannot have its first "
+	    			                                                                                            + "argument as an empty sequence, or "
+	    			                                                                                            + "a sequence with size greater than one.", srcLocator);
 	    	}
 	    	else {
 	    	   xObj0 = rSeq.item(0); 
@@ -80,7 +80,7 @@ public class FuncMapPut extends Function3Args {
 	       xpathMap = (XPathMap)xObj0;
 	    }
 	    else {
-	       throw new javax.xml.transform.TransformerException("XPTY0004 : An XPath 3.1 function map 'put' first argument is not an xdm map.", srcLocator);
+	       throw new TransformerException("XPTY0004 : An XPath 3.1 function map 'put' first argument is not an xdm map.", srcLocator);
 	    }
 	    
 	    HashMap<XObject, XObject> nativeMap = (HashMap<XObject, XObject>)(xpathMap.getNativeMap());

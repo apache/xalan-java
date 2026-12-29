@@ -21,6 +21,7 @@ import java.util.Map;
 import java.util.Set;
 
 import javax.xml.transform.SourceLocator;
+import javax.xml.transform.TransformerException;
 
 import org.apache.xalan.xslt.util.StringUtil;
 import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
@@ -41,6 +42,7 @@ import xml.xpath31.processor.types.XSDayTimeDuration;
 import xml.xpath31.processor.types.XSDouble;
 import xml.xpath31.processor.types.XSDuration;
 import xml.xpath31.processor.types.XSFloat;
+import xml.xpath31.processor.types.XSQName;
 import xml.xpath31.processor.types.XSString;
 import xml.xpath31.processor.types.XSUntypedAtomic;
 import xml.xpath31.processor.types.XSYearMonthDuration;
@@ -85,9 +87,9 @@ public class FuncMapContains extends Function2Args {
 	    	int size1 = ((ResultSequence)xObj0).size();
 	    	
 	    	if (size1 != 1) {	    	
-	    	   throw new javax.xml.transform.TransformerException("XPTY0004 : An XPath 3.1 map function 'contains' cannot have its first "
-	    																											              + "argument as an empty "
-	    																											              + "sequence, or a sequence with size greater than one.", srcLocator);
+	    	   throw new TransformerException("XPTY0004 : An XPath 3.1 map function 'contains' cannot have its first "
+	    																											 + "argument as an empty "
+	    																											 + "sequence, or a sequence with size greater than one.", srcLocator);
 	    	}
 	    }
 	    
@@ -97,8 +99,7 @@ public class FuncMapContains extends Function2Args {
 	       xpathMap = (XPathMap)xObj0;
 	    }
 	    else {
-	       throw new javax.xml.transform.TransformerException("XPTY0004 : An XPath 3.1 map function 'contains' first "
-	       		                                                                                           + "argument is not an xdm map.", srcLocator);
+	       throw new TransformerException("XPTY0004 : An XPath 3.1 map function 'contains' first argument is not an xdm map.", srcLocator);
 	    }
 	    
 	    Map<XObject, XObject> nativeMap = xpathMap.getNativeMap();
@@ -106,22 +107,23 @@ public class FuncMapContains extends Function2Args {
 	    Map<XObject, XObject> normalizedMap1 = XslTransformEvaluationHelper.getNormalizedClonedMap(nativeMap);
 	    
 	    if (m_arg1 instanceof LocPathIterator) {
-	       DTMCursorIterator iter1 = null;
+	       DTMCursorIterator dtmCursorIterator = null;
 	       
 	       try {
-	          iter1 = ((LocPathIterator)m_arg1).asIterator(xctxt, sourceNode);
+	          dtmCursorIterator = ((LocPathIterator)m_arg1).asIterator(xctxt, sourceNode);
 	       }
 	       catch (Exception ex) {
-	    	  throw new javax.xml.transform.TransformerException("XPTY0004 : An XPath 3.1 map function 'contains' cannot have its second "
-																													   + "argument as an empty "
-																													   + "sequence.", srcLocator);  
+	    	  throw new TransformerException("XPTY0004 : An XPath 3.1 map function 'contains' cannot have its second "
+																													 + "argument as an empty "
+																													 + "sequence.", srcLocator);  
 	       }
 	       
-	       int nextNode = iter1.nextNode();
+	       int nextNode = dtmCursorIterator.nextNode();
+	       
 	       if (nextNode == DTM.NULL) {
-	    	   throw new javax.xml.transform.TransformerException("XPTY0004 : An XPath 3.1 map function 'contains' cannot have its second "
-																													   + "argument as an empty "
-																													   + "sequence.", srcLocator); 
+	    	   throw new TransformerException("XPTY0004 : An XPath 3.1 map function 'contains' cannot have its second "
+																													  + "argument as an empty "
+																													  + "sequence.", srcLocator); 
 	       }
 	    }
 	    
@@ -131,29 +133,33 @@ public class FuncMapContains extends Function2Args {
         	int size1 = ((ResultSequence)arg1Obj).size(); 
         			
         	if (size1 != 1) {
-        	   throw new javax.xml.transform.TransformerException("XPTY0004 : An XPath 3.1 map function 'contains' cannot have its second "
-																													              + "argument as an empty "
-																													              + "sequence, or sequence with size greater than one.", srcLocator);
+        	   throw new TransformerException("XPTY0004 : An XPath 3.1 map function 'contains' cannot have its second "
+																													  + "argument as an empty "
+																													  + "sequence, or sequence with size greater than one.", srcLocator);
         	}
         }
         else if (arg1Obj instanceof XMLNodeCursorImpl) {
         	int size1 = ((XMLNodeCursorImpl)arg1Obj).getLength();
         			
         	if (size1 != 1) {
-         	   throw new javax.xml.transform.TransformerException("XPTY0004 : An XPath 3.1 map function 'contains' cannot have its second "
- 																													              + "argument as an empty "
- 																													              + "sequence, or sequence with size greater than one.", srcLocator);
+         	   throw new TransformerException("XPTY0004 : An XPath 3.1 map function 'contains' cannot have its second "
+ 																													  + "argument as an empty "
+ 																													  + "sequence, or sequence with size greater than one.", srcLocator);
          	}
         }
 	    	    
 	    if (arg1Obj instanceof XString) {
 	    	String str1 = ((XString)arg1Obj).str();
+	    	
 	    	str1 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str1);
+	    	
 	    	arg1Obj = new XSString(str1);
 		}
 	    else if (arg1Obj instanceof XSString) {
 	    	String str1 = ((XSString)arg1Obj).stringValue();
+	    	
 	    	str1 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str1);
+	    	
 	    	arg1Obj = new XSString(str1);
 		}
 	    else if (arg1Obj instanceof XSUntypedAtomic) {
@@ -161,20 +167,22 @@ public class FuncMapContains extends Function2Args {
 	    }
 	    else if (arg1Obj instanceof XSAnyURI) {
 	       String str1 = ((XSAnyURI)arg1Obj).stringValue();
+	       
 	       str1 = StringUtil.xmlNsSeparatorWhitespaceNormalization(str1);
-		   arg1Obj = new XSString(str1);
+		   
+	       arg1Obj = new XSString(str1);
 	    }
-	    
-	    if (normalizedMap1.get(arg1Obj) != null) {
-	    	result = new XSBoolean(true);	
-	    }
-	    else if (arg1Obj instanceof XSDouble) {
+	    	    
+	    if (arg1Obj instanceof XSDouble) {
 	    	XSDouble xsDouble1 = (XSDouble)arg1Obj;
+	    	
 	    	if (xsDouble1.nan()) {
 	    	   Set<XObject> keySet1 = normalizedMap1.keySet();
 	    	   Iterator<XObject> iter1 = keySet1.iterator();
+	    	   
 	    	   while (iter1.hasNext()) {
 	    		  XObject xObj1 = iter1.next();
+	    		  
 	    		  if ((xObj1 instanceof XSDouble) && ((XSDouble)xObj1).nan()) {
 	    			  result = new XSBoolean(true);
 	    			  
@@ -187,13 +195,17 @@ public class FuncMapContains extends Function2Args {
 	    	   return result;
 	    	}
 	    }
-	    else if (arg1Obj instanceof XSFloat) {
+	    
+	    if (arg1Obj instanceof XSFloat) {
 	    	XSFloat xsFloat1 = (XSFloat)arg1Obj;
+	    	
 	    	if (xsFloat1.nan()) {
 	    	   Set<XObject> keySet1 = normalizedMap1.keySet();
 	    	   Iterator<XObject> iter1 = keySet1.iterator();
+	    	   
 	    	   while (iter1.hasNext()) {
 	    		  XObject xObj1 = iter1.next();
+	    		  
 	    		  if ((xObj1 instanceof XSFloat) && ((XSFloat)xObj1).nan()) {
 	    			  result = new XSBoolean(true);
 	    			  
@@ -206,17 +218,21 @@ public class FuncMapContains extends Function2Args {
 	    	   return result;
 	    	}
 	    }
-	    else if ((arg1Obj instanceof XSDayTimeDuration) || (arg1Obj instanceof XSYearMonthDuration) 
-	    		                                        || (arg1Obj instanceof XSDuration)) {
+	    
+	    if ((arg1Obj instanceof XSDayTimeDuration) || (arg1Obj instanceof XSYearMonthDuration) 
+	    		                                   || (arg1Obj instanceof XSDuration)) {
 	    	XSDuration xsDurationObj1 = (XSDuration)arg1Obj;
 
 	    	Set<XObject> keySet1 = normalizedMap1.keySet();
 	    	Iterator<XObject> iter1 = keySet1.iterator();
+	    	
 	    	while (iter1.hasNext()) {
 	    		XObject xObj1 = iter1.next();
+	    		
 	    		if ((xObj1 instanceof XSDayTimeDuration) || (xObj1 instanceof XSYearMonthDuration) 
 	    				                                 || (xObj1 instanceof XSDuration)) {
 	    			XSDuration xsDurationObj2 = (XSDuration)xObj1;
+	    			
 	    			if (xsDurationObj2.equals(xsDurationObj1)) {
 	    				result = new XSBoolean(true);
 
@@ -228,6 +244,27 @@ public class FuncMapContains extends Function2Args {
 	    	result = new XSBoolean(false);
 
 	    	return result;
+	    }
+	    
+	    if (arg1Obj instanceof XSQName) {
+	    	Set<XObject> keySet1 = normalizedMap1.keySet();
+	    	Iterator<XObject> iter1 = keySet1.iterator();
+	    	
+	    	while (iter1.hasNext()) {
+	    		XObject xObj1 = iter1.next();
+	    		
+	    		if (xObj1 instanceof XSQName) {
+	    			if (((XSQName)xObj1).equals((XSQName)arg1Obj)) {
+	    				result = new XSBoolean(true);
+	    				
+	    				return result;
+	    			}
+	    		}
+	    	}	    	
+	    }
+	    
+	    if (normalizedMap1.containsKey(arg1Obj)) {
+	    	result = new XSBoolean(true);	
 	    }
 	    else {
 	    	result = new XSBoolean(false);	

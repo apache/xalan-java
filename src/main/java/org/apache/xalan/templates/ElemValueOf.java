@@ -396,10 +396,14 @@ public class ElemValueOf extends ElemTemplateElement {
     
     final int sourceNode = xctxt.getCurrentNode();
     
+    List<XMLNSDecl> prefixTable = XslTransformEvaluationHelper.getXSLNsPrefixTable(xctxt);
+    
     if (m_useWhen != null) {
     	boolean result1 = isXPathExpressionStatic(m_useWhen.getExpression());
+    	
     	if (result1) {
     		XObject useWhenResult = m_useWhen.execute(xctxt, sourceNode, xctxt.getNamespaceContext());
+    		
     		if (!useWhenResult.bool()) {
     			return;
     		}
@@ -437,6 +441,7 @@ public class ElemValueOf extends ElemTemplateElement {
         xctxt.pushCurrentNodeAndExpression(current, current);
         
         String separatorStrValue = null;
+        
         if (m_separator != null) {
            separatorStrValue = m_separator.evaluate(xctxt, current, this);
         }
@@ -451,6 +456,7 @@ public class ElemValueOf extends ElemTemplateElement {
           
           if (m_selectExpression != null) {        	  
         	 Node childNode = getFirstChild();
+        	 
         	 if (childNode != null) {
                 throw new TransformerException("XTSE0870 : An XSL 'value-of' instruction cannot have both a "
                 		                                    + "'select' attribute and non-empty content.", srcLocator);
@@ -471,10 +477,10 @@ public class ElemValueOf extends ElemTemplateElement {
         	  LocPathIterator locPathIterator = (LocPathIterator)expr;
         	  
         	  try {
-        		  DTMCursorIterator dtmIter = locPathIterator.asIterator(xctxt, current);
+        		  DTMCursorIterator dtmCursorIterator = locPathIterator.asIterator(xctxt, current);
         		  
         		  // If a non-empty node exists, return true else return false
-        		  if (dtmIter.nextNode() != DTM.NULL) {
+        		  if (dtmCursorIterator.nextNode() != DTM.NULL) {
         			  (new XString("true")).dispatchCharactersEvents(rth);
         		  }
         		  else {
@@ -500,13 +506,39 @@ public class ElemValueOf extends ElemTemplateElement {
           {
               XObject xpath3ContextItem = xctxt.getXPath3ContextItem();
               
-              if (m_isDot && xpath3ContextItem != null) {                  
-                  String strValue = XslTransformEvaluationHelper.getStrVal(xpath3ContextItem);
-                  if (separatorStrValue != null) {
-                	 strValue = strValue.replace(" ", separatorStrValue);
-                  }
-                  
-                  (new XString(strValue)).dispatchCharactersEvents(rth);
+              if (m_isDot && xpath3ContextItem != null) {                                                	  
+            	  String strValue = null;
+            	  
+            	  if (!(xpath3ContextItem instanceof XSQName)) {
+            		 strValue = XslTransformEvaluationHelper.getStrVal(xpath3ContextItem);
+            		 
+            		 if (separatorStrValue != null) {
+                    	strValue = strValue.replace(" ", separatorStrValue);
+                     }
+            	  }
+            	  else {
+            		  XSQName xsQname = (XSQName)xpath3ContextItem;
+
+            		  String localPart = xsQname.getLocalPart();
+            		  String prefix = xsQname.getPrefix();
+            		  String nsUri = xsQname.getNamespaceUri();
+
+            		  if (prefix == null) {
+            			  prefix = XslTransformEvaluationHelper.getPrefixFromNsUri(nsUri, prefixTable);
+
+            			  if (prefix != null) {
+            				  strValue = (prefix + ":" + localPart);
+            			  }
+            			  else {
+            				  strValue = localPart;
+            			  }
+            		  }
+            		  else {
+            			  strValue = (prefix + ":" + localPart);  
+            		  }
+            	  }
+            	  
+            	  (new XString(strValue)).dispatchCharactersEvents(rth);
               }
               else {
                   if (expr instanceof XSL3ConstructorOrExtensionFunction) {
@@ -539,6 +571,7 @@ public class ElemValueOf extends ElemTemplateElement {
                     		  XSQName xsQName = (XSQName)evalResult;
                     		  String nsPrefix = xsQName.getPrefix();
                     		  String strValue = null;
+                    		  
                     		  if ((nsPrefix != null) && !"".equals(nsPrefix)) {
                     			 strValue = nsPrefix + ":" + xsQName.getLocalPart(); 
                     		  }
@@ -552,9 +585,11 @@ public class ElemValueOf extends ElemTemplateElement {
                     		  ResultSequence rSeq = (ResultSequence)evalResult;
                     		  int rSeqLength = rSeq.size();
                     		  StringBuffer strBuff = new StringBuffer(); 
+                    		  
                     		  for (int idx = 0; idx < rSeqLength; idx++) {
                     			 XObject xObj1 = rSeq.item(idx);
                     			 String strValue = XslTransformEvaluationHelper.getStrVal(xObj1);                    			                     			 
+                    			 
                     			 if (idx < (rSeqLength - 1)) {
                     				if (separatorStrValue == null) {
                     				   strBuff.append(strValue + " ");
@@ -575,6 +610,7 @@ public class ElemValueOf extends ElemTemplateElement {
                     	  else {
                     		  String strValue = XslTransformEvaluationHelper.getStrVal(evalResult);                                                       
                     		  strValue = preProcessStrBeforeXslSerialization(strValue);                    		  
+                    		  
                     		  if (separatorStrValue != null) {
                     			 strValue = strValue.replace(" ", separatorStrValue); 
                     		  }
@@ -592,6 +628,7 @@ public class ElemValueOf extends ElemTemplateElement {
                       if (evalResult instanceof XSQName) {
                     	 XSQName xsQName = (XSQName)evalResult;
                     	 String localPart = xsQName.getLocalPart();
+                    	 
                     	 if ((Constants.ANONYMOUS_FUNCTION).equals(localPart)) {
                     		 evalResult = new ResultSequence(); 
                     	 }
@@ -603,6 +640,7 @@ public class ElemValueOf extends ElemTemplateElement {
                     		 XSQName xsQname = (XSQName)evalResult;
                     		 String localName = xsQname.getLocalPart();
                     		 String prefix = xsQname.getPrefix();
+                    		 
                     		 if ((prefix != null) && !"".equals(prefix)) {
                     			strValue = prefix + ":" + localName; 
                     		 }
@@ -616,29 +654,34 @@ public class ElemValueOf extends ElemTemplateElement {
                       }                                            
                       else if (evalResult instanceof XMLNodeCursorImpl) {
                     	  XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)evalResult;
-                    	  DTMCursorIterator dtmCursorIter = xmlNodeCursorImpl.iterRaw();
-                    	  int nextNode;
+                    	  
+                    	  DTMCursorIterator dtmCursorIterator = xmlNodeCursorImpl.iterRaw();
+                    	  
+                    	  int nextNode = DTM.NULL;
+                    	  
                     	  StringBuffer strBuffer = new StringBuffer();
-                    	  while ((nextNode = dtmCursorIter.nextNode()) != DTM.NULL) {
-                    		  XMLNodeCursorImpl node = new XMLNodeCursorImpl(nextNode, xctxt);
-                    		  strBuffer.append(node.str() + " ");
+                    	  
+                    	  while ((nextNode = dtmCursorIterator.nextNode()) != DTM.NULL) {
+                    		  XMLNodeCursorImpl xmlNodeCursorImpl1 = new XMLNodeCursorImpl(nextNode, xctxt);
+                    		  strBuffer.append(xmlNodeCursorImpl1.str() + " ");
                     	  }
                     	  
                     	  strValue = (strBuffer.toString()).trim(); 
                       }
                       else if (evalResult instanceof ResultSequence) {
-                    	  strValue = getEffectiveSequenceStrValue((ResultSequence)evalResult, separatorStrValue);
+                    	  strValue = getEffectiveSequenceStrValue((ResultSequence)evalResult, separatorStrValue, prefixTable);
                       }
                       else if (evalResult instanceof XPathArray) {
                     	  XPathArray xpathArr = (XPathArray)evalResult;
                     	  List<XObject> nativeArr = xpathArr.getNativeArray();
 
                     	  ResultSequence rSeq = new ResultSequence();
+                    	  
                     	  for (int idx = 0; idx < nativeArr.size(); idx++) {                           
                     		  rSeq.add(nativeArr.get(idx));
                     	  }
 
-                    	  strValue = getEffectiveSequenceStrValue(rSeq, separatorStrValue);
+                    	  strValue = getEffectiveSequenceStrValue(rSeq, separatorStrValue, prefixTable);
                       }
                       else if (evalResult instanceof XPathMap) {                    	                      	  
                     	  String xpathPatternStr = m_selectExpression.getPatternString();
@@ -670,10 +713,12 @@ public class ElemValueOf extends ElemTemplateElement {
                       XObject evalResult = ((Variable)expr).execute(xctxt);
                       
                       String strValue = null;                      
+                      
                       if (evalResult instanceof XSQName) {
                     	  XSQName xsQName = (XSQName)evalResult;
                     	  String prfxStr = xsQName.getPrefix();
                     	  String localStr = xsQName.getLocalPart();
+                    	  
                     	  if ((prfxStr != null) && !"".equals(prfxStr)) {
                     		 strValue = prfxStr + ":" + localStr;   
                     	  }
@@ -693,11 +738,12 @@ public class ElemValueOf extends ElemTemplateElement {
                     	 List<XObject> nativeArr = xpathArr.getNativeArray();                    	                          
                          
                          ResultSequence rSeq = new ResultSequence();
+                         
                          for (int idx = 0; idx < nativeArr.size(); idx++) {                           
                         	rSeq.add(nativeArr.get(idx));
                          }
                          
-                         strValue = getEffectiveSequenceStrValue(rSeq, separatorStrValue);
+                         strValue = getEffectiveSequenceStrValue(rSeq, separatorStrValue, prefixTable);
                       }
                       else if (evalResult instanceof XPathMap) {                    	 
                     	  String xpathPatternStr = m_selectExpression.getPatternString();
@@ -717,6 +763,7 @@ public class ElemValueOf extends ElemTemplateElement {
                       }
                       else if (evalResult instanceof XNumber) {
                     	 XNumber xNumber = (XNumber)evalResult;
+                    	 
                     	 if (xNumber.isXsInteger()) {
                     		XSInteger xsInteger = xNumber.getXsInteger();
                     		strValue = xsInteger.stringValue(); 
@@ -734,20 +781,26 @@ public class ElemValueOf extends ElemTemplateElement {
                     	 }
                       }
                       else if (evalResult instanceof ResultSequence) {
-                    	 strValue = getEffectiveSequenceStrValue((ResultSequence)evalResult, separatorStrValue); 
+                    	 strValue = getEffectiveSequenceStrValue((ResultSequence)evalResult, separatorStrValue, prefixTable); 
                       }                      
                       else if (evalResult instanceof XMLNodeCursorImpl) {                    	  
                     	  XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)evalResult;
-                    	  DTMCursorIterator iter = xmlNodeCursorImpl.iterRaw();                    	  
+                    	  
+                    	  DTMCursorIterator dtmCursorIterator = xmlNodeCursorImpl.iterRaw();                    	  
+                    	  
                     	  StringBuffer strBuff = new StringBuffer();
-                    	  int nextNode;
-                    	  while ((nextNode = iter.nextNode()) != DTM.NULL) {
-                    		  XMLNodeCursorImpl nodeImpl = new XMLNodeCursorImpl(nextNode, xctxt);
-                    		  String nodeStrValue = nodeImpl.str();
+                    	  
+                    	  int nextNode = DTM.NULL;
+                    	  
+                    	  while ((nextNode = dtmCursorIterator.nextNode()) != DTM.NULL) {
+                    		  XMLNodeCursorImpl xmlNodeCursorImpl1 = new XMLNodeCursorImpl(nextNode, xctxt);
+                    		  
+                    		  String nodeStrValue = xmlNodeCursorImpl1.str();
                     		  strBuff.append(nodeStrValue + " ");
                     	  }
 
                     	  strValue = strBuff.toString();
+                    	  
                     	  if (strValue.length() > 1) {
                     		 strValue = strValue.substring(0, strValue.length() - 1); 
                     	  }
@@ -768,9 +821,11 @@ public class ElemValueOf extends ElemTemplateElement {
                   }
                   else if (expr instanceof XPathOperator) {
                 	 XObject evalResult = expr.execute(xctxt);
+                	 
                 	 if (evalResult instanceof XString) {
                 		XString xString = (XString)evalResult;
                 		String str1 = xString.str();
+                		
                 		if (str1.contains("{" + Constants.XSL_ERROR_NAMESACE + "}")) {
                 			String prefix = XslTransformEvaluationHelper.getPrefixFromNsUri(Constants.XSL_ERROR_NAMESACE, 
                 					                                                                            (List<XMLNSDecl>)(this.getPrefixTable()));
@@ -797,7 +852,7 @@ public class ElemValueOf extends ElemTemplateElement {
                 		 strValue = xsDateTime.stringValue();
                 	 } 
                 	 else if (evalResult instanceof ResultSequence) {                         
-                         strValue = getEffectiveSequenceStrValue((ResultSequence)evalResult, separatorStrValue);
+                         strValue = getEffectiveSequenceStrValue((ResultSequence)evalResult, separatorStrValue, prefixTable);
                      }
                 	 else if (evalResult instanceof XMLNodeCursorImpl) {
                 		 XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)evalResult;                		 
@@ -847,29 +902,34 @@ public class ElemValueOf extends ElemTemplateElement {
                      Function func = locPathIterator.getFuncExpr();
                      XPathDynamicFunctionCall dfc = locPathIterator.getDynamicFuncCallExpr();
                      
-                     DTMCursorIterator dtmIter = null;
+                     DTMCursorIterator dtmCursorIterator = null;
+                     
                      boolean isLocPathIterOk = true;
+                     
                      try {
-                        dtmIter = locPathIterator.asIterator(xctxt, current);
+                        dtmCursorIterator = locPathIterator.asIterator(xctxt, current);
                      }
                      catch (Exception ex) {
                     	isLocPathIterOk = false;
                      }
                      
-                     if ((dtmIter != null) && isLocPathIterOk) {                        
+                     if ((dtmCursorIterator != null) && isLocPathIterOk) {                        
                         StringBuffer strBuff = new StringBuffer();
-                        int nextNode;
-                        while ((nextNode = dtmIter.nextNode()) != DTM.NULL)
-                        {
-                           XMLNodeCursorImpl xdmNodeObj = new XMLNodeCursorImpl(nextNode, xctxt);
+                        
+                        int nextNode = DTM.NULL;
+                        
+                        while ((nextNode = dtmCursorIterator.nextNode()) != DTM.NULL) {
+                           XMLNodeCursorImpl xmlNodeCursorImpl = new XMLNodeCursorImpl(nextNode, xctxt);
                            String resultStr = "";
+                           
                            if (func != null) {
-                        	  // Evaluate an XPath expression like /a/b/funcCall(..).
-                        	  // Find one result item for a sequence of items.
+                        	   // Evaluate an XPath expression like /a/b/funcCall(..).
+                        	   // Find one result item for a sequence of items.
+                        	   
                         	   try {
                         		   xctxt.pushCurrentNode(nextNode);
-                        		   XObject evalResult = evaluateXPathSuffixFunction(xctxt, srcLocator, func, xdmNodeObj);
-                        		   
+                        		   XObject evalResult = evaluateXPathSuffixFunction(xctxt, srcLocator, func, xmlNodeCursorImpl);
+
                         		   resultStr = XslTransformEvaluationHelper.getStrVal(evalResult);
                         	   }
                         	   finally {
@@ -879,9 +939,10 @@ public class ElemValueOf extends ElemTemplateElement {
                            else if (dfc != null) {
                         	   // Evaluate an XPath expression like /a/b/$funcCall(..).
                         	   // Find one result item for a sequence of items.
-                               try {
+                               
+                        	   try {
                             	  xctxt.pushCurrentNode(nextNode);
-                        	      XObject evalResult = evaluateXPathSuffixDfc(xctxt, dfc, xdmNodeObj);
+                        	      XObject evalResult = evaluateXPathSuffixDfc(xctxt, dfc, xmlNodeCursorImpl);
                         	      
                                   resultStr = XslTransformEvaluationHelper.getStrVal(evalResult);
                                }
@@ -890,15 +951,17 @@ public class ElemValueOf extends ElemTemplateElement {
                                }
                            }
                            else {
-                              resultStr = xdmNodeObj.str();
+                              resultStr = xmlNodeCursorImpl.str();
                            }
                            
                            strBuff.append(resultStr + " ");
                         }
                         
                         String nodeSetStrValue = strBuff.toString();                                                
+                        
                         if (nodeSetStrValue.length() > 1) {
                         	nodeSetStrValue = nodeSetStrValue.substring(0, nodeSetStrValue.length() - 1);
+                        	
                         	if (separatorStrValue != null) {
                         	   nodeSetStrValue = nodeSetStrValue.replace(" ", separatorStrValue);
                         	}
@@ -920,9 +983,7 @@ public class ElemValueOf extends ElemTemplateElement {
                             
                            String varRefXPathExprStr = "$" + xpathPatternStr.substring(1, xpathPatternStr.indexOf('['));
                            String xpathIndexExprStr = xpathPatternStr.substring(xpathPatternStr.indexOf('[') + 1, 
-                                                                                                   xpathPatternStr.indexOf(']'));
-                           
-                           List<XMLNSDecl> prefixTable = XslTransformEvaluationHelper.getXSLNsPrefixTable(xctxt);
+                                                                                                   xpathPatternStr.indexOf(']'));                           
                            
                            // Evaluate the, variable reference XPath expression
                            if (prefixTable != null) {
@@ -960,6 +1021,7 @@ public class ElemValueOf extends ElemTemplateElement {
                               if (seqIndexEvalResult instanceof XNumber) {
                                  double indexValDbl = ((XNumber)seqIndexEvalResult).num();
                                  int indexValInt = (int)indexValDbl;
+                                 
                                  if ((indexValDbl == indexValInt) && (indexValInt > 0)) {
                                     XObject evalResult = resultSeq.item(indexValInt - 1);
                                     String strValue = XslTransformEvaluationHelper.getStrVal(evalResult);
@@ -979,6 +1041,7 @@ public class ElemValueOf extends ElemTemplateElement {
                                  String indexStrVal = ((XSNumericType)seqIndexEvalResult).stringValue();
                                  double indexValDbl = (Double.valueOf(indexStrVal)).doubleValue();
                                  int indexValInt = (int)indexValDbl;
+                                 
                                  if ((indexValDbl == indexValInt) && (indexValInt > 0)) {
                                 	 XObject evalResult = resultSeq.item(indexValInt - 1);
                                 	 String strValue = XslTransformEvaluationHelper.getStrVal(evalResult);
@@ -1010,29 +1073,27 @@ public class ElemValueOf extends ElemTemplateElement {
                             */
                         	
                            int idx = xpathPatternStr.indexOf('[');
+                           
                            if (idx > -1) {
                         	   String prefix1 = xpathPatternStr.substring(0, idx);
                         	   String suffix1 = null;
+                        	   
                         	   if (idx > 0) {
                         	      suffix1 = xpathPatternStr.substring(idx);
-                        	   }
-
-                        	   ElemTemplateElement elemTemplateElement = (ElemTemplateElement)xctxt.getNamespaceContext();
-                        	   List<XMLNSDecl> prefixTable = null;
-                        	   if (elemTemplateElement != null) {
-                        		   prefixTable = (List<XMLNSDecl>)elemTemplateElement.getPrefixTable();
-                        	   }
+                        	   }                        	  
 
                         	   if (prefixTable != null) {
                         		   prefix1 = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(prefix1, prefixTable);
                         	   }
 
                         	   XPath xpathObj = new XPath(prefix1, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
+                        	   
                         	   if (m_vars != null) {
                         		  xpathObj.fixupVariables(m_vars, m_globals_size);                            
                         	   }
 
                         	   XObject prefixEvalResult = xpathObj.execute(xctxt, xctxt.getCurrentNode(), xctxt.getNamespaceContext());
+                        	   
                         	   if (prefixEvalResult instanceof XPath3NamedFunctionReference) {
                         		   XPath3NamedFunctionReference xpathNamedFunctionReference = (XPath3NamedFunctionReference)prefixEvalResult;                        		   
                         		   ResultSequence rSeq = new ResultSequence();
@@ -1048,8 +1109,10 @@ public class ElemValueOf extends ElemTemplateElement {
                         			   String a1 = null;
                         			   String[] b1 = null;
                         			   String c1 = null;
+                        			   
                         			   if ((i > -1) && (j > -1) && (i < j)) {
                         				   String str1 = suffix1.substring(0, i);
+                        				   
                         				   if (str1.startsWith("[") && str1.endsWith("]")) {
                         					   int strLen1 = str1.length();
                         					   a1 = str1.substring(1, strLen1 - 1);
@@ -1058,6 +1121,7 @@ public class ElemValueOf extends ElemTemplateElement {
                         				   String str2 = suffix1.substring(i + 1, j);
                         				   b1 = str2.split(",");                        				   
                         				   String str3 = suffix1.substring(j + 1);
+                        				   
                         				   if (str3.startsWith("[") && str3.endsWith("]")) {
                         					   int strLen3 = str3.length();
                         					   c1 = str3.substring(1, strLen3 - 1);
@@ -1065,7 +1129,8 @@ public class ElemValueOf extends ElemTemplateElement {
                         			   }
                         			   
                         			   XPath xpath = new XPath(a1, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
-        							   if (m_vars != null) {
+        							   
+                        			   if (m_vars != null) {
         								   xpath.fixupVariables(m_vars, m_globals_size);                            
         							   }
 
@@ -1076,12 +1141,16 @@ public class ElemValueOf extends ElemTemplateElement {
                         			   if ((xObj != null) && (xObj instanceof XPath3NamedFunctionReference)) {
                         				   XPath3NamedFunctionReference xpathNamedFunctionReference = (XPath3NamedFunctionReference)xObj;
                         				   ElemFunction elemFunction = xpathNamedFunctionReference.getXslStylesheetFunction();
+                        				   
                         				   if (elemFunction != null) {
                         					   int argCount = b1.length; 
+                        					   
                         					   if (elemFunction.getArity() == argCount) {
                         						   ResultSequence argResultSeq = new ResultSequence();
+                        						   
                         						   for (int idx2 = 0; idx2 < argCount; idx2++) {
                         							   XPath argXpathObj = new XPath(b1[idx2], srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
+                        							   
                         							   if (m_vars != null) {
                         								   argXpathObj.fixupVariables(m_vars, m_globals_size);                            
                         							   }
@@ -1091,15 +1160,18 @@ public class ElemValueOf extends ElemTemplateElement {
                         						   }
 
                         						   XObject xslFuncEvalResult = elemFunction.evaluateXslFunction(transformer, argResultSeq);
+                        						   
                         						   if (xslFuncEvalResult instanceof ResultSequence) {
                         							   ResultSequence rSeq2 = (ResultSequence)xslFuncEvalResult;
                         							   xpath = new XPath(c1, srcLocator, xctxt.getNamespaceContext(), XPath.SELECT, null);
+                        							   
                         							   if (m_vars != null) {
                         								   xpath.fixupVariables(m_vars, m_globals_size);                            
                         							   }
 
                         							   XObject cXObj = xpath.execute(xctxt, xctxt.getCurrentNode(), xctxt.getNamespaceContext());
                         							   Integer cInt = Integer.valueOf(XslTransformEvaluationHelper.getStrVal(cXObj));
+                        							   
                         							   if (cInt > 0) {
                         								   xslFuncEvalResult = rSeq2.item(cInt - 1); 
                         							   }
@@ -1148,10 +1220,12 @@ public class ElemValueOf extends ElemTemplateElement {
                 	  XString xStr = (XString)expr;
                 	  String strValue = xStr.str();
                 	  String xpathPatternStr = m_selectExpression.getPatternString();
+                	  
                 	  if ("''''".equals(xpathPatternStr) && "".equals(strValue)) {
                 		  // An XSL stylesheet has an effective character value ' (which in 
                 		  // escaped form is '' and lexically specified with XPath expression 
                 		  // string as '''') that needs to be emitted to stylesheet's result.
+                		  
                 		  XString xStr2 = new XString("'");
                 		  xStr2.executeCharsToContentHandler(xctxt, rth);
                 	  }
@@ -1170,17 +1244,21 @@ public class ElemValueOf extends ElemTemplateElement {
                 		  ResultSequence rSeq = (ResultSequence)evalResult;
                 		  int rSeqLngth = rSeq.size();
                 		  StringBuffer strBuff = new StringBuffer();
+                		  
                 		  for (int idx = 0; idx < rSeqLngth; idx++) {
                 			  XObject xObj = rSeq.item(idx);
                 			  String str1 = null;
+                			  
                 			  if (xObj instanceof ResultSequence) {
                 				  ResultSequence seq1 = (ResultSequence)xObj;
+                				  
                 				  if (seq1.size() > 0) {
                 					  str1 = seq1.str(); 
                 				  }
                 			  }
                 			  else if (xObj instanceof XMLNodeCursorImpl) {
                 				  XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)xObj;
+                				  
                 				  if (xmlNodeCursorImpl.getLength() > 0) {
                 					  str1 = xmlNodeCursorImpl.str();  
                 				  }
@@ -1285,36 +1363,70 @@ public class ElemValueOf extends ElemTemplateElement {
   }
   
   /**
-   * Get an effective string value of sequence to be emitted,
-   * considering xsl:value-of element's separator attribute if 
-   * available.
+   * Method definition, to get an xdm sequence's string value 
+   * to be returned as xsl:value-of instruction's result.
+   * 
+   * @param rSeq                        The supplied xdm sequence
+   * @param separatorStrValue           An xsl:value-of instruction's
+   *                                    result separator string value.
+   * @param prefixTable                 Xalan-J's XSL namespace prefix table
+   * @return                            A string value
    */
-  private String getEffectiveSequenceStrValue(ResultSequence seq, String separatorStrValue) {	
+  private String getEffectiveSequenceStrValue(ResultSequence rSeq, String separatorStrValue, 
+		                                                                                   List<XMLNSDecl> prefixTable) {	
 		  
-    String result = null;	  
+	  String result = null;	  
+
+	  StringBuffer strBuff = new StringBuffer();
 	  
-	StringBuffer strBuff = new StringBuffer();
-	int size1 = seq.size();
-	for (int idx = 0; idx < size1; idx++) {
-	   XObject xObj = seq.item(idx);
-	   String str1 = XslTransformEvaluationHelper.getStrVal(xObj);
-	   if (idx < (size1 - 1)) {
-		   if (separatorStrValue != null) {
-			  strBuff.append(str1 + separatorStrValue);
-		   }
-		   else {
-			  strBuff.append(str1 + " ");
-		   }
-	   }
-	   else {
-		   strBuff.append(str1);
-	   }
-	}
-	
-	result = strBuff.toString(); 
-	
-	return result;
-	
+	  int size1 = rSeq.size();
+
+	  for (int idx = 0; idx < size1; idx++) {
+		  XObject xObj = rSeq.item(idx);
+
+		  String strValue = null;
+
+		  if (!(xObj instanceof XSQName)) {
+			  strValue = XslTransformEvaluationHelper.getStrVal(xObj);			  
+		  }
+		  else {
+			  XSQName xsQname = (XSQName)xObj;
+
+			  String localPart = xsQname.getLocalPart();
+			  String prefix = xsQname.getPrefix();
+			  String nsUri = xsQname.getNamespaceUri();
+
+			  if (prefix == null) {
+				  prefix = XslTransformEvaluationHelper.getPrefixFromNsUri(nsUri, prefixTable);
+
+				  if (prefix != null) {
+					  strValue = (prefix + ":" + localPart);
+				  }
+				  else {
+					  strValue = localPart;
+				  }
+			  }
+			  else {
+				  strValue = (prefix + ":" + localPart);  
+			  }
+		  }
+
+		  if (idx < (size1 - 1)) {
+			  if (separatorStrValue != null) {
+				  strBuff.append(strValue + separatorStrValue);
+			  }
+			  else {
+				  strBuff.append(strValue + " ");
+			  }
+		  }
+		  else {
+			  strBuff.append(strValue);
+		  }
+	  }
+
+	  result = strBuff.toString(); 
+
+	  return result;	
   }
   
   /**
@@ -1335,11 +1447,14 @@ public class ElemValueOf extends ElemTemplateElement {
 		  Node docNode = dtm.getNode(rtfNodeHandle);
 		  NodeList nodeList = docNode.getChildNodes();
 		  String nodeStrVal = null;
+		  
 		  if ((nodeList != null) && (nodeList.getLength() > 1)) {
 			  int size1 = nodeList.getLength();
+			  
 			  for (int idx = 0; idx < size1; idx++) {
 				  Node node = nodeList.item(idx);
 				  String str1 = node.getTextContent();
+				  
 				  if (idx < (size1 - 1)) {
 					  if (separatorStrValue != null) {
 						  strBuff.append(str1 + separatorStrValue);
@@ -1357,6 +1472,7 @@ public class ElemValueOf extends ElemTemplateElement {
 		  }
 		  else {		  
 			  nodeStrVal = (dtm.getStringValue(rtfNodeHandle)).toString();			  
+			  
 			  if (separatorStrValue != null) {
 				  nodeStrVal = nodeStrVal.replace(" ", separatorStrValue);  
 			  }
@@ -1389,8 +1505,10 @@ public class ElemValueOf extends ElemTemplateElement {
 			  nodeStrVal = nodeStrVal.replace(" ", separatorStrValue);
 			  nodeStrVal = nodeStrVal.substring(0, (nodeStrVal.length() - 1));
 			  String rTrimmedSeparator = StringUtil.strRtrim(separatorStrValue);
+			  
 			  if (!separatorStrValue.equals(rTrimmedSeparator)) {
 				  int lIdx = nodeStrVal.lastIndexOf(rTrimmedSeparator);
+				  
 				  if (lIdx > 0) {
 					  nodeStrVal = nodeStrVal.substring(0, lIdx);
 				  } 

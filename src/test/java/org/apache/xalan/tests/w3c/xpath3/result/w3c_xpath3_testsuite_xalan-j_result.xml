@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<testResult dateTime="2026-12-27T14:21:06Z" desc="W3C XPath 3.1 test suite results" fail="1665" pass="13745" run="15410" skipped="26" success="89.2%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
+<testResult dateTime="2026-12-29T16:24:45Z" desc="W3C XPath 3.1 test suite results" fail="1651" pass="13757" run="15408" skipped="26" success="89.28%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
   <array>
     <array-append fail="0" pass="8" run="8" success="100.0%"/>
     <array-filter fail="0" pass="12" run="12" success="100.0%"/>
@@ -109,10 +109,10 @@
     <map-for-each fail="0" pass="16" run="16" success="100.0%"/>
     <map-get fail="0" pass="32" run="32" success="100.0%"/>
     <map-keys fail="0" pass="14" run="14" success="100.0%"/>
-    <map-merge fail="7" pass="25" run="32" success="78.12%"/>
-    <map-put fail="6" pass="13" run="19" success="68.42%"/>
-    <map-remove fail="6" pass="12" run="18" success="66.67%"/>
-    <map-size fail="2" pass="13" run="15" success="86.67%"/>
+    <map-merge fail="2" pass="29" run="31" success="93.55%"/>
+    <map-put fail="4" pass="14" run="18" success="77.78%"/>
+    <map-remove fail="0" pass="18" run="18" success="100.0%"/>
+    <map-size fail="1" pass="14" run="15" success="93.33%"/>
   </map>
   <math>
     <math-acos fail="0" pass="9" run="9" success="100.0%"/>
