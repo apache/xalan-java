@@ -19,6 +19,8 @@ package org.apache.xpath.objects;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.xml.transform.TransformerException;
+
 import org.apache.xalan.xslt.util.XslTransformEvaluationHelper;
 
 import xml.xpath31.processor.types.XSAnyType;
@@ -129,10 +131,11 @@ public class XPathArray extends XObject {
     * Method definition, to atomize an xdm array, 
     * to an xdm sequence.
     * 
-    * @return		              An xdm sequence, which is the 
-    *                             result of atomizing an xdm array.		
+    * @return                           An xdm sequence, which is the 
+    *                                   result of atomizing an xdm array.
+    * @throws TransformerException
     */
-   public ResultSequence atomize() {
+   public ResultSequence atomize() throws TransformerException {
 	   
 	   ResultSequence result = new ResultSequence();
 	   
@@ -166,6 +169,9 @@ public class XPathArray extends XObject {
 	        	  result.add(xObj);
 		      }
 	       }
+		   else if (arrItem1 instanceof XPathMap) {
+			  throw new TransformerException("FOTY0013 : An xdm map value cannot be atomized.");  
+		   }
 	       else {
 		      result.add(arrItem1);
 	       }

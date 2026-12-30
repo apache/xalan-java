@@ -101,18 +101,21 @@ public class FuncData extends FunctionDef1Arg
           // An XPath 3.1 function fn:data has been called with no arguments
          
     	  XObject xpath3ContextItem = xctxt.getXPath3ContextItem();
-         
-         if (xpath3ContextItem != null) {
-            argObj = xpath3ContextItem;
-            
-            if (argObj instanceof XPathInlineFunction) {
-      		   throw new TransformerException("FOTY0013 : An XPath 3.1 function call 'data' has an argument from context as function type, "
-      		  																													           + "that cannot be atomized.", srcLocator); 
-      	    }
-         }
-         else if (sourceNode != DTM.NULL) {
-            argObj = new XMLNodeCursorImpl(sourceNode, xctxt); 
-         }
+
+    	  if (xpath3ContextItem != null) {
+    		  argObj = xpath3ContextItem;
+
+    		  if ((argObj instanceof XPathInlineFunction) || (argObj instanceof XPath3NamedFunctionReference)) {
+    			  throw new TransformerException("FOTY0013 : An XPath 3.1 function call 'data' has an argument from context as function type, "
+    					                                                                                                                      + "that cannot be atomized.", srcLocator); 
+    		  }
+    	  }
+    	  else if (sourceNode != DTM.NULL) {
+    		  argObj = new XMLNodeCursorImpl(sourceNode, xctxt); 
+    	  }
+    	  else {
+    		  throw new TransformerException("XPDY0002 : An XPath 3.1 function call 'data' has no argument, and an XPath context item is absent.", srcLocator); 
+    	  }
       }
       else {
          // An explicit argument was provided, to the fn:data 

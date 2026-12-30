@@ -34,6 +34,7 @@ import org.apache.xalan.processor.StylesheetHandler;
 import org.apache.xalan.res.XSLMessages;
 import org.apache.xalan.templates.Constants;
 import org.apache.xalan.templates.ElemCopyOf;
+import org.apache.xalan.templates.ElemTemplateElement;
 import org.apache.xalan.templates.StylesheetRoot;
 import org.apache.xalan.templates.XMLNSDecl;
 import org.apache.xalan.xslt.util.FunctionUtil;
@@ -47,6 +48,7 @@ import org.apache.xerces.xs.XSTypeDefinition;
 import org.apache.xml.dtm.DTM;
 import org.apache.xml.dtm.DTMCursorIterator;
 import org.apache.xml.utils.PrefixResolver;
+import org.apache.xml.utils.PrefixResolverDefault;
 import org.apache.xml.utils.SAXSourceLocator;
 import org.apache.xpath.axes.LocPathIterator;
 import org.apache.xpath.axes.SelfIteratorNoPredicate;
@@ -246,30 +248,60 @@ public class XPath implements Serializable, ExpressionOwner
 
 	  if (SELECT == type) {
 		  parser.initXPath(compiler, exprString, prefixResolver, false);
+		  
 		  m_arrowop_remaining_xpath_expr_str = parser.getArrowOpRemainingXPathExprStr();
 		  
 		  XPathExprFunctionSuffix xpathExprFunctionSuffix = parser.getXPathExprFunctionSuffix();
+		  
 		  if (xpathExprFunctionSuffix != null) {
 			  parser = new XPathParser(errorListener, locator);
+			  
 			  compiler = new Compiler(errorListener, locator, m_funcTable);
+			  
 			  String xpathOneExprStr = xpathExprFunctionSuffix.getXPathOneStr();    	     	 
+			  
 			  parser.initXPath(compiler, xpathOneExprStr, prefixResolver, false);
+			  
 			  Expression expr1 = compiler.compile(0);
 
 			  parser = new XPathParser(errorListener, locator);
+			  
 			  compiler = new Compiler(errorListener, locator, m_funcTable);
+			  
 			  String xpathTwoExprStr = xpathExprFunctionSuffix.getXPathTwoStr();    	 
-			  if (xpathTwoExprStr.contains(":")) {  		 
-				  StylesheetHandler stylesheetHandler = (StylesheetHandler)prefixResolver;    		 
-				  Hashtable nsUriTable = stylesheetHandler.getNamespaceUriTable();
-				  Enumeration nsUriTableKeys = nsUriTable.keys();
-				  while (nsUriTableKeys.hasMoreElements()) {
-					  String key = (nsUriTableKeys.nextElement()).toString();
-					  String value = (nsUriTable.get(key)).toString();
-					  xpathTwoExprStr = xpathTwoExprStr.replace(key, value);
+			  
+			  if (xpathTwoExprStr.contains(":")) {  		 				  				  
+				  if (prefixResolver instanceof ElemTemplateElement) {
+					 ElemTemplateElement elemTemplateElement = (ElemTemplateElement)prefixResolver;
+					 List<XMLNSDecl> prefixTable = elemTemplateElement.getPrefixTable();
+					 
+					 if (prefixTable != null) {
+						xpathTwoExprStr = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(exprString, prefixTable);						
+					 }
+				  }
+				  else if (prefixResolver instanceof PrefixResolverDefault) {
+					 PrefixResolverDefault prefixResolverDefault = (PrefixResolverDefault)prefixResolver;
+					 List<XMLNSDecl> prefixTable = prefixResolverDefault.getPrefixTable();
+					 
+					 if (prefixTable != null) {
+					    xpathTwoExprStr = XslTransformEvaluationHelper.replaceXmlNsUrisWithPrefixesXPathStr(exprString, prefixTable);						
+					 }
+				  }
+				  else {
+					  StylesheetHandler stylesheetHandler = (StylesheetHandler)prefixResolver;    		 
+					  Hashtable nsUriTable = stylesheetHandler.getNamespaceUriTable();
+					  Enumeration nsUriTableKeys = nsUriTable.keys();
+					  
+					  while (nsUriTableKeys.hasMoreElements()) {
+						  String key = (nsUriTableKeys.nextElement()).toString();
+						  String value = (nsUriTable.get(key)).toString();
+						  xpathTwoExprStr = xpathTwoExprStr.replace(key, value);
+					  } 
 				  }
 			  }
+			  
 			  parser.initXPath(compiler, xpathTwoExprStr, prefixResolver, false);
+			  
 			  Expression expr2 = compiler.compile(0);
 
 			  parser.setXPathExprFunctionSuffix(null);

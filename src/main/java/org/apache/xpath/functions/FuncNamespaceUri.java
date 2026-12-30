@@ -21,12 +21,16 @@
 package org.apache.xpath.functions;
 
 import javax.xml.transform.SourceLocator;
+import javax.xml.transform.TransformerException;
 
 import org.apache.xml.dtm.DTM;
 import org.apache.xpath.XPathContext;
+import org.apache.xpath.objects.ResultSequence;
+import org.apache.xpath.objects.XMLNodeCursorImpl;
 import org.apache.xpath.objects.XObject;
 
 import xml.xpath31.processor.types.XSAnyURI;
+import xml.xpath31.processor.types.XSString;
 
 /**
  * Implementation of XPath 3.1 function fn:namespace-uri.
@@ -58,44 +62,89 @@ public class FuncNamespaceUri extends FunctionDef1Arg
 		int context = DTM.NULL;
 
 		SourceLocator srcLocator = xctxt.getSAXLocator();
+		
+		if (m_arg0 != null) {
+			XObject arg0Obj = getFunctionArgEffectiveValue(m_arg0, xctxt);
 
-		try {
-			context = getArg0AsNode(xctxt);
+			if (arg0Obj instanceof XMLNodeCursorImpl) {
+				XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)arg0Obj;
+				
+				context = (xmlNodeCursorImpl.iter()).nextNode();				
+			}
+			else if (arg0Obj instanceof ResultSequence) {
+				ResultSequence rSeq = (ResultSequence)arg0Obj;
+
+				if (rSeq.size() == 0) {
+					XSString xsString = new XSString("");
+
+					return xsString; 
+				}
+				else if (rSeq.size() == 1) {
+					arg0Obj = rSeq.item(0);
+					
+					if (arg0Obj instanceof XMLNodeCursorImpl) {
+					   XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)arg0Obj;
+					   
+					   context = (xmlNodeCursorImpl.iter()).nextNode();
+					}
+					else {
+					   throw new TransformerException("XPTY0004: An XPath function 'namespace-uri' has been supplied with an argument, that is not an xdm node.", srcLocator);
+					}
+				}
+				else {
+					throw new TransformerException("XPTY0004: An XPath function 'namespace-uri' has been supplied with an argument, that is not an xdm node.", srcLocator);
+				}
+			}
 		}
-		catch (javax.xml.transform.TransformerException ex) {
-			throw new javax.xml.transform.TransformerException("XPTY0004: Type error occured while evaluating function "
-																										+ "fn:namespace-uri. An XPath context "
-																										+ "item is not available.", srcLocator); 
-		}	 	 
 
-		String uriStrVal;
+		context = getArg0AsNode(xctxt);
+
+		if (context == DTM.NULL) {
+			XObject xctxtItem = xctxt.getXPath3ContextItem();
+
+			if (xctxtItem == null) {
+				throw new TransformerException("XPDY0002: An XPath function 'namespace-uri' has been called with an absent context item.", srcLocator); 
+			}
+			else if (!(xctxtItem instanceof XMLNodeCursorImpl)) {
+				throw new TransformerException("XPTY0004: An XPath function 'namespace-uri' has been called with a context item, that is not an xdm node.", srcLocator); 
+			}
+			else {
+				XMLNodeCursorImpl xmlNodeCursorImpl = (XMLNodeCursorImpl)xctxtItem;
+
+				context = (xmlNodeCursorImpl.iter()).nextNode(); 
+			}
+		}			 	 
+
+		String str1 = null;
 
 		if (context != DTM.NULL) {
 			DTM dtm = xctxt.getDTM(context);
+			
 			int nodeType = dtm.getNodeType(context);
+			
 			if (nodeType == DTM.ELEMENT_NODE) {
-				uriStrVal = dtm.getNamespaceURI(context);
+				str1 = dtm.getNamespaceURI(context);
 			}
 			else if (nodeType == DTM.ATTRIBUTE_NODE) {
 				// This function always returns an empty string for namespace nodes.
 				// We check for those here. Fix inspired by Davanum Srinivas.
 
-				uriStrVal = dtm.getNodeName(context);
-				if (uriStrVal.startsWith("xmlns:") || uriStrVal.equals("xmlns")) {
+				str1 = dtm.getNodeName(context);
+				
+				if (str1.startsWith("xmlns:") || str1.equals("xmlns")) {
 					return new XSAnyURI("");
 				}
 
-				uriStrVal = dtm.getNamespaceURI(context);
+				str1 = dtm.getNamespaceURI(context);
 			}
 			else {
 				return new XSAnyURI("");
 			}
 		}
 		else {
-			throw new javax.xml.transform.TransformerException("XPDY0002: While evaluating function call fn:namespace-uri, "
-																										+ "context item cannot be absent.", srcLocator); 
+			throw new TransformerException("XPDY0002: An XPath function 'namespace-uri' has been called with an absent context item.", srcLocator); 
 		}
 
-		return ((uriStrVal == null) ? new XSAnyURI("") : new XSAnyURI(uriStrVal));
+		return ((str1 == null) ? new XSAnyURI("") : new XSAnyURI(str1));
 	}
 }

@@ -347,7 +347,7 @@ public class XPathSequenceConstructor extends Expression {
         							   resultSeq.add(evalResult);
         						   }
         						   else {
-        							   throw new javax.xml.transform.TransformerException("XPTY0004 : An index value used with a sequence reference, is not an integer.", srcLocator);  
+        							   throw new TransformerException("XPTY0004 : An index value used with a sequence reference, is not an integer.", srcLocator);  
         						   }
         					   }
         					   else if (seqIndexEvalResult instanceof XSNumericType) {
@@ -359,11 +359,11 @@ public class XPathSequenceConstructor extends Expression {
         							   resultSeq.add(evalResult);
         						   }
         						   else {
-        							   throw new javax.xml.transform.TransformerException("XPTY0004 : An index value used with a sequence reference, is not an integer.", srcLocator);  
+        							   throw new TransformerException("XPTY0004 : An index value used with a sequence reference, is not an integer.", srcLocator);  
         						   }
         					   }
         					   else {
-        						   throw new javax.xml.transform.TransformerException("XPTY0004 : An index value used with a sequence reference, is not numeric.", srcLocator);  
+        						   throw new TransformerException("XPTY0004 : An index value used with a sequence reference, is not numeric.", srcLocator);  
         					   }
         				   }
         			   }
@@ -442,8 +442,8 @@ public class XPathSequenceConstructor extends Expression {
             try {
             	result = getSequenceValueByIndex(xctxt, resultSeq, xpathObj);
             }
-            catch (TransformerException ex) {
-            	throw new javax.xml.transform.TransformerException("XPTY0004 : An XPath dynamic error occured, while evaluating a predicate following, a literal sequence constructor expression. " + ex.getMessage(), srcLocator);
+            catch (TransformerException ex) {            	
+            	throw new TransformerException(ex.getMessage(), srcLocator);
             }
             finally {
             	xctxt.setXPath3ContextItem(xpath3ContextItem);
@@ -458,7 +458,7 @@ public class XPathSequenceConstructor extends Expression {
             		result = rSeqNew; 
             	}
             	catch (TransformerException ex) {
-            		throw new javax.xml.transform.TransformerException("XPTY0004 : An XPath dynamic error occured, while evaluating a predicate following, a literal sequence constructor expression. " + ex.getMessage(), srcLocator);
+            		throw new TransformerException(ex.getMessage(), srcLocator);
             	}
             	finally {
             		xctxt.setXPath3ContextItem(xpath3ContextItem);
@@ -1121,9 +1121,9 @@ public class XPathSequenceConstructor extends Expression {
 				bool1 = ((XSBoolean)xObj2).bool();
 			}
 			else {
-				throw new javax.xml.transform.TransformerException("XPTY0004 : An XPath dynamic error occured, while evaluating a predicate "
-						                                                                                                                    + "following, a literal sequence constructor expression. "
-						                                                                                                                    + "The predicate didn't evaluate to a boolean value.", srcLocator);
+				throw new TransformerException("XPTY0004 : An XPath dynamic error occured, while evaluating a predicate "
+						                                                                                                + "following, a literal sequence constructor expression. "
+						                                                                                                + "The predicate didn't evaluate to a boolean value.", srcLocator);
 			}
 			
 			if (bool1) {

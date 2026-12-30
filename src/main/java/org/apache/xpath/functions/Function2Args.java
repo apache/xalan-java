@@ -17,6 +17,8 @@
  */
 package org.apache.xpath.functions;
 
+import javax.xml.transform.TransformerException;
+
 import org.apache.xalan.res.XSLMessages;
 import org.apache.xalan.templates.StylesheetRoot;
 import org.apache.xalan.transformer.TransformerImpl;
@@ -218,9 +220,12 @@ public class Function2Args extends FunctionOneArg
   * 
   * @param xObj					    The supplied xdm item
   * @param xctxt					An XPath context object
-  * @return							An xdm result sequence						
+  * @return							An xdm result sequence
+  * 
+  * @throws TransformerException						
   */
- protected XObject getXdmSequenceFromXdmItem(XObject xObj, XPathContext xctxt) {	  
+ protected XObject getXdmSequenceFromXdmItem(XObject xObj, XPathContext xctxt) 
+		                                                                    throws TransformerException {	  
 
 	 ResultSequence rSeq = new ResultSequence();
 	 
@@ -237,7 +242,8 @@ public class Function2Args extends FunctionOneArg
 		 }
 	 }
 	 else if (xObj instanceof ResultSequence) {
-		 ResultSequence rSeq1 = new ResultSequence(); 
+		 ResultSequence rSeq1 = new ResultSequence();
+		 
 		 XslTransformEvaluationHelper.expandResultSequence((ResultSequence)xObj, rSeq1);
 
 		 rSeq = rSeq1;

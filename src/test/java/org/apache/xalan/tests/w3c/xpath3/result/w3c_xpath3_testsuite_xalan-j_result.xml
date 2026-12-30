@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<testResult dateTime="2026-12-29T16:24:45Z" desc="W3C XPath 3.1 test suite results" fail="1651" pass="13757" run="15408" skipped="26" success="89.28%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
+<testResult dateTime="2026-12-30T14:28:09Z" desc="W3C XPath 3.1 test suite results" fail="1645" pass="13762" run="15407" skipped="26" success="89.32%" xslt_processor="Apache Xalan-J XSLT 3.0 development code">
   <array>
     <array-append fail="0" pass="8" run="8" success="100.0%"/>
     <array-filter fail="0" pass="12" run="12" success="100.0%"/>
@@ -30,7 +30,7 @@
     <fn-count fail="3" pass="72" run="75" success="96.0%"/>
     <fn-current-time fail="0" pass="24" run="24" success="100.0%"/>
     <fn-current-date fail="0" pass="26" run="26" success="100.0%"/>
-    <fn-data fail="3" pass="49" run="52" skipped="6" success="94.23%"/>
+    <fn-data fail="0" pass="52" run="52" skipped="6" success="100.0%"/>
     <fn-dateTime fail="1" pass="51" run="52" success="98.08%"/>
     <fn-day-from-dateTime fail="3" pass="24" run="27" success="88.89%"/>
     <fn-day-from-date fail="3" pass="24" run="27" success="88.89%"/>
@@ -74,7 +74,7 @@
     <fn-months-from-duration fail="3" pass="28" run="31" success="90.32%"/>
     <fn-namespace-uri-for-prefix fail="0" pass="2" run="2" success="100.0%"/>
     <fn-namespace-uri-from-QName fail="2" pass="10" run="12" success="83.33%"/>
-    <fn-namespace-uri fail="3" pass="13" run="16" success="81.25%"/>
+    <fn-namespace-uri fail="0" pass="15" run="15" success="100.0%"/>
     <fn-name fail="6" pass="26" run="32" success="81.25%"/>
     <fn-node-name fail="4" pass="9" run="13" success="69.23%"/>
     <fn-normalize-space fail="2" pass="33" run="35" success="94.29%"/>

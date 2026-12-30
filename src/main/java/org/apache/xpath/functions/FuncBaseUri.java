@@ -118,7 +118,7 @@ public class FuncBaseUri extends FunctionDef1Arg
     				 } 
     			 }
     			 else {
-    				 throw new TransformerException("XPDY0002 : An XPath 3.1 function 'base-uri' argument didn't evaluate to "
+    				 throw new TransformerException("XPTY0004 : An XPath 3.1 function 'base-uri' argument didn't evaluate to "
                                                                                                                              + "an xdm node.", srcLocator);
     			 }
     		  }
@@ -134,7 +134,7 @@ public class FuncBaseUri extends FunctionDef1Arg
     		  }
     	   }
     	   else {
-    		  throw new TransformerException("XPDY0002 : An XPath 3.1 function 'base-uri' argument didn't evaluate to "
+    		  throw new TransformerException("XPTY0004 : An XPath 3.1 function 'base-uri' argument didn't evaluate to "
     		  		                                                                                                  + "an xdm node.", srcLocator);  
     	   }
     	}
@@ -197,7 +197,7 @@ public class FuncBaseUri extends FunctionDef1Arg
       				  }
       			  }
       			  else {
-      				  throw new TransformerException("XPDY0002 : An XPath 3.1 function 'base-uri' argument didn't evaluate to an xdm node.", srcLocator);
+      				  throw new TransformerException("XPTY0004 : An XPath 3.1 function 'base-uri' argument didn't evaluate to an xdm node.", srcLocator);
       			  }
       		  }
       		  else {

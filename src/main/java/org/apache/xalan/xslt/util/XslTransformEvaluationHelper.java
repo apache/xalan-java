@@ -128,7 +128,7 @@ public class XslTransformEvaluationHelper {
      * or array with cardinality greater than one.
      */
     public static void expandResultSequence(ResultSequence seqToBeExpanded, 
-                                                                  ResultSequence result) {               
+                                                                           ResultSequence result) throws TransformerException {               
     	int size1 = seqToBeExpanded.size();
     	
     	for (int idx = 0; idx < size1; idx++) {
@@ -139,7 +139,7 @@ public class XslTransformEvaluationHelper {
           }          
           else if (seqItem instanceof XPathArray) {
              ResultSequence rSeq = ((XPathArray)seqItem).atomize();
-             int size2 = rSeq.size();
+             int size2 = rSeq.size(); 
              
              for (int idx2 = 0; idx2 < size2; idx2++) {
             	XObject xObject2 = rSeq.item(idx2);            	
